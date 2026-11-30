@@ -1,0 +1,5 @@
+[
+  { "id": "da-lat", "name": "Đà Lạt", "center": { "lat": 11.9404, "lng": 108.4583 }, "speedKmh": 22, "detourFactor": 1.4 },
+  { "id": "da-nang", "name": "Đà Nẵng", "center": { "lat": 16.0544, "lng": 108.2022 }, "speedKmh": 25, "detourFactor": 1.35 },
+  { "id": "phu-quoc", "name": "Phú Quốc", "center": { "lat": 10.2270, "lng": 103.9640 }, "speedKmh": 30, "detourFactor": 1.3 }
+]

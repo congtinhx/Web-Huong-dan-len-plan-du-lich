@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+:root {
+  --brand: #ff4d6d; /* hồng san hô – primary (chữ tối trên nền này) */
+  --brand-strong: #e11d48; /* nút có chữ trắng (đạt AA) */
+  --violet: #7c3aed; /* secondary */
+  --sun: #ffc93c; /* accent: tag hot, sao (chỉ chữ tối) */
+  --mint: #2ec4b6; /* accent: cà phê, thiên nhiên */
+  --sky: #3a86ff; /* accent: link, bản đồ */
+  --cream: #fff8f0; /* nền */
+  --ink: #1f1b2e; /* chữ */
+
+  --background: var(--cream);
+  --foreground: var(--ink);
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-violet: var(--violet);
+  --color-sun: var(--sun);
+  --color-mint: var(--mint);
+  --color-sky: var(--sky);
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display-face), var(--font-body), sans-serif;
+}

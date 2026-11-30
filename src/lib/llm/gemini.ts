@@ -1,0 +1,66 @@
+import { serverEnv } from '@/lib/env';
+
+/**
+ * Gọi Gemini generateContent bằng fetch (không SDK). Chỉ dùng ở server.
+ * Mọi lỗi (không key, timeout, HTTP lỗi, JSON hỏng) → trả null để caller dùng fallback.
+ */
+
+export const GEMINI_ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models';
+export const GEMINI_TIMEOUT_MS = 8000;
+
+export interface GeminiJsonOptions {
+  /** Chỉ dẫn hệ thống (systemInstruction). */
+  system?: string;
+  /** Nội dung người dùng. */
+  prompt: string;
+  /** JSON Schema chuẩn cho responseJsonSchema. */
+  schema: Record<string, unknown>;
+  temperature?: number;
+  maxOutputTokens?: number;
+  /** Mặc định 8000ms. */
+  timeoutMs?: number;
+}
+
+interface GenerateContentResponse {
+  candidates?: { content?: { parts?: { text?: string }[] } }[];
+}
+
+/**
+ * Gọi Gemini với responseMimeType=application/json + responseJsonSchema.
+ * Trả về object đã JSON.parse (chưa validate — caller phải tự validate), hoặc null.
+ */
+export async function callGeminiJson(opts: GeminiJsonOptions): Promise<unknown | null> {
+  const { geminiApiKey, geminiModel } = serverEnv();
+  if (!geminiApiKey) return null;
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), opts.timeoutMs ?? GEMINI_TIMEOUT_MS);
+  try {
+    const body: Record<string, unknown> = {
+      contents: [{ role: 'user', parts: [{ text: opts.prompt }] }],
+      generationConfig: {
+        temperature: opts.temperature ?? 0.2,
+        maxOutputTokens: opts.maxOutputTokens ?? 512,
+        responseMimeType: 'application/json',
+        responseJsonSchema: opts.schema,
+      },
+    };
+    if (opts.system) body.systemInstruction = { parts: [{ text: opts.system }] };
+
+    const res = await fetch(`${GEMINI_ENDPOINT}/${encodeURIComponent(geminiModel)}:generateContent`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': geminiApiKey },
+      body: JSON.stringify(body),
+      signal: controller.signal,
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as GenerateContentResponse;
+    const text = data?.candidates?.[0]?.content?.parts?.map((p) => p?.text ?? '').join('') ?? '';
+    if (!text.trim()) return null;
+    return JSON.parse(text) as unknown;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}

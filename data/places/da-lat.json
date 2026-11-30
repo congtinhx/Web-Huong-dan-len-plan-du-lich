@@ -1,0 +1,6149 @@
+[
+  {
+    "id": "dl-ho-xuan-huong",
+    "name": "Hồ Xuân Hương",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "nature",
+    "tags": [
+      "ho",
+      "di-bo",
+      "thien-nhien",
+      "lang-man",
+      "dem"
+    ],
+    "lat": 11.941,
+    "lng": 108.445,
+    "priceLevel": 0,
+    "avgCostVnd": 0,
+    "durationMin": 60,
+    "openingHours": [],
+    "editorPick": true,
+    "description": "Hồ nước biểu tượng giữa lòng Đà Lạt, phù hợp đi bộ hoặc đạp xe quanh hồ vào sáng sớm hay buổi tối.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-quang-truong-lam-vien",
+    "name": "Quảng trường Lâm Viên",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "sight",
+    "tags": [
+      "check-in",
+      "dem",
+      "gia-dinh"
+    ],
+    "lat": 11.9388,
+    "lng": 108.4452,
+    "priceLevel": 0,
+    "avgCostVnd": 0,
+    "durationMin": 45,
+    "openingHours": [],
+    "editorPick": true,
+    "description": "Quảng trường rộng bên Hồ Xuân Hương với công trình nụ hoa atiso và bông hoa dã quỳ bằng kính, buổi tối khá nhộn nhịp.",
+    "needsVerification": true,
+    "bestTime": "evening"
+  },
+  {
+    "id": "dl-nha-tho-con-ga",
+    "name": "Nhà thờ Chính tòa Đà Lạt (Nhà thờ Con Gà)",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "sight",
+    "tags": [
+      "kien-truc",
+      "kien-truc-phap",
+      "check-in"
+    ],
+    "lat": 11.9366,
+    "lng": 108.438,
+    "priceLevel": 0,
+    "avgCostVnd": 0,
+    "durationMin": 30,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "05:00",
+        "close": "17:00"
+      },
+      {
+        "day": 1,
+        "open": "05:00",
+        "close": "17:00"
+      },
+      {
+        "day": 2,
+        "open": "05:00",
+        "close": "17:00"
+      },
+      {
+        "day": 3,
+        "open": "05:00",
+        "close": "17:00"
+      },
+      {
+        "day": 4,
+        "open": "05:00",
+        "close": "17:00"
+      },
+      {
+        "day": 5,
+        "open": "05:00",
+        "close": "17:00"
+      },
+      {
+        "day": 6,
+        "open": "05:00",
+        "close": "17:00"
+      }
+    ],
+    "description": "Nhà thờ mang kiến trúc Pháp với tượng con gà trên đỉnh tháp chuông, nên tránh giờ lễ khi ghé tham quan.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-ga-da-lat",
+    "name": "Ga Đà Lạt",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "sight",
+    "tags": [
+      "kien-truc",
+      "tau-hoa",
+      "check-in"
+    ],
+    "lat": 11.9418,
+    "lng": 108.4555,
+    "priceLevel": 1,
+    "avgCostVnd": 10000,
+    "durationMin": 45,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "17:00"
+      }
+    ],
+    "editorPick": true,
+    "description": "Nhà ga cổ có kiến trúc mái nhọn đặc trưng, là nơi khởi hành tuyến tàu du lịch đi Trại Mát.",
+    "needsVerification": true,
+    "sameAs": [
+      "dl-tau-hoa-da-lat-trai-mat"
+    ]
+  },
+  {
+    "id": "dl-dinh-bao-dai-iii",
+    "name": "Dinh Bảo Đại (Dinh III)",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "sight",
+    "tags": [
+      "lich-su",
+      "kien-truc",
+      "gia-dinh"
+    ],
+    "lat": 11.931,
+    "lng": 108.428,
+    "priceLevel": 2,
+    "avgCostVnd": 50000,
+    "durationMin": 75,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "17:00"
+      }
+    ],
+    "description": "Dinh thự nghỉ dưỡng của vua Bảo Đại giữa đồi thông, trưng bày nội thất và hiện vật thời kỳ trước.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-biet-thu-hang-nga",
+    "name": "Biệt thự Hằng Nga (Crazy House)",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "sight",
+    "tags": [
+      "kien-truc",
+      "doc-la",
+      "check-in"
+    ],
+    "lat": 11.935,
+    "lng": 108.4308,
+    "priceLevel": 2,
+    "avgCostVnd": 70000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "08:30",
+        "close": "19:00"
+      },
+      {
+        "day": 1,
+        "open": "08:30",
+        "close": "19:00"
+      },
+      {
+        "day": 2,
+        "open": "08:30",
+        "close": "19:00"
+      },
+      {
+        "day": 3,
+        "open": "08:30",
+        "close": "19:00"
+      },
+      {
+        "day": 4,
+        "open": "08:30",
+        "close": "19:00"
+      },
+      {
+        "day": 5,
+        "open": "08:30",
+        "close": "19:00"
+      },
+      {
+        "day": 6,
+        "open": "08:30",
+        "close": "19:00"
+      }
+    ],
+    "editorPick": true,
+    "description": "Công trình kiến trúc độc lạ với hình khối uốn lượn như thân cây, hang động và nhiều lối đi nhỏ để khám phá.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-vuon-hoa-thanh-pho",
+    "name": "Vườn hoa Thành phố Đà Lạt",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "nature",
+    "tags": [
+      "hoa",
+      "gia-dinh",
+      "check-in",
+      "thien-nhien"
+    ],
+    "lat": 11.9497,
+    "lng": 108.4478,
+    "priceLevel": 1,
+    "avgCostVnd": 40000,
+    "durationMin": 75,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "18:00"
+      }
+    ],
+    "description": "Vườn hoa rộng ven Hồ Xuân Hương trồng nhiều loài hoa đặc trưng của Đà Lạt, phù hợp gia đình có trẻ nhỏ.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-nha-tho-domaine-de-marie",
+    "name": "Nhà thờ Domaine de Marie",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "sight",
+    "tags": [
+      "kien-truc",
+      "kien-truc-phap",
+      "check-in"
+    ],
+    "lat": 11.9445,
+    "lng": 108.4285,
+    "priceLevel": 0,
+    "avgCostVnd": 0,
+    "durationMin": 40,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "17:00"
+      }
+    ],
+    "description": "Nhà thờ tường màu hồng nổi bật trên đồi, khuôn viên yên tĩnh và nhiều góc chụp ảnh đẹp.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-chua-linh-son",
+    "name": "Chùa Linh Sơn",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "sight",
+    "tags": [
+      "chua",
+      "tam-linh",
+      "yen-tinh"
+    ],
+    "lat": 11.9465,
+    "lng": 108.4325,
+    "priceLevel": 0,
+    "avgCostVnd": 0,
+    "durationMin": 40,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "06:00",
+        "close": "18:00"
+      },
+      {
+        "day": 1,
+        "open": "06:00",
+        "close": "18:00"
+      },
+      {
+        "day": 2,
+        "open": "06:00",
+        "close": "18:00"
+      },
+      {
+        "day": 3,
+        "open": "06:00",
+        "close": "18:00"
+      },
+      {
+        "day": 4,
+        "open": "06:00",
+        "close": "18:00"
+      },
+      {
+        "day": 5,
+        "open": "06:00",
+        "close": "18:00"
+      },
+      {
+        "day": 6,
+        "open": "06:00",
+        "close": "18:00"
+      }
+    ],
+    "description": "Ngôi chùa lâu năm ở khu trung tâm, khuôn viên có đồi chè và cây xanh, không gian thanh tịnh.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-dinh-i",
+    "name": "Dinh I",
+    "city": "da-lat",
+    "area": "trai-mat",
+    "category": "sight",
+    "tags": [
+      "lich-su",
+      "kien-truc",
+      "rung-thong"
+    ],
+    "lat": 11.9425,
+    "lng": 108.473,
+    "priceLevel": 2,
+    "avgCostVnd": 50000,
+    "durationMin": 75,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "17:00"
+      }
+    ],
+    "description": "Dinh thự nằm trên đồi thông phía đông thành phố, gắn với lịch sử thời Bảo Đại.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-cao-dang-su-pham",
+    "name": "Trường Cao đẳng Sư phạm Đà Lạt",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "sight",
+    "tags": [
+      "kien-truc",
+      "check-in",
+      "kien-truc-phap"
+    ],
+    "lat": 11.945,
+    "lng": 108.451,
+    "priceLevel": 0,
+    "avgCostVnd": 0,
+    "durationMin": 30,
+    "openingHours": [],
+    "description": "Công trình mái ngói vàng với tháp chuông đặc trưng, thường được ngắm và chụp ảnh từ bên ngoài.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-dinh-tran-le-xuan",
+    "name": "Biệt điện Trần Lệ Xuân",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "sight",
+    "tags": [
+      "lich-su",
+      "kien-truc"
+    ],
+    "lat": 11.944,
+    "lng": 108.4295,
+    "priceLevel": 1,
+    "avgCostVnd": 30000,
+    "durationMin": 45,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "17:00"
+      }
+    ],
+    "description": "Biệt thự cổ trên đồi thông gần trung tâm; nên kiểm tra tình trạng mở cửa trước khi đến.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-bao-tang-lam-dong",
+    "name": "Bảo tàng Lâm Đồng",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "sight",
+    "tags": [
+      "bao-tang",
+      "lich-su",
+      "van-hoa",
+      "gia-dinh"
+    ],
+    "lat": 11.9365,
+    "lng": 108.459,
+    "priceLevel": 1,
+    "avgCostVnd": 20000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:30",
+        "close": "11:30"
+      },
+      {
+        "day": 0,
+        "open": "13:30",
+        "close": "16:30"
+      },
+      {
+        "day": 1,
+        "open": "07:30",
+        "close": "11:30"
+      },
+      {
+        "day": 1,
+        "open": "13:30",
+        "close": "16:30"
+      },
+      {
+        "day": 2,
+        "open": "07:30",
+        "close": "11:30"
+      },
+      {
+        "day": 2,
+        "open": "13:30",
+        "close": "16:30"
+      },
+      {
+        "day": 3,
+        "open": "07:30",
+        "close": "11:30"
+      },
+      {
+        "day": 3,
+        "open": "13:30",
+        "close": "16:30"
+      },
+      {
+        "day": 4,
+        "open": "07:30",
+        "close": "11:30"
+      },
+      {
+        "day": 4,
+        "open": "13:30",
+        "close": "16:30"
+      },
+      {
+        "day": 5,
+        "open": "07:30",
+        "close": "11:30"
+      },
+      {
+        "day": 5,
+        "open": "13:30",
+        "close": "16:30"
+      },
+      {
+        "day": 6,
+        "open": "07:30",
+        "close": "11:30"
+      },
+      {
+        "day": 6,
+        "open": "13:30",
+        "close": "16:30"
+      }
+    ],
+    "description": "Bảo tàng giới thiệu lịch sử, văn hóa các dân tộc bản địa vùng Lâm Đồng; nghỉ trưa giữa hai ca mở cửa.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-thung-lung-tinh-yeu",
+    "name": "Thung lũng Tình Yêu",
+    "city": "da-lat",
+    "area": "phia-bac",
+    "category": "nature",
+    "tags": [
+      "lang-man",
+      "hoa",
+      "check-in",
+      "thien-nhien"
+    ],
+    "lat": 11.978,
+    "lng": 108.4495,
+    "priceLevel": 3,
+    "avgCostVnd": 250000,
+    "durationMin": 120,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "17:30"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "17:30"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "17:30"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "17:30"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "17:30"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "17:30"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "17:30"
+      }
+    ],
+    "editorPick": true,
+    "description": "Khu du lịch rộng với hồ nước, vườn hoa và nhiều tiểu cảnh, phù hợp cặp đôi và gia đình.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-doi-mong-mo",
+    "name": "Đồi Mộng Mơ",
+    "city": "da-lat",
+    "area": "phia-bac",
+    "category": "sight",
+    "tags": [
+      "check-in",
+      "gia-dinh",
+      "hoa"
+    ],
+    "lat": 11.977,
+    "lng": 108.445,
+    "priceLevel": 2,
+    "avgCostVnd": 100000,
+    "durationMin": 90,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "17:30"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "17:30"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "17:30"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "17:30"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "17:30"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "17:30"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "17:30"
+      }
+    ],
+    "description": "Khu tham quan trên đồi với nhiều tiểu cảnh và mô hình chụp ảnh, nằm gần Thung lũng Tình Yêu.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-ho-than-tho",
+    "name": "Hồ Than Thở – Đồi thông Hai Mộ",
+    "city": "da-lat",
+    "area": "phia-bac",
+    "category": "nature",
+    "tags": [
+      "ho",
+      "rung-thong",
+      "lang-man",
+      "thien-nhien"
+    ],
+    "lat": 11.959,
+    "lng": 108.4775,
+    "priceLevel": 1,
+    "avgCostVnd": 30000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:30",
+        "close": "17:00"
+      },
+      {
+        "day": 1,
+        "open": "07:30",
+        "close": "17:00"
+      },
+      {
+        "day": 2,
+        "open": "07:30",
+        "close": "17:00"
+      },
+      {
+        "day": 3,
+        "open": "07:30",
+        "close": "17:00"
+      },
+      {
+        "day": 4,
+        "open": "07:30",
+        "close": "17:00"
+      },
+      {
+        "day": 5,
+        "open": "07:30",
+        "close": "17:00"
+      },
+      {
+        "day": 6,
+        "open": "07:30",
+        "close": "17:00"
+      }
+    ],
+    "description": "Hồ nước yên tĩnh giữa rừng thông, gắn với những câu chuyện tình được kể lại qua nhiều thế hệ.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-xq-su-quan",
+    "name": "XQ Sử quán",
+    "city": "da-lat",
+    "area": "phia-bac",
+    "category": "sight",
+    "tags": [
+      "nghe-thuat",
+      "tranh-theu",
+      "van-hoa"
+    ],
+    "lat": 11.958,
+    "lng": 108.4615,
+    "priceLevel": 1,
+    "avgCostVnd": 30000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:30",
+        "close": "18:00"
+      },
+      {
+        "day": 1,
+        "open": "07:30",
+        "close": "18:00"
+      },
+      {
+        "day": 2,
+        "open": "07:30",
+        "close": "18:00"
+      },
+      {
+        "day": 3,
+        "open": "07:30",
+        "close": "18:00"
+      },
+      {
+        "day": 4,
+        "open": "07:30",
+        "close": "18:00"
+      },
+      {
+        "day": 5,
+        "open": "07:30",
+        "close": "18:00"
+      },
+      {
+        "day": 6,
+        "open": "07:30",
+        "close": "18:00"
+      }
+    ],
+    "description": "Không gian trưng bày tranh thêu tay nghệ thuật trong khuôn viên kiến trúc truyền thống.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-fresh-garden",
+    "name": "Fresh Garden Đà Lạt",
+    "city": "da-lat",
+    "area": "phia-bac",
+    "category": "nature",
+    "tags": [
+      "vuon",
+      "hoa",
+      "check-in",
+      "gia-dinh"
+    ],
+    "lat": 11.986,
+    "lng": 108.4625,
+    "priceLevel": 2,
+    "avgCostVnd": 100000,
+    "durationMin": 90,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "18:00"
+      }
+    ],
+    "description": "Khu vườn nhiều hoa và tiểu cảnh châu Âu để dạo chơi, chụp ảnh; nên kiểm chứng giờ và giá vé.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-chua-linh-phong",
+    "name": "Chùa Linh Phong",
+    "city": "da-lat",
+    "area": "phia-bac",
+    "category": "sight",
+    "tags": [
+      "chua",
+      "tam-linh",
+      "yen-tinh"
+    ],
+    "lat": 11.9525,
+    "lng": 108.461,
+    "priceLevel": 0,
+    "avgCostVnd": 0,
+    "durationMin": 40,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "06:00",
+        "close": "18:00"
+      },
+      {
+        "day": 1,
+        "open": "06:00",
+        "close": "18:00"
+      },
+      {
+        "day": 2,
+        "open": "06:00",
+        "close": "18:00"
+      },
+      {
+        "day": 3,
+        "open": "06:00",
+        "close": "18:00"
+      },
+      {
+        "day": 4,
+        "open": "06:00",
+        "close": "18:00"
+      },
+      {
+        "day": 5,
+        "open": "06:00",
+        "close": "18:00"
+      },
+      {
+        "day": 6,
+        "open": "06:00",
+        "close": "18:00"
+      }
+    ],
+    "description": "Ngôi chùa trên đồi ở phía bắc trung tâm, không gian yên tĩnh, có tầm nhìn ra thành phố.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-lang-hoa-thai-phien",
+    "name": "Làng hoa Thái Phiên",
+    "city": "da-lat",
+    "area": "phia-bac",
+    "category": "nature",
+    "tags": [
+      "lang-hoa",
+      "hoa",
+      "thien-nhien",
+      "dia-phuong"
+    ],
+    "lat": 11.98,
+    "lng": 108.485,
+    "priceLevel": 0,
+    "avgCostVnd": 0,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "17:00"
+      }
+    ],
+    "description": "Làng trồng hoa lâu đời của Đà Lạt, có thể dạo quanh các vườn hoa và nhà kính của người dân.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-thien-vien-truc-lam",
+    "name": "Thiền viện Trúc Lâm",
+    "city": "da-lat",
+    "area": "tuyen-lam",
+    "category": "sight",
+    "tags": [
+      "chua",
+      "tam-linh",
+      "view-ho",
+      "thien-nhien"
+    ],
+    "lat": 11.9017,
+    "lng": 108.437,
+    "priceLevel": 0,
+    "avgCostVnd": 0,
+    "durationMin": 75,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "17:00"
+      }
+    ],
+    "editorPick": true,
+    "description": "Thiền viện lớn trên núi Phượng Hoàng nhìn xuống Hồ Tuyền Lâm, khuôn viên nhiều hoa và cây cảnh.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-cap-treo-robin",
+    "name": "Cáp treo Đồi Robin – Trúc Lâm",
+    "city": "da-lat",
+    "area": "tuyen-lam",
+    "category": "activity",
+    "tags": [
+      "cap-treo",
+      "view",
+      "gia-dinh",
+      "check-in"
+    ],
+    "lat": 11.92,
+    "lng": 108.4405,
+    "priceLevel": 2,
+    "avgCostVnd": 150000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:30",
+        "close": "17:00"
+      },
+      {
+        "day": 1,
+        "open": "07:30",
+        "close": "17:00"
+      },
+      {
+        "day": 2,
+        "open": "07:30",
+        "close": "17:00"
+      },
+      {
+        "day": 3,
+        "open": "07:30",
+        "close": "17:00"
+      },
+      {
+        "day": 4,
+        "open": "07:30",
+        "close": "17:00"
+      },
+      {
+        "day": 5,
+        "open": "07:30",
+        "close": "17:00"
+      },
+      {
+        "day": 6,
+        "open": "07:30",
+        "close": "17:00"
+      }
+    ],
+    "editorPick": true,
+    "description": "Tuyến cáp treo đi qua rừng thông, nối đồi Robin với khu Thiền viện Trúc Lâm, ngắm toàn cảnh từ trên cao.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-ho-tuyen-lam",
+    "name": "Hồ Tuyền Lâm",
+    "city": "da-lat",
+    "area": "tuyen-lam",
+    "category": "nature",
+    "tags": [
+      "ho",
+      "song-ao",
+      "thuyen",
+      "thien-nhien"
+    ],
+    "lat": 11.9005,
+    "lng": 108.4385,
+    "priceLevel": 2,
+    "avgCostVnd": 100000,
+    "durationMin": 90,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "17:00"
+      }
+    ],
+    "description": "Hồ nước lớn bao quanh bởi rừng thông, có thể đi thuyền hoặc chèo kayak tùy dịch vụ tại bến.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-thac-datanla",
+    "name": "Thác Datanla",
+    "city": "da-lat",
+    "area": "tuyen-lam",
+    "category": "nature",
+    "tags": [
+      "thac",
+      "mao-hiem",
+      "mang-truot",
+      "thien-nhien"
+    ],
+    "lat": 11.902,
+    "lng": 108.4497,
+    "priceLevel": 3,
+    "avgCostVnd": 200000,
+    "durationMin": 120,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "17:00"
+      }
+    ],
+    "editorPick": true,
+    "description": "Thác nước gần đèo Prenn với hệ thống máng trượt xuyên rừng, phù hợp nhóm bạn thích vận động.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-duong-ham-dieu-khac",
+    "name": "Đường hầm Điêu khắc (Đường hầm Đất Sét)",
+    "city": "da-lat",
+    "area": "tuyen-lam",
+    "category": "sight",
+    "tags": [
+      "nghe-thuat",
+      "check-in",
+      "gia-dinh"
+    ],
+    "lat": 11.8865,
+    "lng": 108.419,
+    "priceLevel": 2,
+    "avgCostVnd": 120000,
+    "durationMin": 90,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "18:00"
+      }
+    ],
+    "description": "Khu trưng bày các công trình điêu khắc bằng đất đỏ tái hiện kiến trúc và lịch sử Đà Lạt.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-thac-prenn",
+    "name": "Thác Prenn",
+    "city": "da-lat",
+    "area": "tuyen-lam",
+    "category": "nature",
+    "tags": [
+      "thac",
+      "thien-nhien",
+      "gia-dinh"
+    ],
+    "lat": 11.878,
+    "lng": 108.47,
+    "priceLevel": 2,
+    "avgCostVnd": 100000,
+    "durationMin": 75,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "17:00"
+      }
+    ],
+    "description": "Thác nước ngay cửa ngõ phía nam Đà Lạt, khuôn viên cây xanh và lối đi bộ gần thác.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-datanla-zipline",
+    "name": "Datanla High Rope / Zipline",
+    "city": "da-lat",
+    "area": "tuyen-lam",
+    "category": "activity",
+    "tags": [
+      "mao-hiem",
+      "zipline",
+      "van-dong"
+    ],
+    "lat": 11.9025,
+    "lng": 108.45,
+    "priceLevel": 3,
+    "avgCostVnd": 800000,
+    "durationMin": 120,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:30",
+        "close": "16:30"
+      },
+      {
+        "day": 1,
+        "open": "07:30",
+        "close": "16:30"
+      },
+      {
+        "day": 2,
+        "open": "07:30",
+        "close": "16:30"
+      },
+      {
+        "day": 3,
+        "open": "07:30",
+        "close": "16:30"
+      },
+      {
+        "day": 4,
+        "open": "07:30",
+        "close": "16:30"
+      },
+      {
+        "day": 5,
+        "open": "07:30",
+        "close": "16:30"
+      },
+      {
+        "day": 6,
+        "open": "07:30",
+        "close": "16:30"
+      }
+    ],
+    "description": "Hoạt động đu dây, vượt chướng ngại vật trên cao trong khu vực thác Datanla; cần kiểm chứng giá và lịch hoạt động.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-langbiang",
+    "name": "Khu du lịch Langbiang (đỉnh Radar)",
+    "city": "da-lat",
+    "area": "langbiang",
+    "category": "nature",
+    "tags": [
+      "nui",
+      "trekking",
+      "thien-nhien",
+      "view"
+    ],
+    "lat": 12.0335,
+    "lng": 108.4385,
+    "priceLevel": 2,
+    "avgCostVnd": 100000,
+    "durationMin": 150,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "17:00"
+      }
+    ],
+    "editorPick": true,
+    "description": "Núi Langbiang ở Lạc Dương, có thể đi xe jeep hoặc leo bộ lên đỉnh Radar ngắm toàn cảnh cao nguyên.",
+    "needsVerification": true,
+    "bestTime": "morning"
+  },
+  {
+    "id": "dl-lang-cu-lan",
+    "name": "Làng Cù Lần",
+    "city": "da-lat",
+    "area": "langbiang",
+    "category": "nature",
+    "tags": [
+      "lang",
+      "thien-nhien",
+      "rung-thong",
+      "gia-dinh"
+    ],
+    "lat": 12.08,
+    "lng": 108.42,
+    "priceLevel": 2,
+    "avgCostVnd": 100000,
+    "durationMin": 120,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "17:00"
+      }
+    ],
+    "description": "Khu du lịch sinh thái mang dáng dấp làng bản giữa rừng thông, xa trung tâm nên cần sắp xếp thời gian.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-thung-lung-vang",
+    "name": "Thung lũng Vàng (Golden Valley)",
+    "city": "da-lat",
+    "area": "langbiang",
+    "category": "nature",
+    "tags": [
+      "ho",
+      "vuon",
+      "thien-nhien",
+      "check-in"
+    ],
+    "lat": 12.025,
+    "lng": 108.38,
+    "priceLevel": 2,
+    "avgCostVnd": 100000,
+    "durationMin": 90,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "17:00"
+      }
+    ],
+    "description": "Khu cảnh quan ven hồ với vườn hoa và đồi thông thuộc Lạc Dương; nên kiểm chứng tình trạng hoạt động.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-ho-dankia-suoi-vang",
+    "name": "Hồ Đankia – Suối Vàng",
+    "city": "da-lat",
+    "area": "langbiang",
+    "category": "nature",
+    "tags": [
+      "ho",
+      "hoang-hon",
+      "thien-nhien",
+      "song-ao"
+    ],
+    "lat": 12.015,
+    "lng": 108.365,
+    "priceLevel": 0,
+    "avgCostVnd": 0,
+    "durationMin": 60,
+    "openingHours": [],
+    "description": "Hồ nước rộng giữa đồi thông phía tây bắc, cảnh đẹp vào lúc hoàng hôn, đường đi khá xa trung tâm.",
+    "needsVerification": true,
+    "bestTime": "sunset"
+  },
+  {
+    "id": "dl-chua-ve-chai",
+    "name": "Chùa Ve Chai (Linh Phước)",
+    "city": "da-lat",
+    "area": "trai-mat",
+    "category": "sight",
+    "tags": [
+      "chua",
+      "kham-sanh",
+      "kien-truc",
+      "check-in"
+    ],
+    "lat": 11.9445,
+    "lng": 108.4995,
+    "priceLevel": 0,
+    "avgCostVnd": 0,
+    "durationMin": 45,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "17:30"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "17:30"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "17:30"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "17:30"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "17:30"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "17:30"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "17:30"
+      }
+    ],
+    "editorPick": true,
+    "description": "Ngôi chùa nổi tiếng với lối trang trí khảm sành sứ, có tượng rồng lớn và nhiều chi tiết công phu.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-ga-trai-mat",
+    "name": "Ga Trại Mát",
+    "city": "da-lat",
+    "area": "trai-mat",
+    "category": "sight",
+    "tags": [
+      "tau-hoa",
+      "check-in"
+    ],
+    "lat": 11.944,
+    "lng": 108.498,
+    "priceLevel": 0,
+    "avgCostVnd": 0,
+    "durationMin": 30,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "17:00"
+      }
+    ],
+    "description": "Ga nhỏ cuối tuyến tàu du lịch từ ga Đà Lạt, gần chùa Ve Chai và chợ Trại Mát.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-tau-hoa-da-lat-trai-mat",
+    "name": "Tàu hỏa Đà Lạt – Trại Mát",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "activity",
+    "tags": [
+      "tau-hoa",
+      "gia-dinh",
+      "check-in"
+    ],
+    "lat": 11.9418,
+    "lng": 108.4555,
+    "priceLevel": 2,
+    "avgCostVnd": 150000,
+    "durationMin": 90,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:45",
+        "close": "16:00"
+      },
+      {
+        "day": 1,
+        "open": "07:45",
+        "close": "16:00"
+      },
+      {
+        "day": 2,
+        "open": "07:45",
+        "close": "16:00"
+      },
+      {
+        "day": 3,
+        "open": "07:45",
+        "close": "16:00"
+      },
+      {
+        "day": 4,
+        "open": "07:45",
+        "close": "16:00"
+      },
+      {
+        "day": 5,
+        "open": "07:45",
+        "close": "16:00"
+      },
+      {
+        "day": 6,
+        "open": "07:45",
+        "close": "16:00"
+      }
+    ],
+    "description": "Chuyến tàu du lịch ngắn từ ga Đà Lạt đến Trại Mát qua vùng ven đô; lịch chạy thay đổi nên cần kiểm tra trước.",
+    "needsVerification": true,
+    "sameAs": [
+      "dl-ga-da-lat"
+    ]
+  },
+  {
+    "id": "dl-thac-hang-cop",
+    "name": "Thác Hang Cọp",
+    "city": "da-lat",
+    "area": "trai-mat",
+    "category": "nature",
+    "tags": [
+      "thac",
+      "rung",
+      "thien-nhien"
+    ],
+    "lat": 11.93,
+    "lng": 108.55,
+    "priceLevel": 1,
+    "avgCostVnd": 40000,
+    "durationMin": 90,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "17:00"
+      }
+    ],
+    "description": "Thác nước giữa rừng ở phía đông thành phố, cần đi bộ một đoạn dốc để xuống chân thác.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-vuon-cam-tu-cau",
+    "name": "Vườn hoa cẩm tú cầu Trại Mát",
+    "city": "da-lat",
+    "area": "trai-mat",
+    "category": "nature",
+    "tags": [
+      "hoa",
+      "check-in",
+      "thien-nhien"
+    ],
+    "lat": 11.937,
+    "lng": 108.508,
+    "priceLevel": 1,
+    "avgCostVnd": 30000,
+    "durationMin": 45,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "17:30"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "17:30"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "17:30"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "17:30"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "17:30"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "17:30"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "17:30"
+      }
+    ],
+    "description": "Vườn hoa cẩm tú cầu ở khu Trại Mát, đẹp nhất vào mùa hoa nở; nên hỏi trước tình trạng hoa.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-thac-cam-ly",
+    "name": "Thác Cam Ly",
+    "city": "da-lat",
+    "area": "phia-tay",
+    "category": "nature",
+    "tags": [
+      "thac",
+      "thien-nhien"
+    ],
+    "lat": 11.9445,
+    "lng": 108.42,
+    "priceLevel": 1,
+    "avgCostVnd": 40000,
+    "durationMin": 45,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "17:00"
+      }
+    ],
+    "description": "Thác nước gần trung tâm về phía tây, khuôn viên nhỏ, thuận tiện ghé nhanh.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-lang-hoa-van-thanh",
+    "name": "Làng hoa Vạn Thành",
+    "city": "da-lat",
+    "area": "phia-tay",
+    "category": "nature",
+    "tags": [
+      "lang-hoa",
+      "nha-kinh",
+      "thien-nhien",
+      "dia-phuong"
+    ],
+    "lat": 11.95,
+    "lng": 108.41,
+    "priceLevel": 0,
+    "avgCostVnd": 0,
+    "durationMin": 60,
+    "openingHours": [],
+    "description": "Làng hoa với nhiều nhà kính trồng hoa, có thể ngắm từ bên ngoài và tìm hiểu nghề trồng hoa của người dân.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-doi-che-cau-dat",
+    "name": "Đồi chè Cầu Đất",
+    "city": "da-lat",
+    "area": "cau-dat",
+    "category": "nature",
+    "tags": [
+      "doi-che",
+      "san-may",
+      "thien-nhien",
+      "check-in",
+      "xa-trung-tam"
+    ],
+    "lat": 11.837,
+    "lng": 108.562,
+    "priceLevel": 1,
+    "avgCostVnd": 20000,
+    "durationMin": 120,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "17:00"
+      }
+    ],
+    "editorPick": true,
+    "description": "Đồi chè trải dài ở Cầu Đất, nổi tiếng săn mây buổi sớm; cách trung tâm khá xa nên nên dành riêng nửa ngày.",
+    "needsVerification": true,
+    "bestTime": "morning"
+  },
+  {
+    "id": "dl-nha-may-che-cau-dat",
+    "name": "Nhà máy chè Cầu Đất",
+    "city": "da-lat",
+    "area": "cau-dat",
+    "category": "sight",
+    "tags": [
+      "lich-su",
+      "che",
+      "van-hoa",
+      "xa-trung-tam"
+    ],
+    "lat": 11.833,
+    "lng": 108.557,
+    "priceLevel": 1,
+    "avgCostVnd": 30000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:30",
+        "close": "16:30"
+      },
+      {
+        "day": 1,
+        "open": "07:30",
+        "close": "16:30"
+      },
+      {
+        "day": 2,
+        "open": "07:30",
+        "close": "16:30"
+      },
+      {
+        "day": 3,
+        "open": "07:30",
+        "close": "16:30"
+      },
+      {
+        "day": 4,
+        "open": "07:30",
+        "close": "16:30"
+      },
+      {
+        "day": 5,
+        "open": "07:30",
+        "close": "16:30"
+      },
+      {
+        "day": 6,
+        "open": "07:30",
+        "close": "16:30"
+      }
+    ],
+    "description": "Nhà máy chè lâu đời ở Cầu Đất, giới thiệu quy trình làm chè và lịch sử vùng chè.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-biet-thu-tran-hung-dao",
+    "name": "Dạo dãy biệt thự Pháp đường Trần Hưng Đạo",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "activity",
+    "tags": [
+      "di-bo",
+      "kien-truc-phap",
+      "kien-truc"
+    ],
+    "lat": 11.9365,
+    "lng": 108.45,
+    "priceLevel": 0,
+    "avgCostVnd": 0,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "06:00",
+        "close": "18:00"
+      },
+      {
+        "day": 1,
+        "open": "06:00",
+        "close": "18:00"
+      },
+      {
+        "day": 2,
+        "open": "06:00",
+        "close": "18:00"
+      },
+      {
+        "day": 3,
+        "open": "06:00",
+        "close": "18:00"
+      },
+      {
+        "day": 4,
+        "open": "06:00",
+        "close": "18:00"
+      },
+      {
+        "day": 5,
+        "open": "06:00",
+        "close": "18:00"
+      },
+      {
+        "day": 6,
+        "open": "06:00",
+        "close": "18:00"
+      }
+    ],
+    "description": "Cung đường dốc thoai thoải với nhiều biệt thự cổ kiến trúc Pháp, phù hợp đi bộ chậm rãi.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-dap-vit-ho-xuan-huong",
+    "name": "Đạp vịt thiên nga Hồ Xuân Hương",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "activity",
+    "tags": [
+      "gia-dinh",
+      "ho",
+      "tre-em"
+    ],
+    "lat": 11.942,
+    "lng": 108.44,
+    "priceLevel": 2,
+    "avgCostVnd": 80000,
+    "durationMin": 45,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "18:00"
+      }
+    ],
+    "description": "Dịch vụ đạp thuyền thiên nga trên Hồ Xuân Hương, hoạt động vui cho gia đình có trẻ nhỏ.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-vuon-dau-tay",
+    "name": "Vườn dâu tây khu Vạn Thành",
+    "city": "da-lat",
+    "area": "phia-tay",
+    "category": "activity",
+    "tags": [
+      "hai-dau",
+      "gia-dinh",
+      "vuon",
+      "khu-vuc"
+    ],
+    "lat": 11.948,
+    "lng": 108.415,
+    "priceLevel": 2,
+    "avgCostVnd": 80000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "17:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "17:00"
+      }
+    ],
+    "description": "Khu vực có nhiều vườn dâu tây cho khách tham quan và hái tại vườn; giá và chất lượng tùy từng vườn.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-cafe-tung",
+    "name": "Cà phê Tùng",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "cafe",
+    "tags": [
+      "hoai-co",
+      "xua",
+      "yen-tinh"
+    ],
+    "lat": 11.9426,
+    "lng": 108.4368,
+    "priceLevel": 1,
+    "avgCostVnd": 35000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "22:00"
+      }
+    ],
+    "editorPick": true,
+    "description": "Quán cà phê lâu đời ở khu Hòa Bình, không gian mang dấu ấn hoài cổ.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-an-cafe",
+    "name": "An Cafe",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "cafe",
+    "tags": [
+      "san-vuon",
+      "chill",
+      "cay-xanh"
+    ],
+    "lat": 11.9436,
+    "lng": 108.434,
+    "priceLevel": 2,
+    "avgCostVnd": 60000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "22:00"
+      }
+    ],
+    "description": "Quán cà phê nhiều cây xanh, không gian sân vườn thư thả gần khu Ba Tháng Hai.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-dalat-train-cafe",
+    "name": "Dalat Train Café",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "cafe",
+    "tags": [
+      "toa-tau",
+      "check-in",
+      "doc-la"
+    ],
+    "lat": 11.9395,
+    "lng": 108.456,
+    "priceLevel": 2,
+    "avgCostVnd": 60000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "08:00",
+        "close": "21:00"
+      },
+      {
+        "day": 1,
+        "open": "08:00",
+        "close": "21:00"
+      },
+      {
+        "day": 2,
+        "open": "08:00",
+        "close": "21:00"
+      },
+      {
+        "day": 3,
+        "open": "08:00",
+        "close": "21:00"
+      },
+      {
+        "day": 4,
+        "open": "08:00",
+        "close": "21:00"
+      },
+      {
+        "day": 5,
+        "open": "08:00",
+        "close": "21:00"
+      },
+      {
+        "day": 6,
+        "open": "08:00",
+        "close": "21:00"
+      }
+    ],
+    "description": "Quán cà phê đặt trong toa tàu cũ gần ga Đà Lạt, nhiều góc chụp ảnh.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-100-roofs-cafe",
+    "name": "100 Roofs Café",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "cafe",
+    "tags": [
+      "doc-la",
+      "dem",
+      "me-cung"
+    ],
+    "lat": 11.9432,
+    "lng": 108.4385,
+    "priceLevel": 2,
+    "avgCostVnd": 60000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "08:00",
+        "close": "24:00"
+      },
+      {
+        "day": 1,
+        "open": "08:00",
+        "close": "24:00"
+      },
+      {
+        "day": 2,
+        "open": "08:00",
+        "close": "24:00"
+      },
+      {
+        "day": 3,
+        "open": "08:00",
+        "close": "24:00"
+      },
+      {
+        "day": 4,
+        "open": "08:00",
+        "close": "24:00"
+      },
+      {
+        "day": 5,
+        "open": "08:00",
+        "close": "24:00"
+      },
+      {
+        "day": 6,
+        "open": "08:00",
+        "close": "24:00"
+      }
+    ],
+    "description": "Quán cà phê kiến trúc kiểu mê cung nhiều tầng, mở đến khuya, phù hợp ghé buổi tối.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-la-viet-coffee",
+    "name": "La Viet Coffee",
+    "city": "da-lat",
+    "area": "phia-bac",
+    "category": "cafe",
+    "tags": [
+      "specialty",
+      "rang-xay",
+      "cafe-chat-luong"
+    ],
+    "lat": 11.956,
+    "lng": 108.444,
+    "priceLevel": 2,
+    "avgCostVnd": 60000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "22:00"
+      }
+    ],
+    "description": "Quán cà phê specialty kết hợp xưởng rang, có thể tìm hiểu về hạt cà phê vùng Lâm Đồng.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-bicycle-up-cafe",
+    "name": "Bicycle Up Café",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "cafe",
+    "tags": [
+      "vintage",
+      "nho-xinh"
+    ],
+    "lat": 11.9425,
+    "lng": 108.435,
+    "priceLevel": 1,
+    "avgCostVnd": 40000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "22:00"
+      }
+    ],
+    "description": "Quán cà phê nhỏ trang trí phong cách vintage ở khu trung tâm.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-tui-mo-to",
+    "name": "Túi Mơ To",
+    "city": "da-lat",
+    "area": "phia-bac",
+    "category": "cafe",
+    "tags": [
+      "view-doi",
+      "hoa",
+      "check-in"
+    ],
+    "lat": 11.957,
+    "lng": 108.452,
+    "priceLevel": 2,
+    "avgCostVnd": 60000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "21:00"
+      }
+    ],
+    "description": "Quán cà phê có góc nhìn ra đồi và vườn hoa, nhiều chỗ ngồi ngoài trời.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-the-married-beans",
+    "name": "The Married Beans",
+    "city": "da-lat",
+    "area": "phia-bac",
+    "category": "cafe",
+    "tags": [
+      "view-thung-lung",
+      "chill"
+    ],
+    "lat": 11.952,
+    "lng": 108.4335,
+    "priceLevel": 2,
+    "avgCostVnd": 60000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "22:00"
+      }
+    ],
+    "description": "Quán cà phê có tầm nhìn ra thung lũng, không gian rộng thoáng.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-horizon-coffee",
+    "name": "Horizon Coffee",
+    "city": "da-lat",
+    "area": "trai-mat",
+    "category": "cafe",
+    "tags": [
+      "san-may",
+      "view",
+      "binh-minh"
+    ],
+    "lat": 11.96,
+    "lng": 108.49,
+    "priceLevel": 2,
+    "avgCostVnd": 60000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "06:00",
+        "close": "20:00"
+      },
+      {
+        "day": 1,
+        "open": "06:00",
+        "close": "20:00"
+      },
+      {
+        "day": 2,
+        "open": "06:00",
+        "close": "20:00"
+      },
+      {
+        "day": 3,
+        "open": "06:00",
+        "close": "20:00"
+      },
+      {
+        "day": 4,
+        "open": "06:00",
+        "close": "20:00"
+      },
+      {
+        "day": 5,
+        "open": "06:00",
+        "close": "20:00"
+      },
+      {
+        "day": 6,
+        "open": "06:00",
+        "close": "20:00"
+      }
+    ],
+    "description": "Quán cà phê trên đồi phía đông, thường được nhắc đến để ngắm mây buổi sáng.",
+    "needsVerification": true,
+    "bestTime": "sunrise"
+  },
+  {
+    "id": "dl-lululola-coffee",
+    "name": "Lululola Coffee",
+    "city": "da-lat",
+    "area": "tuyen-lam",
+    "category": "cafe",
+    "tags": [
+      "hoang-hon",
+      "nhac",
+      "dem",
+      "view"
+    ],
+    "lat": 11.907,
+    "lng": 108.457,
+    "priceLevel": 2,
+    "avgCostVnd": 80000,
+    "durationMin": 90,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "22:00"
+      }
+    ],
+    "editorPick": true,
+    "description": "Quán cà phê trên đèo Prenn ngắm hoàng hôn, có chương trình âm nhạc buổi tối theo lịch.",
+    "needsVerification": true,
+    "bestTime": "sunset",
+    "sameAs": [
+      "dl-view-dem-deo-prenn"
+    ]
+  },
+  {
+    "id": "dl-me-linh-coffee-garden",
+    "name": "Mê Linh Coffee Garden",
+    "city": "da-lat",
+    "area": "phia-tay",
+    "category": "cafe",
+    "tags": [
+      "doi-ca-phe",
+      "view",
+      "thien-nhien"
+    ],
+    "lat": 11.905,
+    "lng": 108.385,
+    "priceLevel": 2,
+    "avgCostVnd": 60000,
+    "durationMin": 75,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "18:00"
+      }
+    ],
+    "description": "Quán cà phê giữa đồi trồng cà phê ở Tà Nung, có thể tìm hiểu quy trình làm cà phê.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-panorama-cafe",
+    "name": "Panorama Café Trại Mát",
+    "city": "da-lat",
+    "area": "trai-mat",
+    "category": "cafe",
+    "tags": [
+      "view-doi",
+      "chill"
+    ],
+    "lat": 11.944,
+    "lng": 108.504,
+    "priceLevel": 2,
+    "avgCostVnd": 60000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "19:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "19:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "19:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "19:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "19:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "19:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "19:00"
+      }
+    ],
+    "description": "Quán cà phê view đồi ở khu Trại Mát, tiện ghé sau khi thăm chùa Ve Chai.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-cafe-san-may-cau-dat",
+    "name": "Cà phê săn mây Cầu Đất",
+    "city": "da-lat",
+    "area": "cau-dat",
+    "category": "cafe",
+    "tags": [
+      "binh-minh",
+      "san-may",
+      "view",
+      "xa-trung-tam",
+      "khu-vuc"
+    ],
+    "lat": 11.84,
+    "lng": 108.555,
+    "priceLevel": 2,
+    "avgCostVnd": 60000,
+    "durationMin": 75,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "05:00",
+        "close": "18:00"
+      },
+      {
+        "day": 1,
+        "open": "05:00",
+        "close": "18:00"
+      },
+      {
+        "day": 2,
+        "open": "05:00",
+        "close": "18:00"
+      },
+      {
+        "day": 3,
+        "open": "05:00",
+        "close": "18:00"
+      },
+      {
+        "day": 4,
+        "open": "05:00",
+        "close": "18:00"
+      },
+      {
+        "day": 5,
+        "open": "05:00",
+        "close": "18:00"
+      },
+      {
+        "day": 6,
+        "open": "05:00",
+        "close": "18:00"
+      }
+    ],
+    "description": "Khu vực có nhiều quán cà phê mở sớm để ngắm bình minh và biển mây trên đồi Cầu Đất.",
+    "needsVerification": true,
+    "bestTime": "sunrise"
+  },
+  {
+    "id": "dl-cafe-ven-ho-tuyen-lam",
+    "name": "Cà phê ven Hồ Tuyền Lâm",
+    "city": "da-lat",
+    "area": "tuyen-lam",
+    "category": "cafe",
+    "tags": [
+      "ho",
+      "rung-thong",
+      "yen-tinh",
+      "khu-vuc"
+    ],
+    "lat": 11.898,
+    "lng": 108.435,
+    "priceLevel": 2,
+    "avgCostVnd": 60000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "18:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "18:00"
+      }
+    ],
+    "description": "Các quán cà phê ven Hồ Tuyền Lâm, không gian yên tĩnh giữa rừng thông.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-cafe-thuy-ta",
+    "name": "Cà phê Thủy Tạ (Hồ Xuân Hương)",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "cafe",
+    "tags": [
+      "ho",
+      "bieu-tuong",
+      "lang-man"
+    ],
+    "lat": 11.9405,
+    "lng": 108.4435,
+    "priceLevel": 2,
+    "avgCostVnd": 60000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "22:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "22:00"
+      }
+    ],
+    "description": "Quán cà phê trong công trình Thủy Tạ nằm sát mặt Hồ Xuân Hương, tầm nhìn ra hồ.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-cafe-mai-anh-dao",
+    "name": "Cà phê đường Mai Anh Đào",
+    "city": "da-lat",
+    "area": "phia-bac",
+    "category": "cafe",
+    "tags": [
+      "view",
+      "doi",
+      "khu-vuc"
+    ],
+    "lat": 11.962,
+    "lng": 108.45,
+    "priceLevel": 2,
+    "avgCostVnd": 60000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "21:00"
+      }
+    ],
+    "description": "Cung đường Mai Anh Đào có nhiều quán cà phê nhìn ra đồi và thung lũng phía bắc.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-cafe-ba-thang-hai",
+    "name": "Cà phê kiểu Nhật/Hàn khu Ba Tháng Hai",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "cafe",
+    "tags": [
+      "tre-trung",
+      "check-in",
+      "khu-vuc"
+    ],
+    "lat": 11.9438,
+    "lng": 108.4345,
+    "priceLevel": 2,
+    "avgCostVnd": 60000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "08:00",
+        "close": "22:00"
+      },
+      {
+        "day": 1,
+        "open": "08:00",
+        "close": "22:00"
+      },
+      {
+        "day": 2,
+        "open": "08:00",
+        "close": "22:00"
+      },
+      {
+        "day": 3,
+        "open": "08:00",
+        "close": "22:00"
+      },
+      {
+        "day": 4,
+        "open": "08:00",
+        "close": "22:00"
+      },
+      {
+        "day": 5,
+        "open": "08:00",
+        "close": "22:00"
+      },
+      {
+        "day": 6,
+        "open": "08:00",
+        "close": "22:00"
+      }
+    ],
+    "description": "Khu phố Ba Tháng Hai có nhiều tiệm cà phê trang trí trẻ trung, nhiều góc chụp ảnh.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-banh-can-nha-chung",
+    "name": "Bánh căn Nhà Chung",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "food",
+    "meals": [
+      "breakfast",
+      "lunch"
+    ],
+    "tags": [
+      "banh-can",
+      "dac-san",
+      "dia-phuong"
+    ],
+    "lat": 11.9395,
+    "lng": 108.4365,
+    "priceLevel": 1,
+    "avgCostVnd": 40000,
+    "durationMin": 45,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "06:00",
+        "close": "17:00"
+      },
+      {
+        "day": 1,
+        "open": "06:00",
+        "close": "17:00"
+      },
+      {
+        "day": 2,
+        "open": "06:00",
+        "close": "17:00"
+      },
+      {
+        "day": 3,
+        "open": "06:00",
+        "close": "17:00"
+      },
+      {
+        "day": 4,
+        "open": "06:00",
+        "close": "17:00"
+      },
+      {
+        "day": 5,
+        "open": "06:00",
+        "close": "17:00"
+      },
+      {
+        "day": 6,
+        "open": "06:00",
+        "close": "17:00"
+      }
+    ],
+    "editorPick": true,
+    "description": "Quán bánh căn quen thuộc trên đường Nhà Chung, bánh nóng ăn kèm nước chấm và xíu mại.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-banh-mi-xiu-mai-hoang-dieu",
+    "name": "Bánh mì xíu mại Hoàng Diệu",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "food",
+    "meals": [
+      "breakfast"
+    ],
+    "tags": [
+      "xiu-mai",
+      "dac-san",
+      "an-sang"
+    ],
+    "lat": 11.9372,
+    "lng": 108.4322,
+    "priceLevel": 1,
+    "avgCostVnd": 30000,
+    "durationMin": 45,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "06:00",
+        "close": "10:30"
+      },
+      {
+        "day": 1,
+        "open": "06:00",
+        "close": "10:30"
+      },
+      {
+        "day": 2,
+        "open": "06:00",
+        "close": "10:30"
+      },
+      {
+        "day": 3,
+        "open": "06:00",
+        "close": "10:30"
+      },
+      {
+        "day": 4,
+        "open": "06:00",
+        "close": "10:30"
+      },
+      {
+        "day": 5,
+        "open": "06:00",
+        "close": "10:30"
+      },
+      {
+        "day": 6,
+        "open": "06:00",
+        "close": "10:30"
+      }
+    ],
+    "editorPick": true,
+    "description": "Món bánh mì chấm xíu mại nóng đặc trưng buổi sáng Đà Lạt, thường đông khách sớm.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-banh-uot-long-ga-trang",
+    "name": "Bánh ướt lòng gà Trang",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "food",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "tags": [
+      "banh-uot",
+      "long-ga",
+      "dac-san"
+    ],
+    "lat": 11.9455,
+    "lng": 108.4395,
+    "priceLevel": 1,
+    "avgCostVnd": 45000,
+    "durationMin": 45,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "day": 1,
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "day": 2,
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "day": 3,
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "day": 4,
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "day": 5,
+        "open": "06:00",
+        "close": "21:00"
+      },
+      {
+        "day": 6,
+        "open": "06:00",
+        "close": "21:00"
+      }
+    ],
+    "description": "Quán bánh ướt lòng gà trên đường Tăng Bạt Hổ, món ăn được nhiều du khách tìm đến.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-lien-hoa-bakery",
+    "name": "Tiệm bánh Liên Hoa",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "food",
+    "meals": [
+      "breakfast"
+    ],
+    "tags": [
+      "banh-mi",
+      "banh-ngot",
+      "an-sang"
+    ],
+    "lat": 11.9437,
+    "lng": 108.4355,
+    "priceLevel": 1,
+    "avgCostVnd": 30000,
+    "durationMin": 45,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "06:00",
+        "close": "23:00"
+      },
+      {
+        "day": 1,
+        "open": "06:00",
+        "close": "23:00"
+      },
+      {
+        "day": 2,
+        "open": "06:00",
+        "close": "23:00"
+      },
+      {
+        "day": 3,
+        "open": "06:00",
+        "close": "23:00"
+      },
+      {
+        "day": 4,
+        "open": "06:00",
+        "close": "23:00"
+      },
+      {
+        "day": 5,
+        "open": "06:00",
+        "close": "23:00"
+      },
+      {
+        "day": 6,
+        "open": "06:00",
+        "close": "23:00"
+      }
+    ],
+    "description": "Tiệm bánh lâu năm ở trung tâm với bánh mì và nhiều loại bánh ngọt, tiện mua ăn sáng.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-nem-nuong-ba-hung",
+    "name": "Nem nướng Bà Hùng",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "food",
+    "meals": [
+      "lunch",
+      "dinner"
+    ],
+    "tags": [
+      "nem-nuong",
+      "dac-san"
+    ],
+    "lat": 11.948,
+    "lng": 108.4345,
+    "priceLevel": 2,
+    "avgCostVnd": 50000,
+    "durationMin": 45,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "21:00"
+      }
+    ],
+    "description": "Quán nem nướng cuốn bánh tráng và rau, chấm nước sốt đặc trưng, trên đường Phan Đình Phùng.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-lau-ga-la-e-tao-ngo",
+    "name": "Lẩu gà lá é Tao Ngộ",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "food",
+    "meals": [
+      "lunch",
+      "dinner"
+    ],
+    "tags": [
+      "lau",
+      "nhom",
+      "dac-san"
+    ],
+    "lat": 11.9338,
+    "lng": 108.4425,
+    "priceLevel": 2,
+    "avgCostVnd": 150000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 1,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 2,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 3,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 4,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 5,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 6,
+        "open": "10:00",
+        "close": "22:00"
+      }
+    ],
+    "editorPick": true,
+    "description": "Quán lẩu gà lá é nổi tiếng, phù hợp đi nhóm vào những tối se lạnh.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-lau-bo-ba-toa",
+    "name": "Lẩu bò Ba Toa",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "food",
+    "meals": [
+      "lunch",
+      "dinner"
+    ],
+    "tags": [
+      "lau",
+      "lau-bo",
+      "nhom"
+    ],
+    "lat": 11.937,
+    "lng": 108.433,
+    "priceLevel": 2,
+    "avgCostVnd": 120000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 1,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 2,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 3,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 4,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 5,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 6,
+        "open": "10:00",
+        "close": "22:00"
+      }
+    ],
+    "description": "Quán lẩu bò quen thuộc với người địa phương, phù hợp đi nhóm.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-le-rabelais",
+    "name": "Le Rabelais (Dalat Palace)",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "food",
+    "meals": [
+      "dinner"
+    ],
+    "tags": [
+      "fine-dining",
+      "am-thuc-phap",
+      "lang-man"
+    ],
+    "lat": 11.9385,
+    "lng": 108.441,
+    "priceLevel": 3,
+    "avgCostVnd": 1000000,
+    "durationMin": 90,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "18:00",
+        "close": "22:00"
+      },
+      {
+        "day": 1,
+        "open": "18:00",
+        "close": "22:00"
+      },
+      {
+        "day": 2,
+        "open": "18:00",
+        "close": "22:00"
+      },
+      {
+        "day": 3,
+        "open": "18:00",
+        "close": "22:00"
+      },
+      {
+        "day": 4,
+        "open": "18:00",
+        "close": "22:00"
+      },
+      {
+        "day": 5,
+        "open": "18:00",
+        "close": "22:00"
+      },
+      {
+        "day": 6,
+        "open": "18:00",
+        "close": "22:00"
+      }
+    ],
+    "description": "Nhà hàng ẩm thực Pháp trong khách sạn Dalat Palace, phù hợp bữa tối đặc biệt; nên đặt chỗ trước.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-am-thuc-cho-dem",
+    "name": "Khu ẩm thực chợ đêm Đà Lạt",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "food",
+    "meals": [
+      "dinner"
+    ],
+    "tags": [
+      "an-vat",
+      "dem",
+      "dac-san",
+      "khu-vuc"
+    ],
+    "lat": 11.9423,
+    "lng": 108.4366,
+    "priceLevel": 2,
+    "avgCostVnd": 80000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "17:00",
+        "close": "23:00"
+      },
+      {
+        "day": 1,
+        "open": "17:00",
+        "close": "23:00"
+      },
+      {
+        "day": 2,
+        "open": "17:00",
+        "close": "23:00"
+      },
+      {
+        "day": 3,
+        "open": "17:00",
+        "close": "23:00"
+      },
+      {
+        "day": 4,
+        "open": "17:00",
+        "close": "23:00"
+      },
+      {
+        "day": 5,
+        "open": "17:00",
+        "close": "23:00"
+      },
+      {
+        "day": 6,
+        "open": "17:00",
+        "close": "23:00"
+      }
+    ],
+    "description": "Khu hàng quán quanh chợ đêm với nhiều món ăn vặt và món nóng; nên hỏi giá trước khi gọi món.",
+    "needsVerification": true,
+    "sameAs": [
+      "dl-cho-dem-da-lat"
+    ]
+  },
+  {
+    "id": "dl-oc-ba-thang-hai",
+    "name": "Quán ốc khu Ba Tháng Hai",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "food",
+    "meals": [
+      "dinner"
+    ],
+    "tags": [
+      "oc",
+      "nhom",
+      "dem",
+      "khu-vuc"
+    ],
+    "lat": 11.9435,
+    "lng": 108.4335,
+    "priceLevel": 2,
+    "avgCostVnd": 120000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "16:00",
+        "close": "23:00"
+      },
+      {
+        "day": 1,
+        "open": "16:00",
+        "close": "23:00"
+      },
+      {
+        "day": 2,
+        "open": "16:00",
+        "close": "23:00"
+      },
+      {
+        "day": 3,
+        "open": "16:00",
+        "close": "23:00"
+      },
+      {
+        "day": 4,
+        "open": "16:00",
+        "close": "23:00"
+      },
+      {
+        "day": 5,
+        "open": "16:00",
+        "close": "23:00"
+      },
+      {
+        "day": 6,
+        "open": "16:00",
+        "close": "23:00"
+      }
+    ],
+    "description": "Khu vực có nhiều quán ốc và đồ nhậu nhẹ buổi tối, phù hợp đi nhóm.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-bun-bo-cho-da-lat",
+    "name": "Bún bò khu chợ Đà Lạt",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "food",
+    "meals": [
+      "breakfast"
+    ],
+    "tags": [
+      "bun-bo",
+      "mon-nuoc",
+      "an-sang",
+      "khu-vuc"
+    ],
+    "lat": 11.943,
+    "lng": 108.4375,
+    "priceLevel": 1,
+    "avgCostVnd": 40000,
+    "durationMin": 45,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "06:00",
+        "close": "11:00"
+      },
+      {
+        "day": 1,
+        "open": "06:00",
+        "close": "11:00"
+      },
+      {
+        "day": 2,
+        "open": "06:00",
+        "close": "11:00"
+      },
+      {
+        "day": 3,
+        "open": "06:00",
+        "close": "11:00"
+      },
+      {
+        "day": 4,
+        "open": "06:00",
+        "close": "11:00"
+      },
+      {
+        "day": 5,
+        "open": "06:00",
+        "close": "11:00"
+      },
+      {
+        "day": 6,
+        "open": "06:00",
+        "close": "11:00"
+      }
+    ],
+    "description": "Quanh chợ Đà Lạt có nhiều hàng bún bò bán buổi sáng cho bữa ăn nóng.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-pho-hu-tieu-phan-dinh-phung",
+    "name": "Phở, hủ tiếu khu Phan Đình Phùng",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "food",
+    "meals": [
+      "breakfast"
+    ],
+    "tags": [
+      "pho",
+      "hu-tieu",
+      "mon-nuoc",
+      "an-sang",
+      "khu-vuc"
+    ],
+    "lat": 11.947,
+    "lng": 108.4345,
+    "priceLevel": 1,
+    "avgCostVnd": 40000,
+    "durationMin": 45,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "06:00",
+        "close": "11:00"
+      },
+      {
+        "day": 1,
+        "open": "06:00",
+        "close": "11:00"
+      },
+      {
+        "day": 2,
+        "open": "06:00",
+        "close": "11:00"
+      },
+      {
+        "day": 3,
+        "open": "06:00",
+        "close": "11:00"
+      },
+      {
+        "day": 4,
+        "open": "06:00",
+        "close": "11:00"
+      },
+      {
+        "day": 5,
+        "open": "06:00",
+        "close": "11:00"
+      },
+      {
+        "day": 6,
+        "open": "06:00",
+        "close": "11:00"
+      }
+    ],
+    "description": "Đường Phan Đình Phùng có nhiều quán phở, hủ tiếu phục vụ bữa sáng.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-banh-beo-banh-nam-cho",
+    "name": "Bánh bèo, bánh nậm khu chợ Đà Lạt",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "food",
+    "meals": [
+      "breakfast",
+      "lunch"
+    ],
+    "tags": [
+      "an-nhe",
+      "banh-dan-gian",
+      "khu-vuc"
+    ],
+    "lat": 11.9428,
+    "lng": 108.4372,
+    "priceLevel": 1,
+    "avgCostVnd": 30000,
+    "durationMin": 45,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "14:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "14:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "14:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "14:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "14:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "14:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "14:00"
+      }
+    ],
+    "description": "Các hàng bánh bèo, bánh nậm, bánh bột lọc quanh chợ, phù hợp bữa nhẹ.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-com-nieu-bui-thi-xuan",
+    "name": "Cơm niêu, cơm gia đình khu Bùi Thị Xuân",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "food",
+    "meals": [
+      "lunch",
+      "dinner"
+    ],
+    "tags": [
+      "com",
+      "gia-dinh",
+      "com-nieu",
+      "khu-vuc"
+    ],
+    "lat": 11.9455,
+    "lng": 108.442,
+    "priceLevel": 2,
+    "avgCostVnd": 100000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "10:00",
+        "close": "21:00"
+      },
+      {
+        "day": 1,
+        "open": "10:00",
+        "close": "21:00"
+      },
+      {
+        "day": 2,
+        "open": "10:00",
+        "close": "21:00"
+      },
+      {
+        "day": 3,
+        "open": "10:00",
+        "close": "21:00"
+      },
+      {
+        "day": 4,
+        "open": "10:00",
+        "close": "21:00"
+      },
+      {
+        "day": 5,
+        "open": "10:00",
+        "close": "21:00"
+      },
+      {
+        "day": 6,
+        "open": "10:00",
+        "close": "21:00"
+      }
+    ],
+    "description": "Khu vực có các quán cơm niêu, cơm gia đình phù hợp bữa chính cho nhóm.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-lau-de-hai-ba-trung",
+    "name": "Lẩu dê, lẩu bò khu Hai Bà Trưng",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "food",
+    "meals": [
+      "dinner"
+    ],
+    "tags": [
+      "lau",
+      "nhom",
+      "dem",
+      "khu-vuc"
+    ],
+    "lat": 11.946,
+    "lng": 108.431,
+    "priceLevel": 2,
+    "avgCostVnd": 120000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "15:00",
+        "close": "23:00"
+      },
+      {
+        "day": 1,
+        "open": "15:00",
+        "close": "23:00"
+      },
+      {
+        "day": 2,
+        "open": "15:00",
+        "close": "23:00"
+      },
+      {
+        "day": 3,
+        "open": "15:00",
+        "close": "23:00"
+      },
+      {
+        "day": 4,
+        "open": "15:00",
+        "close": "23:00"
+      },
+      {
+        "day": 5,
+        "open": "15:00",
+        "close": "23:00"
+      },
+      {
+        "day": 6,
+        "open": "15:00",
+        "close": "23:00"
+      }
+    ],
+    "description": "Đường Hai Bà Trưng có nhiều quán lẩu dê, lẩu bò mở đến tối.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-ga-nuong-trai-mat",
+    "name": "Gà nướng, BBQ khu Trại Mát",
+    "city": "da-lat",
+    "area": "trai-mat",
+    "category": "food",
+    "meals": [
+      "lunch",
+      "dinner"
+    ],
+    "tags": [
+      "nuong",
+      "nhom",
+      "khu-vuc"
+    ],
+    "lat": 11.945,
+    "lng": 108.497,
+    "priceLevel": 2,
+    "avgCostVnd": 120000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "10:00",
+        "close": "20:00"
+      },
+      {
+        "day": 1,
+        "open": "10:00",
+        "close": "20:00"
+      },
+      {
+        "day": 2,
+        "open": "10:00",
+        "close": "20:00"
+      },
+      {
+        "day": 3,
+        "open": "10:00",
+        "close": "20:00"
+      },
+      {
+        "day": 4,
+        "open": "10:00",
+        "close": "20:00"
+      },
+      {
+        "day": 5,
+        "open": "10:00",
+        "close": "20:00"
+      },
+      {
+        "day": 6,
+        "open": "10:00",
+        "close": "20:00"
+      }
+    ],
+    "description": "Một số quán nướng, gà nướng quanh khu Trại Mát, tiện ăn trưa khi tham quan phía đông.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-chay-truc-lam",
+    "name": "Quán chay khu Thiền viện Trúc Lâm",
+    "city": "da-lat",
+    "area": "tuyen-lam",
+    "category": "food",
+    "meals": [
+      "lunch"
+    ],
+    "tags": [
+      "chay",
+      "an-nhe",
+      "khu-vuc"
+    ],
+    "lat": 11.903,
+    "lng": 108.438,
+    "priceLevel": 2,
+    "avgCostVnd": 50000,
+    "durationMin": 45,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "10:00",
+        "close": "14:00"
+      },
+      {
+        "day": 1,
+        "open": "10:00",
+        "close": "14:00"
+      },
+      {
+        "day": 2,
+        "open": "10:00",
+        "close": "14:00"
+      },
+      {
+        "day": 3,
+        "open": "10:00",
+        "close": "14:00"
+      },
+      {
+        "day": 4,
+        "open": "10:00",
+        "close": "14:00"
+      },
+      {
+        "day": 5,
+        "open": "10:00",
+        "close": "14:00"
+      },
+      {
+        "day": 6,
+        "open": "10:00",
+        "close": "14:00"
+      }
+    ],
+    "description": "Quán ăn chay đơn giản gần khu Thiền viện Trúc Lâm, phục vụ bữa trưa.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-nha-hang-ven-ho-tuyen-lam",
+    "name": "Nhà hàng ven Hồ Tuyền Lâm",
+    "city": "da-lat",
+    "area": "tuyen-lam",
+    "category": "food",
+    "meals": [
+      "lunch",
+      "dinner"
+    ],
+    "tags": [
+      "view-ho",
+      "gia-dinh",
+      "khu-vuc"
+    ],
+    "lat": 11.897,
+    "lng": 108.432,
+    "priceLevel": 3,
+    "avgCostVnd": 250000,
+    "durationMin": 75,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "10:00",
+        "close": "21:00"
+      },
+      {
+        "day": 1,
+        "open": "10:00",
+        "close": "21:00"
+      },
+      {
+        "day": 2,
+        "open": "10:00",
+        "close": "21:00"
+      },
+      {
+        "day": 3,
+        "open": "10:00",
+        "close": "21:00"
+      },
+      {
+        "day": 4,
+        "open": "10:00",
+        "close": "21:00"
+      },
+      {
+        "day": 5,
+        "open": "10:00",
+        "close": "21:00"
+      },
+      {
+        "day": 6,
+        "open": "10:00",
+        "close": "21:00"
+      }
+    ],
+    "description": "Các nhà hàng ven Hồ Tuyền Lâm có view hồ, giá thường cao hơn trung tâm.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-quan-an-chan-nui-langbiang",
+    "name": "Quán ăn chân núi Langbiang",
+    "city": "da-lat",
+    "area": "langbiang",
+    "category": "food",
+    "meals": [
+      "lunch"
+    ],
+    "tags": [
+      "ga-nuong",
+      "com-lam",
+      "dia-phuong",
+      "khu-vuc"
+    ],
+    "lat": 12.032,
+    "lng": 108.438,
+    "priceLevel": 2,
+    "avgCostVnd": 120000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "day": 1,
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "day": 2,
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "day": 3,
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "day": 4,
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "day": 5,
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "day": 6,
+        "open": "09:00",
+        "close": "17:00"
+      }
+    ],
+    "description": "Hàng quán gần chân núi Langbiang thường có gà nướng, cơm lam cho bữa trưa sau khi leo núi.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-quan-an-thung-lung-tinh-yeu",
+    "name": "Quán ăn khu Thung lũng Tình Yêu",
+    "city": "da-lat",
+    "area": "phia-bac",
+    "category": "food",
+    "meals": [
+      "lunch"
+    ],
+    "tags": [
+      "com",
+      "an-nhe",
+      "khu-vuc"
+    ],
+    "lat": 11.9765,
+    "lng": 108.449,
+    "priceLevel": 2,
+    "avgCostVnd": 100000,
+    "durationMin": 45,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "day": 1,
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "day": 2,
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "day": 3,
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "day": 4,
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "day": 5,
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "day": 6,
+        "open": "09:00",
+        "close": "17:00"
+      }
+    ],
+    "description": "Các quán cơm, món ăn nhẹ gần cổng Thung lũng Tình Yêu, tiện cho bữa trưa ở phía bắc.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-banh-can-phan-dinh-phung",
+    "name": "Bánh căn, bánh xèo khu Phan Đình Phùng",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "food",
+    "meals": [
+      "breakfast"
+    ],
+    "tags": [
+      "banh-can",
+      "banh-xeo",
+      "an-sang",
+      "khu-vuc"
+    ],
+    "lat": 11.9475,
+    "lng": 108.435,
+    "priceLevel": 1,
+    "avgCostVnd": 35000,
+    "durationMin": 45,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "06:00",
+        "close": "11:00"
+      },
+      {
+        "day": 1,
+        "open": "06:00",
+        "close": "11:00"
+      },
+      {
+        "day": 2,
+        "open": "06:00",
+        "close": "11:00"
+      },
+      {
+        "day": 3,
+        "open": "06:00",
+        "close": "11:00"
+      },
+      {
+        "day": 4,
+        "open": "06:00",
+        "close": "11:00"
+      },
+      {
+        "day": 5,
+        "open": "06:00",
+        "close": "11:00"
+      },
+      {
+        "day": 6,
+        "open": "06:00",
+        "close": "11:00"
+      }
+    ],
+    "description": "Khu Phan Đình Phùng có nhiều hàng bánh căn, bánh xèo nhỏ bán buổi sáng.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-chay-trung-tam",
+    "name": "Quán chay khu trung tâm",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "food",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "tags": [
+      "chay",
+      "thanh-dam",
+      "khu-vuc"
+    ],
+    "lat": 11.9445,
+    "lng": 108.438,
+    "priceLevel": 2,
+    "avgCostVnd": 50000,
+    "durationMin": 45,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "21:00"
+      }
+    ],
+    "description": "Khu trung tâm có một số quán chay phục vụ cả ngày, phù hợp người ăn chay.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-am-thuc-au-truong-cong-dinh",
+    "name": "Nhà hàng Âu, pizza khu Trương Công Định",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "food",
+    "meals": [
+      "lunch",
+      "dinner"
+    ],
+    "tags": [
+      "am-thuc-au",
+      "pizza",
+      "du-khach",
+      "khu-vuc"
+    ],
+    "lat": 11.9425,
+    "lng": 108.4355,
+    "priceLevel": 3,
+    "avgCostVnd": 180000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "day": 1,
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "day": 2,
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "day": 3,
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "day": 4,
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "day": 5,
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "day": 6,
+        "open": "11:00",
+        "close": "22:00"
+      }
+    ],
+    "description": "Đường Trương Công Định có nhiều quán Âu, pizza phục vụ khách du lịch.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-nuong-ngoi-ba-thang-tu",
+    "name": "Nướng ngói khu Ba Tháng Tư",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "food",
+    "meals": [
+      "dinner"
+    ],
+    "tags": [
+      "nuong",
+      "nhom",
+      "dem",
+      "khu-vuc"
+    ],
+    "lat": 11.9345,
+    "lng": 108.4435,
+    "priceLevel": 2,
+    "avgCostVnd": 130000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "16:00",
+        "close": "23:00"
+      },
+      {
+        "day": 1,
+        "open": "16:00",
+        "close": "23:00"
+      },
+      {
+        "day": 2,
+        "open": "16:00",
+        "close": "23:00"
+      },
+      {
+        "day": 3,
+        "open": "16:00",
+        "close": "23:00"
+      },
+      {
+        "day": 4,
+        "open": "16:00",
+        "close": "23:00"
+      },
+      {
+        "day": 5,
+        "open": "16:00",
+        "close": "23:00"
+      },
+      {
+        "day": 6,
+        "open": "16:00",
+        "close": "23:00"
+      }
+    ],
+    "description": "Khu vực có các quán nướng ngói, đồ nướng buổi tối phù hợp trời lạnh.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-banh-can-le",
+    "name": "Bánh căn Lệ",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "food",
+    "meals": [
+      "breakfast",
+      "lunch"
+    ],
+    "tags": [
+      "banh-can",
+      "dac-san"
+    ],
+    "lat": 11.944,
+    "lng": 108.447,
+    "priceLevel": 1,
+    "avgCostVnd": 40000,
+    "durationMin": 45,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "06:00",
+        "close": "17:00"
+      },
+      {
+        "day": 1,
+        "open": "06:00",
+        "close": "17:00"
+      },
+      {
+        "day": 2,
+        "open": "06:00",
+        "close": "17:00"
+      },
+      {
+        "day": 3,
+        "open": "06:00",
+        "close": "17:00"
+      },
+      {
+        "day": 4,
+        "open": "06:00",
+        "close": "17:00"
+      },
+      {
+        "day": 5,
+        "open": "06:00",
+        "close": "17:00"
+      },
+      {
+        "day": 6,
+        "open": "06:00",
+        "close": "17:00"
+      }
+    ],
+    "description": "Quán bánh căn được nhiều người nhắc tới ở khu Yersin; vị trí và giờ cần kiểm chứng.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-ganesh-indian",
+    "name": "Nhà hàng Ấn Độ Ganesh",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "food",
+    "meals": [
+      "lunch",
+      "dinner"
+    ],
+    "tags": [
+      "am-thuc-an-do",
+      "du-khach",
+      "chay"
+    ],
+    "lat": 11.9445,
+    "lng": 108.437,
+    "priceLevel": 2,
+    "avgCostVnd": 150000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "day": 1,
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "day": 2,
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "day": 3,
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "day": 4,
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "day": 5,
+        "open": "11:00",
+        "close": "22:00"
+      },
+      {
+        "day": 6,
+        "open": "11:00",
+        "close": "22:00"
+      }
+    ],
+    "description": "Nhà hàng món Ấn Độ ở trung tâm, có lựa chọn chay; cần kiểm chứng địa chỉ và giờ mở cửa.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-da-quy-restaurant",
+    "name": "Nhà hàng Dã Quỳ",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "food",
+    "meals": [
+      "lunch",
+      "dinner"
+    ],
+    "tags": [
+      "mon-viet",
+      "du-khach"
+    ],
+    "lat": 11.943,
+    "lng": 108.435,
+    "priceLevel": 2,
+    "avgCostVnd": 120000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 1,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 2,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 3,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 4,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 5,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 6,
+        "open": "10:00",
+        "close": "22:00"
+      }
+    ],
+    "description": "Quán món Việt khu Trương Công Định thường được khách du lịch nhắc tới; cần kiểm chứng thông tin.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-goc-ha-thanh",
+    "name": "Nhà hàng Góc Hà Thành",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "food",
+    "meals": [
+      "lunch",
+      "dinner"
+    ],
+    "tags": [
+      "mon-viet",
+      "du-khach"
+    ],
+    "lat": 11.9428,
+    "lng": 108.4353,
+    "priceLevel": 2,
+    "avgCostVnd": 120000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 1,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 2,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 3,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 4,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 5,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 6,
+        "open": "10:00",
+        "close": "22:00"
+      }
+    ],
+    "description": "Quán món Việt ở trung tâm phục vụ cả trưa và tối; cần kiểm chứng địa chỉ và giờ mở cửa.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-quan-an-cho-trai-mat",
+    "name": "Quán ăn sáng khu chợ Trại Mát",
+    "city": "da-lat",
+    "area": "trai-mat",
+    "category": "food",
+    "meals": [
+      "breakfast",
+      "lunch"
+    ],
+    "tags": [
+      "bun",
+      "banh-canh",
+      "dia-phuong",
+      "an-sang",
+      "khu-vuc"
+    ],
+    "lat": 11.9448,
+    "lng": 108.4962,
+    "priceLevel": 1,
+    "avgCostVnd": 35000,
+    "durationMin": 45,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "06:00",
+        "close": "11:00"
+      },
+      {
+        "day": 1,
+        "open": "06:00",
+        "close": "11:00"
+      },
+      {
+        "day": 2,
+        "open": "06:00",
+        "close": "11:00"
+      },
+      {
+        "day": 3,
+        "open": "06:00",
+        "close": "11:00"
+      },
+      {
+        "day": 4,
+        "open": "06:00",
+        "close": "11:00"
+      },
+      {
+        "day": 5,
+        "open": "06:00",
+        "close": "11:00"
+      },
+      {
+        "day": 6,
+        "open": "06:00",
+        "close": "11:00"
+      }
+    ],
+    "description": "Các hàng bún, bánh canh quanh chợ Trại Mát, tiện ăn sáng trước khi tham quan phía đông.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-quan-an-cho-lac-duong",
+    "name": "Quán ăn khu chợ Lạc Dương",
+    "city": "da-lat",
+    "area": "langbiang",
+    "category": "food",
+    "meals": [
+      "breakfast",
+      "lunch"
+    ],
+    "tags": [
+      "dia-phuong",
+      "an-sang",
+      "mon-nuoc",
+      "khu-vuc"
+    ],
+    "lat": 12.0048,
+    "lng": 108.4252,
+    "priceLevel": 1,
+    "avgCostVnd": 40000,
+    "durationMin": 45,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "06:00",
+        "close": "13:00"
+      },
+      {
+        "day": 1,
+        "open": "06:00",
+        "close": "13:00"
+      },
+      {
+        "day": 2,
+        "open": "06:00",
+        "close": "13:00"
+      },
+      {
+        "day": 3,
+        "open": "06:00",
+        "close": "13:00"
+      },
+      {
+        "day": 4,
+        "open": "06:00",
+        "close": "13:00"
+      },
+      {
+        "day": 5,
+        "open": "06:00",
+        "close": "13:00"
+      },
+      {
+        "day": 6,
+        "open": "06:00",
+        "close": "13:00"
+      }
+    ],
+    "description": "Hàng quán bình dân quanh chợ Lạc Dương, tiện ăn sáng hoặc trưa trên đường lên Langbiang.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-quan-an-datanla",
+    "name": "Quán ăn khu thác Datanla",
+    "city": "da-lat",
+    "area": "tuyen-lam",
+    "category": "food",
+    "meals": [
+      "lunch"
+    ],
+    "tags": [
+      "com",
+      "an-nhe",
+      "khu-vuc"
+    ],
+    "lat": 11.9015,
+    "lng": 108.449,
+    "priceLevel": 2,
+    "avgCostVnd": 100000,
+    "durationMin": 45,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "day": 1,
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "day": 2,
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "day": 3,
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "day": 4,
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "day": 5,
+        "open": "09:00",
+        "close": "17:00"
+      },
+      {
+        "day": 6,
+        "open": "09:00",
+        "close": "17:00"
+      }
+    ],
+    "description": "Các quán ăn quanh khu thác Datanla phục vụ bữa trưa cho khách tham quan.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-quan-an-cau-dat",
+    "name": "Quán ăn khu Cầu Đất",
+    "city": "da-lat",
+    "area": "cau-dat",
+    "category": "food",
+    "meals": [
+      "breakfast",
+      "lunch"
+    ],
+    "tags": [
+      "dia-phuong",
+      "an-sang",
+      "mon-nuoc",
+      "xa-trung-tam",
+      "khu-vuc"
+    ],
+    "lat": 11.836,
+    "lng": 108.56,
+    "priceLevel": 2,
+    "avgCostVnd": 50000,
+    "durationMin": 45,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "06:00",
+        "close": "14:00"
+      },
+      {
+        "day": 1,
+        "open": "06:00",
+        "close": "14:00"
+      },
+      {
+        "day": 2,
+        "open": "06:00",
+        "close": "14:00"
+      },
+      {
+        "day": 3,
+        "open": "06:00",
+        "close": "14:00"
+      },
+      {
+        "day": 4,
+        "open": "06:00",
+        "close": "14:00"
+      },
+      {
+        "day": 5,
+        "open": "06:00",
+        "close": "14:00"
+      },
+      {
+        "day": 6,
+        "open": "06:00",
+        "close": "14:00"
+      }
+    ],
+    "description": "Hàng quán địa phương quanh khu đồi chè Cầu Đất, tiện ăn sáng sau khi săn mây hoặc ăn trưa.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-banh-trang-nuong-di-dinh",
+    "name": "Bánh tráng nướng Dì Đinh",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "food",
+    "tags": [
+      "an-vat",
+      "banh-trang-nuong",
+      "dem",
+      "dac-san"
+    ],
+    "lat": 11.937,
+    "lng": 108.4325,
+    "priceLevel": 1,
+    "avgCostVnd": 30000,
+    "durationMin": 30,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "14:00",
+        "close": "22:00"
+      },
+      {
+        "day": 1,
+        "open": "14:00",
+        "close": "22:00"
+      },
+      {
+        "day": 2,
+        "open": "14:00",
+        "close": "22:00"
+      },
+      {
+        "day": 3,
+        "open": "14:00",
+        "close": "22:00"
+      },
+      {
+        "day": 4,
+        "open": "14:00",
+        "close": "22:00"
+      },
+      {
+        "day": 5,
+        "open": "14:00",
+        "close": "22:00"
+      },
+      {
+        "day": 6,
+        "open": "14:00",
+        "close": "22:00"
+      }
+    ],
+    "description": "Quán bánh tráng nướng quen thuộc trên đường Hoàng Diệu, món ăn vặt nóng giòn buổi chiều tối.",
+    "needsVerification": true,
+    "bestTime": "evening"
+  },
+  {
+    "id": "dl-kem-bo-thanh-thao",
+    "name": "Kem bơ Thanh Thảo",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "food",
+    "tags": [
+      "an-vat",
+      "kem-bo",
+      "trang-mieng"
+    ],
+    "lat": 11.9445,
+    "lng": 108.436,
+    "priceLevel": 1,
+    "avgCostVnd": 30000,
+    "durationMin": 30,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "08:00",
+        "close": "22:00"
+      },
+      {
+        "day": 1,
+        "open": "08:00",
+        "close": "22:00"
+      },
+      {
+        "day": 2,
+        "open": "08:00",
+        "close": "22:00"
+      },
+      {
+        "day": 3,
+        "open": "08:00",
+        "close": "22:00"
+      },
+      {
+        "day": 4,
+        "open": "08:00",
+        "close": "22:00"
+      },
+      {
+        "day": 5,
+        "open": "08:00",
+        "close": "22:00"
+      },
+      {
+        "day": 6,
+        "open": "08:00",
+        "close": "22:00"
+      }
+    ],
+    "description": "Quán kem bơ dằm nổi tiếng ở trung tâm, ăn kèm kem dừa.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-sua-dau-nanh-hoa-sua",
+    "name": "Sữa đậu nành Hoa Sữa",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "food",
+    "tags": [
+      "an-vat",
+      "dem",
+      "do-uong-nong"
+    ],
+    "lat": 11.9437,
+    "lng": 108.4342,
+    "priceLevel": 1,
+    "avgCostVnd": 25000,
+    "durationMin": 30,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "15:00",
+        "close": "23:00"
+      },
+      {
+        "day": 1,
+        "open": "15:00",
+        "close": "23:00"
+      },
+      {
+        "day": 2,
+        "open": "15:00",
+        "close": "23:00"
+      },
+      {
+        "day": 3,
+        "open": "15:00",
+        "close": "23:00"
+      },
+      {
+        "day": 4,
+        "open": "15:00",
+        "close": "23:00"
+      },
+      {
+        "day": 5,
+        "open": "15:00",
+        "close": "23:00"
+      },
+      {
+        "day": 6,
+        "open": "15:00",
+        "close": "23:00"
+      }
+    ],
+    "description": "Quán sữa đậu nành nóng ăn kèm bánh, đông khách vào buổi tối se lạnh.",
+    "needsVerification": true,
+    "bestTime": "evening"
+  },
+  {
+    "id": "dl-che-tau-hu-cho",
+    "name": "Chè, tàu hũ khu chợ Đà Lạt",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "food",
+    "tags": [
+      "an-vat",
+      "che",
+      "trang-mieng",
+      "khu-vuc"
+    ],
+    "lat": 11.9432,
+    "lng": 108.4368,
+    "priceLevel": 1,
+    "avgCostVnd": 25000,
+    "durationMin": 30,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "14:00",
+        "close": "22:00"
+      },
+      {
+        "day": 1,
+        "open": "14:00",
+        "close": "22:00"
+      },
+      {
+        "day": 2,
+        "open": "14:00",
+        "close": "22:00"
+      },
+      {
+        "day": 3,
+        "open": "14:00",
+        "close": "22:00"
+      },
+      {
+        "day": 4,
+        "open": "14:00",
+        "close": "22:00"
+      },
+      {
+        "day": 5,
+        "open": "14:00",
+        "close": "22:00"
+      },
+      {
+        "day": 6,
+        "open": "14:00",
+        "close": "22:00"
+      }
+    ],
+    "description": "Quanh chợ Đà Lạt có nhiều hàng chè, tàu hũ nóng cho buổi chiều tối.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-cho-da-lat",
+    "name": "Chợ Đà Lạt",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "market",
+    "tags": [
+      "dac-san",
+      "mua-sam",
+      "dia-phuong"
+    ],
+    "lat": 11.9429,
+    "lng": 108.4371,
+    "priceLevel": 0,
+    "avgCostVnd": 0,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "06:00",
+        "close": "19:00"
+      },
+      {
+        "day": 1,
+        "open": "06:00",
+        "close": "19:00"
+      },
+      {
+        "day": 2,
+        "open": "06:00",
+        "close": "19:00"
+      },
+      {
+        "day": 3,
+        "open": "06:00",
+        "close": "19:00"
+      },
+      {
+        "day": 4,
+        "open": "06:00",
+        "close": "19:00"
+      },
+      {
+        "day": 5,
+        "open": "06:00",
+        "close": "19:00"
+      },
+      {
+        "day": 6,
+        "open": "06:00",
+        "close": "19:00"
+      }
+    ],
+    "editorPick": true,
+    "description": "Chợ trung tâm lớn nhất thành phố với nông sản, đặc sản, mứt và quà lưu niệm.",
+    "needsVerification": true,
+    "bestTime": "morning",
+    "sameAs": [
+      "dl-cho-dac-san-da-lat"
+    ]
+  },
+  {
+    "id": "dl-cho-dem-da-lat",
+    "name": "Chợ đêm Đà Lạt",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "market",
+    "tags": [
+      "dem",
+      "an-vat",
+      "mua-sam",
+      "check-in"
+    ],
+    "lat": 11.9423,
+    "lng": 108.4366,
+    "priceLevel": 0,
+    "avgCostVnd": 0,
+    "durationMin": 75,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "17:00",
+        "close": "23:00"
+      },
+      {
+        "day": 1,
+        "open": "17:00",
+        "close": "23:00"
+      },
+      {
+        "day": 2,
+        "open": "17:00",
+        "close": "23:00"
+      },
+      {
+        "day": 3,
+        "open": "17:00",
+        "close": "23:00"
+      },
+      {
+        "day": 4,
+        "open": "17:00",
+        "close": "23:00"
+      },
+      {
+        "day": 5,
+        "open": "17:00",
+        "close": "23:00"
+      },
+      {
+        "day": 6,
+        "open": "17:00",
+        "close": "23:00"
+      }
+    ],
+    "editorPick": true,
+    "description": "Chợ đêm trên đường Nguyễn Thị Minh Khai với hàng ăn, áo ấm và đồ lưu niệm, đông nhất vào buổi tối.",
+    "needsVerification": true,
+    "bestTime": "evening",
+    "sameAs": [
+      "dl-am-thuc-cho-dem"
+    ]
+  },
+  {
+    "id": "dl-pho-di-bo-da-lat",
+    "name": "Phố đi bộ Đà Lạt",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "nightlife",
+    "tags": [
+      "dem",
+      "di-bo",
+      "cuoi-tuan"
+    ],
+    "lat": 11.942,
+    "lng": 108.438,
+    "priceLevel": 0,
+    "avgCostVnd": 0,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 5,
+        "open": "18:00",
+        "close": "24:00"
+      },
+      {
+        "day": 6,
+        "open": "18:00",
+        "close": "24:00"
+      },
+      {
+        "day": 0,
+        "open": "18:00",
+        "close": "24:00"
+      }
+    ],
+    "description": "Khu phố đi bộ trung tâm hoạt động vào các tối cuối tuần, có biểu diễn đường phố và hàng quán.",
+    "needsVerification": true,
+    "bestTime": "evening"
+  },
+  {
+    "id": "dl-may-lang-thang",
+    "name": "Mây Lang Thang",
+    "city": "da-lat",
+    "area": "phia-bac",
+    "category": "nightlife",
+    "tags": [
+      "live-music",
+      "dem",
+      "lang-man"
+    ],
+    "lat": 11.953,
+    "lng": 108.467,
+    "priceLevel": 3,
+    "avgCostVnd": 500000,
+    "durationMin": 150,
+    "openingHours": [
+      {
+        "day": 5,
+        "open": "19:00",
+        "close": "22:00"
+      },
+      {
+        "day": 6,
+        "open": "19:00",
+        "close": "22:00"
+      },
+      {
+        "day": 0,
+        "open": "19:00",
+        "close": "22:00"
+      }
+    ],
+    "description": "Địa điểm tổ chức đêm nhạc trên đồi, thường có show vào cuối tuần; cần xem lịch và đặt vé trước.",
+    "needsVerification": true,
+    "bestTime": "evening"
+  },
+  {
+    "id": "dl-cho-dac-san-da-lat",
+    "name": "Khu hàng đặc sản quanh chợ Đà Lạt",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "shopping",
+    "tags": [
+      "qua",
+      "dac-san",
+      "mua-sam",
+      "khu-vuc"
+    ],
+    "lat": 11.9433,
+    "lng": 108.4375,
+    "priceLevel": 1,
+    "avgCostVnd": 0,
+    "durationMin": 45,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "21:00"
+      }
+    ],
+    "description": "Dãy cửa hàng mứt, atiso, trà và nông sản khô quanh chợ, tiện mua quà mang về.",
+    "needsVerification": true,
+    "sameAs": [
+      "dl-cho-da-lat"
+    ]
+  },
+  {
+    "id": "dl-cua-hang-atiso-tra",
+    "name": "Cửa hàng atiso, trà Cầu Đất khu trung tâm",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "shopping",
+    "tags": [
+      "qua",
+      "tra",
+      "atiso",
+      "khu-vuc"
+    ],
+    "lat": 11.942,
+    "lng": 108.436,
+    "priceLevel": 2,
+    "avgCostVnd": 0,
+    "durationMin": 30,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 1,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 2,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 3,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 4,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 5,
+        "open": "07:00",
+        "close": "21:00"
+      },
+      {
+        "day": 6,
+        "open": "07:00",
+        "close": "21:00"
+      }
+    ],
+    "description": "Các cửa hàng bán trà atiso, trà Cầu Đất và đặc sản đóng gói ở trung tâm.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-bar-truong-cong-dinh",
+    "name": "Bar, pub khu Trương Công Định",
+    "city": "da-lat",
+    "area": "trung-tam",
+    "category": "nightlife",
+    "tags": [
+      "bar",
+      "dem",
+      "du-khach",
+      "khu-vuc"
+    ],
+    "lat": 11.9428,
+    "lng": 108.4352,
+    "priceLevel": 2,
+    "avgCostVnd": 120000,
+    "durationMin": 90,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "19:00",
+        "close": "01:00"
+      },
+      {
+        "day": 1,
+        "open": "19:00",
+        "close": "01:00"
+      },
+      {
+        "day": 2,
+        "open": "19:00",
+        "close": "01:00"
+      },
+      {
+        "day": 3,
+        "open": "19:00",
+        "close": "01:00"
+      },
+      {
+        "day": 4,
+        "open": "19:00",
+        "close": "01:00"
+      },
+      {
+        "day": 5,
+        "open": "19:00",
+        "close": "01:00"
+      },
+      {
+        "day": 6,
+        "open": "19:00",
+        "close": "01:00"
+      }
+    ],
+    "description": "Khu phố có một số bar, pub nhỏ cho khách du lịch, mở đến khuya.",
+    "needsVerification": true,
+    "bestTime": "evening"
+  },
+  {
+    "id": "dl-view-dem-deo-prenn",
+    "name": "Ngắm thành phố về đêm đèo Prenn",
+    "city": "da-lat",
+    "area": "tuyen-lam",
+    "category": "nightlife",
+    "tags": [
+      "hoang-hon",
+      "view",
+      "dem",
+      "khu-vuc"
+    ],
+    "lat": 11.91,
+    "lng": 108.455,
+    "priceLevel": 2,
+    "avgCostVnd": 80000,
+    "durationMin": 90,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "day": 1,
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "day": 2,
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "day": 3,
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "day": 4,
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "day": 5,
+        "open": "17:00",
+        "close": "22:00"
+      },
+      {
+        "day": 6,
+        "open": "17:00",
+        "close": "22:00"
+      }
+    ],
+    "description": "Khu vực đèo Prenn có các quán cà phê ngắm hoàng hôn và ánh đèn thành phố về đêm.",
+    "needsVerification": true,
+    "bestTime": "evening",
+    "sameAs": [
+      "dl-lululola-coffee"
+    ]
+  },
+  {
+    "id": "dl-cho-lac-duong",
+    "name": "Chợ Lạc Dương",
+    "city": "da-lat",
+    "area": "langbiang",
+    "category": "market",
+    "tags": [
+      "cho-dia-phuong",
+      "dia-phuong"
+    ],
+    "lat": 12.005,
+    "lng": 108.425,
+    "priceLevel": 0,
+    "avgCostVnd": 0,
+    "durationMin": 45,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "06:00",
+        "close": "17:00"
+      },
+      {
+        "day": 1,
+        "open": "06:00",
+        "close": "17:00"
+      },
+      {
+        "day": 2,
+        "open": "06:00",
+        "close": "17:00"
+      },
+      {
+        "day": 3,
+        "open": "06:00",
+        "close": "17:00"
+      },
+      {
+        "day": 4,
+        "open": "06:00",
+        "close": "17:00"
+      },
+      {
+        "day": 5,
+        "open": "06:00",
+        "close": "17:00"
+      },
+      {
+        "day": 6,
+        "open": "06:00",
+        "close": "17:00"
+      }
+    ],
+    "description": "Chợ địa phương của thị trấn Lạc Dương, có nông sản và sản vật vùng cao.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-cho-trai-mat",
+    "name": "Chợ Trại Mát",
+    "city": "da-lat",
+    "area": "trai-mat",
+    "category": "market",
+    "tags": [
+      "cho-dia-phuong",
+      "dia-phuong"
+    ],
+    "lat": 11.945,
+    "lng": 108.496,
+    "priceLevel": 0,
+    "avgCostVnd": 0,
+    "durationMin": 30,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "06:00",
+        "close": "17:00"
+      },
+      {
+        "day": 1,
+        "open": "06:00",
+        "close": "17:00"
+      },
+      {
+        "day": 2,
+        "open": "06:00",
+        "close": "17:00"
+      },
+      {
+        "day": 3,
+        "open": "06:00",
+        "close": "17:00"
+      },
+      {
+        "day": 4,
+        "open": "06:00",
+        "close": "17:00"
+      },
+      {
+        "day": 5,
+        "open": "06:00",
+        "close": "17:00"
+      },
+      {
+        "day": 6,
+        "open": "06:00",
+        "close": "17:00"
+      }
+    ],
+    "description": "Chợ nhỏ gần ga Trại Mát, mang không khí sinh hoạt thường ngày của người dân.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-quan-an-toi-lac-duong",
+    "name": "Quán cơm – lẩu thị trấn Lạc Dương (khu chợ Lạc Dương)",
+    "city": "da-lat",
+    "area": "langbiang",
+    "category": "food",
+    "meals": [
+      "lunch",
+      "dinner"
+    ],
+    "tags": [
+      "dia-phuong",
+      "com",
+      "lau",
+      "khu-vuc"
+    ],
+    "lat": 12.0042,
+    "lng": 108.4268,
+    "priceLevel": 2,
+    "avgCostVnd": 100000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "10:00",
+        "close": "21:00"
+      },
+      {
+        "day": 1,
+        "open": "10:00",
+        "close": "21:00"
+      },
+      {
+        "day": 2,
+        "open": "10:00",
+        "close": "21:00"
+      },
+      {
+        "day": 3,
+        "open": "10:00",
+        "close": "21:00"
+      },
+      {
+        "day": 4,
+        "open": "10:00",
+        "close": "21:00"
+      },
+      {
+        "day": 5,
+        "open": "10:00",
+        "close": "21:00"
+      },
+      {
+        "day": 6,
+        "open": "10:00",
+        "close": "21:00"
+      }
+    ],
+    "description": "Các quán cơm, lẩu bình dân quanh chợ thị trấn Lạc Dương, tiện ăn tối sau khi đi Langbiang, Cù Lần, Thung lũng Vàng. Biên tập theo khu vực, cần kiểm chứng quán cụ thể.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-lau-nuong-mai-anh-dao",
+    "name": "Khu lẩu nướng đường Mai Anh Đào",
+    "city": "da-lat",
+    "area": "phia-bac",
+    "category": "food",
+    "meals": [
+      "lunch",
+      "dinner"
+    ],
+    "tags": [
+      "lau",
+      "nuong",
+      "nhom",
+      "dem",
+      "khu-vuc"
+    ],
+    "lat": 11.9635,
+    "lng": 108.4515,
+    "priceLevel": 2,
+    "avgCostVnd": 150000,
+    "durationMin": 60,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 1,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 2,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 3,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 4,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 5,
+        "open": "10:00",
+        "close": "22:00"
+      },
+      {
+        "day": 6,
+        "open": "10:00",
+        "close": "22:00"
+      }
+    ],
+    "description": "Dãy quán lẩu, nướng dọc đường Mai Anh Đào (phía Bắc), gần Thung lũng Tình Yêu và Đồi Mộng Mơ, hợp ăn tối nhóm bạn. Biên tập theo khu vực, cần kiểm chứng.",
+    "needsVerification": true
+  },
+  {
+    "id": "dl-quan-an-phu-dong-thien-vuong",
+    "name": "Khu quán ăn đường Phù Đổng Thiên Vương (gần ĐH Đà Lạt)",
+    "city": "da-lat",
+    "area": "phia-bac",
+    "category": "food",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ],
+    "tags": [
+      "dia-phuong",
+      "com",
+      "an-vat",
+      "sinh-vien",
+      "khu-vuc"
+    ],
+    "lat": 11.9565,
+    "lng": 108.4455,
+    "priceLevel": 1,
+    "avgCostVnd": 45000,
+    "durationMin": 45,
+    "openingHours": [
+      {
+        "day": 0,
+        "open": "06:30",
+        "close": "21:30"
+      },
+      {
+        "day": 1,
+        "open": "06:30",
+        "close": "21:30"
+      },
+      {
+        "day": 2,
+        "open": "06:30",
+        "close": "21:30"
+      },
+      {
+        "day": 3,
+        "open": "06:30",
+        "close": "21:30"
+      },
+      {
+        "day": 4,
+        "open": "06:30",
+        "close": "21:30"
+      },
+      {
+        "day": 5,
+        "open": "06:30",
+        "close": "21:30"
+      },
+      {
+        "day": 6,
+        "open": "06:30",
+        "close": "21:30"
+      }
+    ],
+    "description": "Khu quán ăn sinh viên quanh Đại học Đà Lạt: bún, phở, cơm tấm, ăn vặt, giá rẻ, mở từ sáng tới tối. Biên tập theo khu vực, cần kiểm chứng.",
+    "needsVerification": true
+  }
+]

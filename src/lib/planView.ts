@@ -1,0 +1,115 @@
+import type { DayPlan, FreeSlot, Place, Plan, PlanItem } from '@/lib/types';
+
+/**
+ * Hàm thuần phục vụ hiển thị plan ở client (không import gì của server).
+ */
+
+export interface SanitizeResult {
+  plan: Plan;
+  /** placeId có trong plan nhưng không còn trong dữ liệu (link cũ) — đã bỏ khỏi lịch. */
+  missingIds: string[];
+}
+
+/**
+ * Bỏ các mục có placeId không còn tồn tại (vd link chia sẻ cũ sau khi dữ liệu đổi id) và gợi ý không rõ.
+ * Không sửa object gốc. Thời gian di chuyển của mục kế tiếp giữ nguyên (chỉ là ước lượng cũ).
+ */
+export function sanitizePlan(plan: Plan, known: Record<string, Place>): SanitizeResult {
+  const missing = new Set<string>();
+  const days: DayPlan[] = plan.days.map((d) => {
+    const items = d.items.filter((it) => {
+      if (Object.prototype.hasOwnProperty.call(known, it.placeId)) return true;
+      missing.add(it.placeId);
+      return false;
+    });
+    const out: DayPlan = { ...d, items };
+    if (d.freeSlots) {
+      out.freeSlots = d.freeSlots.map((f) => {
+        if (!f.suggestionIds) return f;
+        const s = f.suggestionIds.filter((id) => Object.prototype.hasOwnProperty.call(known, id));
+        return { ...f, suggestionIds: s };
+      });
+    }
+    return out;
+  });
+  return { plan: { ...plan, days }, missingIds: [...missing] };
+}
+
+export type TimelineEntry =
+  | { kind: 'item'; item: PlanItem; index: number; start: string }
+  | { kind: 'free'; slot: FreeSlot; start: string };
+
+const toMin = (hhmm: string) => {
+  const [h, m] = hhmm.split(':').map(Number);
+  return (h || 0) * 60 + (m || 0);
+};
+
+/** Trộn mục lịch và khoảng "Nghỉ/tự do" theo giờ bắt đầu (khoảng trống đứng trước mục cùng giờ). */
+export function timeline(day: DayPlan): TimelineEntry[] {
+  const entries: TimelineEntry[] = [
+    ...day.items.map((item, index) => ({ kind: 'item' as const, item, index, start: item.start })),
+    ...(day.freeSlots ?? []).map((slot) => ({ kind: 'free' as const, slot, start: slot.start })),
+  ];
+  return entries.sort((a, b) => toMin(a.start) - toMin(b.start) || (a.kind === 'free' ? -1 : 1));
+}
+
+/** Thay id địa điểm (dl-xxx) trong câu cảnh báo bằng tên dễ đọc. */
+export function humanizeMessage(msg: string, known: Record<string, Place>): string {
+  return msg.replace(/\b[a-z]{2,4}-[a-z0-9-]+\b/g, (id) =>
+    Object.prototype.hasOwnProperty.call(known, id) ? `“${known[id].name}”` : id,
+  );
+}
+
+const FRIENDLY_ERROR: Record<string, string> = {
+  DAYS_OUT_OF_RANGE: 'Bản thử nghiệm chỉ lên lịch từ 1 đến 5 ngày.',
+  NO_PLACES: 'Thành phố này chưa có dữ liệu địa điểm, bạn thử Đà Lạt nhé.',
+  INVALID_TIMES: 'Giờ đến / giờ về chưa hợp lý (giờ về phải sau giờ đến).',
+  DAY_INFEASIBLE: 'Có ngày không xếp đủ bữa/điểm trong giờ mở cửa và chặng ≤45 phút.',
+  FEW_ACTIVITIES: 'Có ngày hơi ít điểm tham quan — bạn có thể thêm sở thích hoặc đổi khu khách sạn.',
+  LOCKED_NOT_PLACED: 'Có điểm đã khóa nhưng không xếp được vào lịch.',
+  VALIDATION: 'Lịch có chỗ chưa thật chuẩn, bạn kiểm tra lại giờ giấc giúp mình.',
+};
+
+/** Thông điệp thân thiện cho một lỗi planner; giữ chi tiết gốc (đã đổi id → tên). */
+export function friendlyError(e: { code: string; message: string }, known: Record<string, Place>) {
+  return { title: FRIENDLY_ERROR[e.code] ?? 'Có lỗi khi lên lịch.', detail: humanizeMessage(e.message, known) };
+}
+
+/** Cảnh báo không trùng với lỗi (planner ghi lỗi vào cả errors lẫn warnings). */
+export function extraWarnings(plan: Plan): string[] {
+  const errs = new Set((plan.errors ?? []).map((e) => e.message));
+  return [...new Set(plan.warnings)].filter((w) => !errs.has(w));
+}
+
+/** Các Place mà plan nhắc tới (mục lịch + gợi ý quán) — để server chỉ gửi phần cần cho client. */
+export function referencedPlaces(plan: Plan, all: Place[]): Place[] {
+  const ids = new Set<string>();
+  for (const d of plan.days) {
+    for (const it of d.items) ids.add(it.placeId);
+    for (const f of d.freeSlots ?? []) for (const s of f.suggestionIds ?? []) ids.add(s);
+  }
+  return all.filter((p) => ids.has(p.id));
+}
+
+export function indexPlaces(places: Place[]): Record<string, Place> {
+  const out: Record<string, Place> = {};
+  for (const p of places) out[p.id] = p;
+  return out;
+}
+
+const WEEKDAY = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+/** "2026-12-05" → "Thứ Bảy 05/12" (tính theo UTC để server/client giống nhau). */
+export function formatDayDate(date?: string): string {
+  if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return '';
+  const [y, m, d] = date.split('-').map(Number);
+  const wd = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+  return `${WEEKDAY[wd]} ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`;
+}
+
+/** Tổng hợp id đã khóa/loại hợp lệ để gửi lại /api/plan (tối đa 50 mỗi danh sách theo API). */
+export function nextRequestLists(locked: Iterable<string>, excluded: Iterable<string>) {
+  const ex = [...new Set(excluded)].slice(-50);
+  const exSet = new Set(ex);
+  const lk = [...new Set(locked)].filter((id) => !exSet.has(id)).slice(0, 50);
+  return { lockedIds: lk, excludedIds: ex };
+}

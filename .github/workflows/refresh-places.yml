@@ -1,0 +1,82 @@
+name: Refresh places
+
+on:
+  schedule:
+    - cron: '0 2 1 * *'   # ngày 1 hằng tháng, 02:00 UTC → refresh businessStatus
+    - cron: '30 3 * * *'  # hằng ngày → ping keep-alive Supabase (free tier tự pause sau 7 ngày im lặng)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Chế độ refresh'
+        type: choice
+        options: [status, hours, match]
+        default: status
+      limit:
+        description: 'Số điểm tối đa sẽ gọi API'
+        default: '200'
+      dry_run:
+        description: 'Chỉ in kế hoạch + chi phí, không gọi API'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-places
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 2 1 * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GOOGLE_PLACES_KEY: ${{ secrets.GOOGLE_PLACES_KEY }}
+      MODE: ${{ inputs.mode || 'status' }}
+      LIMIT: ${{ inputs.limit || '200' }}
+      DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Refresh (dry-run nếu không có secret)
+        run: |
+          ARGS="--mode $MODE --limit $LIMIT"
+          if [ -z "$GOOGLE_PLACES_KEY" ] || [ "$DRY_RUN" = "true" ]; then
+            echo "Không có GOOGLE_PLACES_KEY hoặc yêu cầu dry-run → chạy dry-run."
+            ARGS="$ARGS --dry-run"
+          fi
+          node scripts/refresh-places.mjs $ARGS
+      - name: Validate data
+        run: node scripts/validate-data.mjs data/places/da-lat.json
+      - name: Commit thay đổi dữ liệu
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/places
+          git diff --cached --quiet || {
+            git commit -m "chore(data): refresh places ($MODE) $(date -u +%Y-%m-%d)"
+            git push
+          }
+
+  supabase-keepalive:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '30 3 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+    steps:
+      - name: Ping Supabase
+        if: env.SUPABASE_URL != ''
+        run: |
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 \
+            -H "apikey: $SUPABASE_KEY" -H "Authorization: Bearer $SUPABASE_KEY" \
+            "${SUPABASE_URL%/}/rest/v1/")
+          echo "Supabase HTTP $code"
+          [ "$code" -lt 500 ]
+      - name: Bỏ qua (không có secret SUPABASE_URL)
+        if: env.SUPABASE_URL == ''
+        run: echo "Chưa cấu hình SUPABASE_URL, bỏ qua ping."
