@@ -1,20 +1,20 @@
 import { getCity } from '@/lib/geo';
 import { loadPlaces } from '@/lib/data';
-import { MAX_DAYS as PARSE_MAX_DAYS, MAX_PEOPLE, MIN_DAYS, MIN_PEOPLE } from '@/lib/llm/parseRequest';
+import { API_MAX_DAYS as LIMIT_MAX_DAYS, DEFAULT_DAYS, DEFAULT_PEOPLE, MAX_PEOPLE, MIN_DAYS, MIN_PEOPLE, PARSE_MAX_DAYS } from '@/lib/tripLimits';
 import type { TripRequest } from '@/lib/types';
 import { HttpError } from './http';
 
 export const DEFAULT_REQUEST: TripRequest = {
   city: 'da-lat',
-  days: 2,
-  people: 2,
+  days: DEFAULT_DAYS,
+  people: DEFAULT_PEOPLE,
   budget: 'mid',
   interests: [],
   pace: 'normal',
 };
 
 /** Hợp đồng MVP: 1–5 ngày (ke_hoach.md, "Sửa hợp đồng"). */
-export const API_MAX_DAYS = Math.min(5, PARSE_MAX_DAYS);
+export const API_MAX_DAYS = Math.min(LIMIT_MAX_DAYS, PARSE_MAX_DAYS);
 const MAX_DAYS = API_MAX_DAYS;
 const MAX_CITY_LEN = 40;
 const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/;

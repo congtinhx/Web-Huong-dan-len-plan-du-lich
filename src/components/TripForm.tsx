@@ -6,6 +6,9 @@ import { buildPlanBody } from '@/lib/planBody';
 import type { TripRequest } from '@/lib/types';
 import { requestPlan, storeLastPlan } from './clientApi';
 import { BUDGETS, HOTEL_AREAS, INTERESTS, PACES } from './meta';
+import { API_MAX_DAYS, DEFAULT_DAYS, DEFAULT_PEOPLE, MAX_PEOPLE, MIN_DAYS, MIN_PEOPLE } from '@/lib/tripLimits';
+
+const DAY_OPTIONS = Array.from({ length: API_MAX_DAYS - MIN_DAYS + 1 }, (_, i) => MIN_DAYS + i);
 
 type Field = 'days' | 'people' | 'pace' | 'budget' | 'interests' | 'arriveTime' | 'departTime' | 'hotel' | 'startDate';
 
@@ -18,8 +21,8 @@ const EXAMPLES = [
 export default function TripForm() {
   const router = useRouter();
   const [text, setText] = useState('');
-  const [days, setDays] = useState(3);
-  const [people, setPeople] = useState(2);
+  const [days, setDays] = useState(DEFAULT_DAYS);
+  const [people, setPeople] = useState(DEFAULT_PEOPLE);
   const [pace, setPace] = useState<NonNullable<TripRequest['pace']>>('normal');
   const [budget, setBudget] = useState<TripRequest['budget']>('mid');
   const [interests, setInterests] = useState<string[]>([]);
@@ -113,7 +116,7 @@ export default function TripForm() {
 
         <Group label="📅 Số ngày" color="text-pink-700" touched={touched.has('days')}>
           <div className="flex gap-2" role="radiogroup" aria-label="Số ngày">
-            {[1, 2, 3, 4, 5].map((n) => (
+            {DAY_OPTIONS.map((n) => (
               <button
                 key={n}
                 type="button"
@@ -138,7 +141,7 @@ export default function TripForm() {
             <Stepper
               label="Bớt một người"
               onClick={() => {
-                setPeople((p) => Math.max(1, p - 1));
+                setPeople((p) => Math.max(MIN_PEOPLE, p - 1));
                 touch('people');
               }}
             >
@@ -150,7 +153,7 @@ export default function TripForm() {
             <Stepper
               label="Thêm một người"
               onClick={() => {
-                setPeople((p) => Math.min(50, p + 1));
+                setPeople((p) => Math.min(MAX_PEOPLE, p + 1));
                 touch('people');
               }}
             >

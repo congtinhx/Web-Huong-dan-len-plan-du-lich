@@ -2,6 +2,7 @@ import type { TripRequest } from '@/lib/types';
 import { CITIES } from '@/lib/geo';
 import { callGeminiJson } from './gemini';
 import { hasPhrase, lowerVi, plainVi } from './text';
+import { MIN_DAYS, PARSE_MAX_DAYS as MAX_DAYS, MIN_PEOPLE, MAX_PEOPLE } from '@/lib/tripLimits';
 
 /**
  * Parse yêu cầu chuyến đi viết tự do (tiếng Việt).
@@ -10,10 +11,7 @@ import { hasPhrase, lowerVi, plainVi } from './text';
  *   trường sai/thiếu dùng heuristic. Interests = hợp của hai bên (chỉ tag đã biết).
  */
 
-export const MIN_DAYS = 1;
-export const MAX_DAYS = 7;
-export const MIN_PEOPLE = 1;
-export const MAX_PEOPLE = 30;
+export { MIN_DAYS, PARSE_MAX_DAYS as MAX_DAYS, MIN_PEOPLE, MAX_PEOPLE } from '@/lib/tripLimits';
 
 /** Rule từ khóa: `raw` so với chuỗi có dấu (chữ thường), `plain` so với chuỗi bỏ dấu. */
 interface KeywordRule {
