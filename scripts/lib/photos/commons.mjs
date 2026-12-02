@@ -56,8 +56,7 @@ export function parsePage(page, via = 'search') {
   const artistHtml = meta(em, 'Artist');
   let author = stripHtml(artistHtml);
   if (!author || /^unknown( author)?$/i.test(author)) author = stripHtml(meta(em, 'Credit')) || author;
-  author = author.replace(/\s*\(\s*(talk|thảo luận|contribs?|discussion|disc)\s*\)/gi, '').replace(/\s+/g, ' ').trim();
-  if (author.length > 120) author = `${author.slice(0, 117)}…`;
+  author = cleanAuthor(author);
   const license = normalizeLicense(meta(em, 'LicenseShortName'));
   let licenseUrl = meta(em, 'LicenseUrl').trim();
   if (licenseUrl.startsWith('//')) licenseUrl = `https:${licenseUrl}`;
@@ -248,4 +247,16 @@ export function pickBest(cands, scorer) {
     }
   }
   return best;
+}
+
+/** Chuẩn hóa tên tác giả Commons: bỏ "(talk)", tiền tố "vi:User:"/"User:", khoảng trắng thừa, cắt ≤120 ký tự. */
+export function cleanAuthor(raw) {
+  let author = String(raw ?? '')
+    .replace(/\s*\(\s*(talk|thảo luận|contribs?|discussion|disc)\s*\)/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/^(?:[a-z]{2,3}(?:-[a-z]+)?:)?User:/i, '')
+    .trim();
+  if (author.length > 120) author = `${author.slice(0, 117)}…`;
+  return author;
 }

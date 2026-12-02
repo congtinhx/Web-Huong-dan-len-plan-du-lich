@@ -378,3 +378,13 @@ describe('encodeWebp', () => {
     expect((await sharp(out.data).metadata()).format).toBe('webp')
   })
 })
+
+describe('cleanAuthor (A6 fix)', () => {
+  it('bỏ tiền tố xx:User: và (talk)', async () => {
+    const { cleanAuthor } = await import('./commons.mjs');
+    expect(cleanAuthor('vi:User:tilamdong')).toBe('tilamdong');
+    expect(cleanAuthor('User:Abc')).toBe('Abc');
+    expect(cleanAuthor('Diane Selwyn ( talk )')).toBe('Diane Selwyn');
+    expect(cleanAuthor('Nguyễn Văn A')).toBe('Nguyễn Văn A');
+  });
+});
