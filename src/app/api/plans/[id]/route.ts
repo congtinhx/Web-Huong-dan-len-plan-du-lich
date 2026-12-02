@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
  * GET /api/plans/<id>
  * 200 → { plan }
  * 404 → { error } (id sai định dạng / không có); khi máy chủ không có store bền: { error, mode: "url" }
- *       (link chia sẻ khi đó là /p/x?d=<code>, giải mã ở client, không gọi API này).
+ *       (link chia sẻ khi đó là /plan?c=<code>, không gọi API này).
  * 502 → { error } store (Supabase) lỗi/timeout.
  */
 export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> }): Promise<Response> {

@@ -1,6 +1,7 @@
-import { clientKey, createRateLimiter, errorResponse, HttpError, jsonError, readJson } from '@/lib/api/http';
+import { adminGuard } from '@/lib/api/admin';
+import { createRateLimiter, errorResponse, HttpError, jsonError, readJson } from '@/lib/api/http';
 import { resetCommunityCache } from '@/lib/trend/applyCommunity';
-import { adminToken, findPlace, isAdmin } from '@/lib/trend/client';
+import { findPlace } from '@/lib/trend/client';
 import { getCommunityStore, LINK_ID_RE } from '@/lib/trend/store';
 import type { LinkStatus, TikTokLink } from '@/lib/trend/types';
 
@@ -20,13 +21,7 @@ const NO_STORE = { 'Cache-Control': 'no-store' };
  *   approve cần placeId (gửi kèm hoặc lấy guessedPlaceId), phải tồn tại → 200 { link }
  *   400 sai dữ liệu / 404 không có link.
  */
-function guard(req: Request): Response | null {
-  const token = adminToken();
-  if (!token) return jsonError(404, 'Tính năng duyệt chưa bật (thiếu ADMIN_TOKEN).');
-  if (!limiter(clientKey(req))) return jsonError(429, 'Quá nhiều yêu cầu, thử lại sau 1 phút.');
-  if (!isAdmin(req, token)) return jsonError(401, 'Sai hoặc thiếu token quản trị.');
-  return null;
-}
+const guard = (req: Request) => adminGuard(req, limiter);
 
 function strip(l: TikTokLink) {
   const { client: _c, ...rest } = l;

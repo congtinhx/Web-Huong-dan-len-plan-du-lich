@@ -10,7 +10,7 @@ Mã nguồn nằm ở **`D:\du-an-app\trip-planner`**. Thư mục `san_pham/` n�
 | Dữ liệu Đà Lạt | `data/places/da-lat.json` | 109 điểm biên tập tay, có cờ `needsVerification` |
 | Lưu và chia sẻ | `src/lib/store` | Có 3 cách: Supabase, file khi chạy local, hoặc nén vào link (pako + base64url, link 5 ngày ≤1300 ký tự) |
 | LLM tùy chọn | `src/lib/llm` | Dùng Gemini nếu có key, không có key thì đọc câu theo luật |
-| Cộng đồng/trend | `src/lib/trend`, `src/app/api/*` | TikTok oEmbed vào hàng chờ duyệt, events, `trend_score` half-life 45 ngày, báo đóng cửa (≥2 người báo thì ẩn) |
+| Cộng đồng/trend | `src/lib/trend`, `src/app/api/*` | TikTok oEmbed vào hàng chờ duyệt, events, `trend_score` half-life 45 ngày, báo đóng cửa (≥3 người báo; có ADMIN_TOKEN thì quản trị viên duyệt ở `/admin` trước khi ẩn) |
 | Cron refresh | `scripts/refresh-places.mjs`, `.github/workflows/refresh-places.yml` | Không có key thì chạy dry-run |
 | Tài liệu kỹ thuật | `README.md` | Biến môi trường, cấu trúc thư mục, deploy Vercel chi tiết |
 
@@ -30,8 +30,8 @@ Không cần key nào. Muốn bật thêm tính năng thì copy `.env.example` t
 | `GEMINI_API_KEY` | https://aistudio.google.com → Get API key | Có hạn mức miễn phí, model mặc định `gemini-2.5-flash-lite` |
 | `NEXT_PUBLIC_GOOGLE_MAPS_KEY` | Google Cloud Console → bật **Maps JavaScript API** → Credentials → API key → **giới hạn HTTP referrer** về domain của bạn | Phải gắn thẻ thanh toán. Nên đặt budget alert (ví dụ $10) trong Billing → Budgets & alerts |
 | `GOOGLE_PLACES_KEY` | Google Cloud Console → bật **Places API (New)**, giới hạn key chỉ dùng API này | Script mặc định chỉ xử lý 200 điểm mỗi lần |
-| `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` | https://supabase.com → New project (region Singapore) → SQL Editor chạy `supabase/migrations/001_init.sql` rồi `002_community.sql` → Settings → API | Gói free sẽ tự tạm dừng nếu không có hoạt động. Workflow cron có bước ping để giữ project chạy |
-| `ADMIN_TOKEN` | Tự đặt chuỗi ngẫu nhiên ≥16 ký tự | Dùng để duyệt link TikTok qua `/api/admin/trend` |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` | https://supabase.com → New project (region Singapore) → SQL Editor chạy `supabase/migrations/001_init.sql`, `002_community.sql` rồi `003_moderation.sql` → Settings → API | Gói free sẽ tự tạm dừng nếu không có hoạt động. Workflow cron có bước ping để giữ project chạy |
+| `ADMIN_TOKEN` | Tự đặt chuỗi ngẫu nhiên ≥16 ký tự | Dùng để vào trang `/admin`: duyệt link TikTok và xử lý báo đóng cửa |
 | `COMMUNITY_HASH_SALT` | Tự đặt chuỗi ngẫu nhiên dài | Nên đặt khi lên production |
 
 **Không bao giờ** đặt service key Supabase vào biến bắt đầu bằng `NEXT_PUBLIC_`.
@@ -66,7 +66,7 @@ Next.js 16 chạy trên Cloudflare phải qua adapter **OpenNext** (`@opennextjs
 5. **Trước khi quảng bá công khai:**
    - Vercel Hobby không cho dùng thương mại. Nếu định gắn affiliate hay quảng cáo thì phải chuyển sang gói Pro hoặc nền tảng khác.
    - Cần thêm trang chính sách quyền riêng tư (app băm IP, nhận link do người dùng gửi) và một kênh để yêu cầu gỡ nội dung.
-6. **Self-host (không dùng Vercel):** phải đặt `TRUST_PROXY=1` sau reverse proxy. Nếu không, mọi người dùng chung một bộ đếm, và tính năng ẩn điểm khi có ≥2 người báo đóng cửa sẽ không chạy.
+6. **Self-host (không dùng Vercel):** phải đặt `TRUST_PROXY=1` sau reverse proxy. Nếu không, mọi người dùng chung một bộ đếm, báo đóng cửa và tín hiệu trend sẽ không được ghi (server in cảnh báo vào log, trang `/admin` hiện cảnh báo). Netlify, Fly.io, Cloudflare Pages không cần đặt.
 
 ## 6. Hạn chế đã biết
 - Thời gian di chuyển là ước lượng theo bậc tốc độ, chưa đo bằng Google Directions.

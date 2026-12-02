@@ -205,7 +205,7 @@ describe('POST /api/plans + GET /api/plans/[id]', () => {
     expect(gBad.status).toBe(404);
   });
 
-  it('không có store (Vercel, không key) → {code, url /p/x?d=} giải mã lại được', async () => {
+  it('không có store (Vercel, không key) → {code, url /plan?c=} giải mã lại được', async () => {
     vi.stubEnv('VERCEL', '1');
     const plan = await freshPlan();
     const res = await postPlans(jsonReq('/api/plans', { plan }));
@@ -213,7 +213,7 @@ describe('POST /api/plans + GET /api/plans/[id]', () => {
     expect(res.status).toBe(200);
     expect(data.mode).toBe('url');
     expect(data.fallback).toBeUndefined();
-    expect(data.url).toBe(`/p/x?d=${data.code}`);
+    expect(data.url).toBe(`/plan?c=${data.code}`);
     expect(await decodePlan(data.code)).toEqual(plan);
     const g = await getPlan(new Request('http://localhost/api/plans/abcdabcd'), {
       params: Promise.resolve({ id: 'abcdabcd' }),

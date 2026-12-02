@@ -10,7 +10,15 @@ import path from 'node:path';
 import { serverEnv } from '@/lib/env';
 import { storeMode, type StoreMode } from '@/lib/store';
 import { nanoid } from '@/lib/store/nanoid';
-import { isEventType, type ClosedReport, type CommunityEvent, type LinkStatus, type TikTokLink } from './types';
+import { CLOSED_REPORT_WINDOW_DAYS } from './score';
+import {
+  isEventType,
+  type ClosedReport,
+  type CommunityEvent,
+  type LinkStatus,
+  type PlaceModeration,
+  type TikTokLink,
+} from './types';
 
 export const LINK_ID_RE = /^[A-Za-z0-9_-]{1,32}$/;
 
@@ -37,15 +45,29 @@ export interface CommunityStore {
   listLinks(status?: LinkStatus): Promise<TikTokLink[]>;
   /** Đổi trạng thái link; null nếu không có id. */
   reviewLink(id: string, status: Exclude<LinkStatus, 'pending'>, placeId?: string): Promise<TikTokLink | null>;
-  /** Thêm báo cáo; cùng (placeId, client) chỉ lưu 1 lần. */
-  addReport(r: ClosedReport): Promise<{ duplicate: boolean }>;
+  /**
+   * Thêm báo cáo. Trùng = cùng (placeId, client) đã có báo cáo từ `sinceIso` trở đi
+   * (mặc định: 90 ngày trước `r.at`). Báo cáo cũ hơn đã hết hiệu lực nên client được báo lại.
+   */
+  addReport(r: ClosedReport, sinceIso?: string): Promise<{ duplicate: boolean }>;
   listReports(sinceIso: string, placeId?: string): Promise<ClosedReport[]>;
+  /** Quyết định của quản trị viên (mỗi điểm tối đa 1 bản ghi). */
+  listModeration(): Promise<PlaceModeration[]>;
+  setModeration(m: PlaceModeration): Promise<void>;
+  /** Xoá quyết định → quay về luật tự động. Trả false nếu không có. */
+  clearModeration(placeId: string): Promise<boolean>;
+}
+
+/** Mốc mặc định để kiểm trùng báo cáo: 90 ngày trước thời điểm báo. */
+export function defaultReportSince(atIso: string): string {
+  const t = Date.parse(atIso);
+  return new Date((Number.isFinite(t) ? t : Date.now()) - CLOSED_REPORT_WINDOW_DAYS * 86_400_000).toISOString();
 }
 
 // ---------------------------------------------------------------- File store
 
 export const DEFAULT_COMMUNITY_DIR = path.join(process.cwd(), 'data', 'runtime', 'community');
-const CAP = { events: 50_000, links: 5_000, reports: 20_000 } as const;
+const CAP = { events: 50_000, links: 5_000, reports: 20_000, moderation: 5_000 } as const;
 
 /** Khoá ghi theo file trong 1 process (đọc-sửa-ghi tuần tự). */
 const locks = new Map<string, Promise<unknown>>();
@@ -148,9 +170,11 @@ export class FileCommunityStore implements CommunityStore {
     });
   }
 
-  async addReport(r: ClosedReport): Promise<{ duplicate: boolean }> {
+  async addReport(r: ClosedReport, sinceIso = defaultReportSince(r.at)): Promise<{ duplicate: boolean }> {
+    const since = Date.parse(sinceIso);
     return this.update<ClosedReport, { duplicate: boolean }>('reports', (rows) => {
-      if (rows.some((x) => x.placeId === r.placeId && x.client === r.client)) return { result: { duplicate: true } };
+      const dup = rows.some((x) => x && x.placeId === r.placeId && x.client === r.client && Date.parse(x.at) >= since);
+      if (dup) return { result: { duplicate: true } };
       return { rows: [...rows, r], result: { duplicate: false } };
     });
   }
@@ -159,6 +183,25 @@ export class FileCommunityStore implements CommunityStore {
     const since = Date.parse(sinceIso);
     const rows = await this.read<ClosedReport>('reports');
     return rows.filter((r) => r && Date.parse(r.at) >= since && (!placeId || r.placeId === placeId));
+  }
+
+  async listModeration(): Promise<PlaceModeration[]> {
+    const rows = await this.read<PlaceModeration>('moderation');
+    return rows.filter((m) => m && typeof m.placeId === 'string' && (m.status === 'hidden' || m.status === 'visible'));
+  }
+
+  async setModeration(m: PlaceModeration): Promise<void> {
+    await this.update<PlaceModeration, void>('moderation', (rows) => ({
+      rows: [...rows.filter((x) => x && x.placeId !== m.placeId), m],
+      result: undefined,
+    }));
+  }
+
+  async clearModeration(placeId: string): Promise<boolean> {
+    return this.update<PlaceModeration, boolean>('moderation', (rows) => {
+      const next = rows.filter((x) => x && x.placeId !== placeId);
+      return next.length === rows.length ? { result: false } : { rows: next, result: true };
+    });
   }
 }
 
@@ -359,29 +402,77 @@ export class SupabaseCommunityStore implements CommunityStore {
     return row ? rowToLink(row) : null;
   }
 
-  async addReport(r: ClosedReport): Promise<{ duplicate: boolean }> {
-    // unique (place_id, client_hash) ở migration 002 → ignore-duplicates; representation rỗng = trùng.
-    const res = await this.insert(
+  async addReport(r: ClosedReport, sinceIso = defaultReportSince(r.at)): Promise<{ duplicate: boolean }> {
+    // Migration 003 bỏ unique (place_id, client_hash) để client báo lại được sau 90 ngày / sau khi quản trị
+    // viên xác nhận "còn mở". Kiểm trùng trong cửa sổ ở đây; nếu 2 request trùng chạy song song lọt cả hai thì
+    // vẫn vô hại vì phần đếm chỉ tính client KHÁC NHAU.
+    const existing = await this.rows<{ id: number }>(
+      `/reports?select=id&place_id=eq.${encodeURIComponent(r.placeId)}&client_hash=eq.${encodeURIComponent(r.client)}` +
+        `&created_at=gte.${encodeURIComponent(sinceIso)}&limit=1`,
       'reports',
-      { place_id: r.placeId, client_hash: r.client, reason: r.reason ?? null, created_at: r.at },
-      '?on_conflict=place_id,client_hash&select=id',
-      'resolution=ignore-duplicates,return=representation',
     );
-    if (!res.ok) {
-      await res.body?.cancel().catch(() => {});
-      throw new Error(`Supabase lưu báo cáo lỗi HTTP ${res.status}`);
-    }
-    const data = (await res.json()) as unknown;
-    return { duplicate: !Array.isArray(data) || data.length === 0 };
+    if (existing.length) return { duplicate: true };
+    const res = await this.insert('reports', {
+      place_id: r.placeId,
+      client_hash: r.client,
+      reason: r.reason ?? null,
+      created_at: r.at,
+    });
+    await res.body?.cancel().catch(() => {});
+    if (res.status === 409) return { duplicate: true }; // DB chưa chạy migration 003 (còn unique cũ)
+    if (!res.ok) throw new Error(`Supabase lưu báo cáo lỗi HTTP ${res.status}`);
+    return { duplicate: false };
   }
 
   async listReports(sinceIso: string, placeId?: string): Promise<ClosedReport[]> {
     const pf = placeId ? `&place_id=eq.${encodeURIComponent(placeId)}` : '';
-    const q = `/reports?select=place_id,client_hash,created_at${pf}&created_at=gte.${encodeURIComponent(sinceIso)}&limit=${MAX_ROWS}`;
-    const rows = await this.rows<{ place_id: string; client_hash: string | null; created_at: string }>(q, 'reports');
+    const q = `/reports?select=place_id,client_hash,created_at,reason${pf}&created_at=gte.${encodeURIComponent(sinceIso)}&order=created_at.desc&limit=${MAX_ROWS}`;
+    const rows = await this.rows<{ place_id: string; client_hash: string | null; created_at: string; reason: string | null }>(q, 'reports');
     return rows
       .filter((r) => typeof r.place_id === 'string' && !!r.client_hash)
-      .map((r) => ({ placeId: r.place_id, client: r.client_hash as string, at: r.created_at }));
+      .map((r) => ({
+        placeId: r.place_id,
+        client: r.client_hash as string,
+        at: r.created_at,
+        ...(r.reason ? { reason: r.reason } : {}),
+      }));
+  }
+
+  async listModeration(): Promise<PlaceModeration[]> {
+    const rows = await this.rows<{ place_id: string; status: string; note: string | null; updated_at: string }>(
+      `/place_moderation?select=place_id,status,note,updated_at&limit=${MAX_ROWS}`,
+      'place_moderation',
+    );
+    const out: PlaceModeration[] = [];
+    for (const r of rows) {
+      if (typeof r.place_id !== 'string' || (r.status !== 'hidden' && r.status !== 'visible')) continue;
+      out.push({ placeId: r.place_id, status: r.status, at: r.updated_at, ...(r.note ? { note: r.note } : {}) });
+    }
+    return out;
+  }
+
+  async setModeration(m: PlaceModeration): Promise<void> {
+    const res = await this.insert(
+      'place_moderation',
+      { place_id: m.placeId, status: m.status, note: m.note ?? null, updated_at: m.at },
+      '?on_conflict=place_id',
+      'resolution=merge-duplicates,return=minimal',
+    );
+    await res.body?.cancel().catch(() => {});
+    if (!res.ok) throw new Error(`Supabase lưu quyết định lỗi HTTP ${res.status}`);
+  }
+
+  async clearModeration(placeId: string): Promise<boolean> {
+    const res = await this.req(`/place_moderation?place_id=eq.${encodeURIComponent(placeId)}&select=place_id`, {
+      method: 'DELETE',
+      headers: { Prefer: 'return=representation' },
+    });
+    if (!res.ok) {
+      await res.body?.cancel().catch(() => {});
+      throw new Error(`Supabase xoá quyết định lỗi HTTP ${res.status}`);
+    }
+    const data = (await res.json()) as unknown;
+    return Array.isArray(data) && data.length > 0;
   }
 }
 

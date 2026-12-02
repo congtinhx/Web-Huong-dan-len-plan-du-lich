@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { PhotoProvider } from '@/components/PlacePhoto';
 import PlanView, { EmptyCard } from '@/components/PlanView';
 import { loadPlaces } from '@/lib/data';
 import { googlePhotosEnabled, loadPhotos } from '@/lib/photos';
 import { referencedPlaces } from '@/lib/planView';
 import { getStore, isValidPlanId } from '@/lib/store';
-import { decodePlan } from '@/lib/store/urlCodec';
+import { sanitizeSharedPlan } from '@/lib/sharedPlan';
 import type { Plan } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
@@ -14,7 +14,8 @@ export const metadata: Metadata = { title: 'Lịch trình được chia sẻ · 
 
 /**
  * /p/<id>         → plan đã lưu (file / Supabase), đọc ở server.
- * /p/x?d=<code>   → dạng link mà POST /api/plans trả ở chế độ url (giống /plan?c=<code>).
+ * /p/x?d=<code>   → link cũ của chế độ url → chuyển hướng sang dạng duy nhất /plan?c=<code>.
+ * Plan được làm sạch (sanitizeSharedPlan) trước khi hiển thị — kể cả dữ liệu lưu từ trước khi có bộ lọc.
  */
 export default async function SharedPlanPage({
   params,
@@ -35,11 +36,7 @@ export default async function SharedPlanPage({
 }
 
 async function content(id: string, d: string | string[] | undefined) {
-  if (id === 'x' && typeof d === 'string') {
-    const peek = decodePlan(d);
-    const places = peek ? referencedPlaces(peek, loadPlaces(peek.request.city)) : [];
-    return <PlanView source="code" code={d} places={places} />;
-  }
+  if (id === 'x' && typeof d === 'string') redirect(`/plan?c=${encodeURIComponent(d)}`);
   if (!isValidPlanId(id)) notFound();
   const store = getStore();
   if (!store) {
@@ -58,6 +55,8 @@ async function content(id: string, d: string | string[] | undefined) {
     return <EmptyCard emoji="🛠️" title="Chưa đọc được lịch trình" text="Máy chủ lưu trữ đang trục trặc, thử lại sau ít phút nhé." />;
   }
   if (!plan) notFound();
-  const places = referencedPlaces(plan, loadPlaces(plan.request.city));
-  return <PlanView source="saved" bundle={{ plan, places, seed: 1 }} sharePath={`/p/${id}`} />;
+  const all = loadPlaces(plan.request.city);
+  const clean = sanitizeSharedPlan(plan, all);
+  if (!clean) notFound();
+  return <PlanView source="saved" bundle={{ plan: clean, places: referencedPlaces(clean, all), seed: 1 }} sharePath={`/p/${id}`} />;
 }

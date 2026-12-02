@@ -2,10 +2,12 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useState, useSyncExternalStore, type DragEvent, type ReactNode } from 'react';
-import { closedFeedback, reportClosed, trackEvents, type Feedback } from '@/lib/communityClient';
+import { canMarkVisited, closedFeedback, hasVisited, markVisited, reportClosed, trackEvents, type Feedback } from '@/lib/communityClient';
+import { estimateDayCost, estimateTripCost, formatVnd } from '@/lib/cost';
 import { getCity } from '@/lib/geo';
 import { dayDirections, placeSearchUrl, SPLIT_NOTE, type MapPoint } from '@/lib/mapsLinks';
 import {
+  applyManualOrder,
   extraWarnings,
   formatDayDate,
   friendlyError,
@@ -16,7 +18,6 @@ import {
   sanitizePlan,
   timeline,
 } from '@/lib/planView';
-import { decodePlan } from '@/lib/store/urlCodec';
 import { BEAT_EMOJI, BEAT_LABEL, dayTakeaways, richParts, templateStory, type DayStory } from '@/lib/story';
 import type { DayPlan, FreeSlot, Place, Plan, PlanItem } from '@/lib/types';
 import { parseLastPlan, readLastPlanRaw, requestPlan, savePlan, storeLastPlan, type PlanBundle } from './clientApi';
@@ -27,24 +28,20 @@ import TripMap, { type MapStop } from './TripMap';
 
 const MAPS_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY?.trim() || '';
 
-type Props =
-  | { source: 'session' }
-  | { source: 'code'; code: string; places: Place[] }
-  | { source: 'saved'; bundle: PlanBundle; sharePath: string };
+/**
+ * - session: lịch vừa tạo (sessionStorage / localStorage).
+ * - saved:   lịch được chia sẻ — server đã giải mã + làm sạch (sanitizeSharedPlan) trước khi truyền vào.
+ */
+type Props = { source: 'session' } | { source: 'saved'; bundle: PlanBundle; sharePath: string };
 
 const noopSubscribe = () => () => {};
 
 type Action = { kind: 'lock' | 'swap' | 'remove' | 'reroll'; placeId?: string };
 type Drag = { from: number; over: number };
 
-function initialFromProps(props: Props): { bundle: PlanBundle | null; broken: boolean; sharePath: string | null } {
-  if (props.source === 'saved') return { bundle: props.bundle, broken: false, sharePath: props.sharePath };
-  if (props.source === 'code') {
-    const plan = decodePlan(props.code); // giải mã ở client (hàm đồng bộ, không phụ thuộc node)
-    if (!plan) return { bundle: null, broken: true, sharePath: null };
-    return { bundle: { plan, places: props.places, seed: 1 }, broken: false, sharePath: `/plan?c=${props.code}` };
-  }
-  return { bundle: null, broken: false, sharePath: null };
+function initialFromProps(props: Props): { bundle: PlanBundle | null; sharePath: string | null } {
+  if (props.source === 'saved') return { bundle: props.bundle, sharePath: props.sharePath };
+  return { bundle: null, sharePath: null };
 }
 
 /** Bỏ dấu tiếng Việt + lowercase để tìm kiếm "ho xuan huong" vẫn khớp "Hồ Xuân Hương". */
@@ -107,15 +104,6 @@ export default function PlanView(props: Props) {
   }, [notice]);
 
   if (!ready) return <LoadingCard text="Đang mở lịch trình…" />;
-  if (init.broken) {
-    return (
-      <EmptyCard
-        emoji="🔗"
-        title="Link lịch trình bị hỏng"
-        text="Mã trong link không đọc được (có thể bị cắt khi sao chép). Nhờ người gửi copy lại link đầy đủ nhé."
-      />
-    );
-  }
   if (!bundle || !view) {
     return <EmptyCard emoji="🗺️" title="Chưa có lịch trình" text="Điền form ở trang chủ để mình xếp lịch cho bạn nhé." />;
   }
@@ -143,12 +131,43 @@ export default function PlanView(props: Props) {
     // Tín hiệu trend (gửi nền, lỗi bỏ qua): Khóa → keep, Đổi/Xóa → remove.
     if (id && action.kind === 'lock' && lk.has(id)) trackEvents({ placeId: id, type: 'keep' });
     if (id && (action.kind === 'swap' || action.kind === 'remove')) trackEvents({ placeId: id, type: 'remove' });
-    const lists = nextRequestLists(lk, ex);
+    const { released, ...lists } = nextRequestLists(lk, ex);
     setBusy(action);
     setError(null);
     setNotice(null);
     try {
-      const next = await requestPlan({ request: { ...req, ...lists }, seed });
+      const fresh = await requestPlan({ request: { ...req, ...lists }, seed }, bundle);
+      // Giữ thứ tự người dùng đã kéo thả: ngày nào vẫn đúng các điểm cũ thì áp lại thứ tự đó.
+      const kept: Record<number, string[]> = {};
+      const keptDays: number[] = [];
+      const lostDays: number[] = [];
+      let next = fresh;
+      if (bundle.manualOrder && Object.keys(bundle.manualOrder).length) {
+        const nk = indexPlaces(fresh.places);
+        const days = fresh.plan.days.slice();
+        for (const [k, order] of Object.entries(bundle.manualOrder)) {
+          const dn = Number(k);
+          const i = days.findIndex((d) => d.day === dn);
+          const r = i >= 0 ? applyManualOrder(days[i], order, nk, { city: fresh.plan.request.city, hotel: fresh.plan.request.hotel }) : null;
+          if (r) {
+            days[i] = r.day;
+            kept[dn] = order;
+            keptDays.push(dn);
+          } else lostDays.push(dn);
+        }
+        next = { ...fresh, plan: { ...fresh.plan, days }, ...(keptDays.length ? { manualOrder: kept } : {}) };
+      }
+      const tail = [
+        keptDays.length ? `Đã giữ thứ tự bạn tự sắp ở ngày ${keptDays.sort((a, b) => a - b).join(', ')}.` : '',
+        lostDays.length
+          ? `Thứ tự bạn tự sắp ở ngày ${lostDays.sort((a, b) => a - b).join(', ')} không giữ được vì các điểm trong ngày đã thay đổi.`
+          : '',
+        released.length
+          ? `Danh sách điểm đã bỏ chỉ giữ ${lists.excludedIds.length} điểm gần nhất nên ${released.length} điểm bỏ từ lâu có thể xuất hiện lại.`
+          : '',
+      ]
+        .filter(Boolean)
+        .join(' ');
       setBundle(next);
       storeLastPlan(next);
       setSharePath(null);
@@ -156,7 +175,7 @@ export default function PlanView(props: Props) {
       if (action.kind !== 'lock') setSelectedId(null);
       const name = id ? (known[id]?.name ?? id) : '';
       setNotice(
-        action.kind === 'lock'
+        (action.kind === 'lock'
           ? lk.has(id!)
             ? `Đã khóa “${name}” — lần xếp lại sau vẫn giữ điểm này.`
             : `Đã mở khóa “${name}”.`
@@ -164,7 +183,7 @@ export default function PlanView(props: Props) {
             ? `Đã đổi “${name}” sang điểm khác.`
             : action.kind === 'remove'
               ? `Đã bỏ “${name}” khỏi lịch và xếp lại.`
-              : 'Đã xếp lại lịch (giữ các điểm đã khóa).',
+              : 'Đã xếp lại lịch (giữ các điểm đã khóa).') + (tail ? ` ${tail}` : ''),
       );
     } catch (e) {
       setError((e as Error).message);
@@ -181,7 +200,12 @@ export default function PlanView(props: Props) {
     const res = reorderDay(d, from, to, known, { city: req.city, hotel: req.hotel });
     if (res.day === d) return;
     const days = view.plan.days.map((x, i) => (i === dayIndex ? res.day : x));
-    const next: PlanBundle = { ...bundle, plan: { ...bundle.plan, days } };
+    const next: PlanBundle = {
+      ...bundle,
+      plan: { ...bundle.plan, days },
+      // Ghi nhớ thứ tự tự sắp để lần xếp lại sau áp lại (nếu ngày vẫn đúng các điểm này).
+      manualOrder: { ...bundle.manualOrder, [d.day]: res.day.items.map((it) => it.placeId) },
+    };
     setBundle(next);
     storeLastPlan(next);
     setSharePath(null);
@@ -201,8 +225,11 @@ export default function PlanView(props: Props) {
     try {
       const { path } = await savePlan(bundle!.plan);
       setSharePath(path);
-      const ids = new Set(bundle!.plan.days.flatMap((d) => d.items.map((it) => it.placeId)));
-      trackEvents([...ids].map((placeId) => ({ placeId, type: 'save' as const })));
+      // Chỉ tính "save" cho điểm người dùng CHỦ ĐỘNG khóa: điểm do thuật toán tự chọn mà cũng được cộng điểm thì
+      // điểm hay được xếp sẽ càng được xếp nhiều (tự khuếch đại).
+      const inPlan = new Set(bundle!.plan.days.flatMap((d) => d.items.map((it) => it.placeId)));
+      const chosen = [...locked].filter((id) => inPlan.has(id));
+      if (chosen.length) trackEvents(chosen.map((placeId) => ({ placeId, type: 'save' as const })));
       setCopied(false);
       setMobileTab('list');
     } catch (e) {
@@ -238,6 +265,7 @@ export default function PlanView(props: Props) {
     requestAnimationFrame(() => document.getElementById(`stop-${id}`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
   }
 
+  const tripCost = estimateTripCost(plan, known);
   const status = plan.status ?? 'ok';
   const errors = plan.errors ?? [];
   const warnings = extraWarnings(plan);
@@ -248,6 +276,7 @@ export default function PlanView(props: Props) {
   const days = plan.days;
   const di = days.length ? Math.min(dayIdx, days.length - 1) : 0;
   const day: DayPlan | undefined = days[di];
+  const dayCost = day ? estimateDayCost(day, known, req) : null;
   const activeId = hoveredId ?? selectedId;
   const q = norm(query);
 
@@ -379,6 +408,14 @@ export default function PlanView(props: Props) {
                 <MetaChip icon="people">{req.people} người</MetaChip>
                 {pace && <MetaChip>{pace.emoji} {pace.label}</MetaChip>}
                 {budget && <MetaChip>{budget.emoji} {budget.label}</MetaChip>}
+                {tripCost.perPerson > 0 && (
+                  <MetaChip>
+                    <span title="Ước tính ăn uống + vé tham quan theo giá trung bình, chưa gồm khách sạn và di chuyển">
+                      💰 ~{formatVnd(tripCost.perPerson)}/người
+                      {tripCost.people > 1 ? ` · ~${formatVnd(tripCost.group)} cả nhóm` : ''}
+                    </span>
+                  </MetaChip>
+                )}
                 {req.hotel && <MetaChip icon="hotel">{req.hotel.name}</MetaChip>}
                 <StatusBadge status={status} />
               </div>
@@ -491,11 +528,23 @@ export default function PlanView(props: Props) {
                       {formatDayDate(day.date)}
                     </span>
                   )}
-                  <span className="inline-flex items-center gap-1.5">
-                    <Icon name="pin" className="h-4 w-4 text-slate-400" />
-                    Khu {AREA_LABEL[day.area] ?? day.area}
-                  </span>
+                  {day.area && (
+                    <span className="inline-flex items-center gap-1.5">
+                      <Icon name="pin" className="h-4 w-4 text-slate-400" />
+                      Khu {AREA_LABEL[day.area] ?? day.area}
+                    </span>
+                  )}
                   <span>{day.items.length} điểm</span>
+                  {dayCost && dayCost.perPerson > 0 && (
+                    <span
+                      className={dayCost.overBudget ? 'font-medium text-amber-700' : ''}
+                      title="Ước tính ăn uống + vé tham quan, chưa gồm khách sạn và di chuyển"
+                    >
+                      💰 ~{formatVnd(dayCost.perPerson)}/người
+                      {req.people > 1 ? ` (~${formatVnd(dayCost.group)} cả nhóm)` : ''}
+                      {dayCost.overBudget ? ' · vượt mức ngân sách đã chọn' : ''}
+                    </span>
+                  )}
                 </div>
 
                 {legs.length > 0 && (
@@ -539,6 +588,7 @@ export default function PlanView(props: Props) {
                         isFirst={k === 0}
                         isLast={k === shown.length - 1}
                         fromHotel={!!req.hotel && e.index === 0}
+                        dayDate={day.date}
                         place={known[e.item.placeId]}
                         locked={locked.has(e.item.placeId)}
                         busy={busy}
@@ -942,6 +992,7 @@ function ItemRow({
   isFirst,
   isLast,
   fromHotel,
+  dayDate,
   place,
   locked,
   busy,
@@ -963,6 +1014,7 @@ function ItemRow({
   isFirst: boolean;
   isLast: boolean;
   fromHotel: boolean;
+  dayDate?: string;
   place: Place;
   locked: boolean;
   busy: Action | null;
@@ -983,6 +1035,11 @@ function ItemRow({
   const mine = busy?.placeId === place.id ? busy.kind : null;
   const [reporting, setReporting] = useState(false);
   const [report, setReport] = useState<Feedback | null>(null);
+  // "Đã đến" chỉ bật khi ngày của mục đã tới (theo giờ máy người dùng) — tín hiệu visited mạnh nhất (+3).
+  const hydrated = useSyncExternalStore(noopSubscribe, () => true, () => false);
+  const [visitedNow, setVisitedNow] = useState(false);
+  const visited = visitedNow || (hydrated && hasVisited(place.id));
+  const canVisit = hydrated && canMarkVisited(dayDate);
   const closed = place.businessStatus && place.businessStatus !== 'OPERATIONAL';
   const dragging = drag?.from === index;
   const dropHere = !!drag && drag.over === index && drag.from !== index;
@@ -992,7 +1049,7 @@ function ItemRow({
     const ok = window.confirm(
       `Báo “${place.name}” đã đóng cửa?
 
-Chỉ báo khi bạn chắc chắn (đã tới nơi hoặc thấy thông báo chính thức). Khi đủ người báo, điểm sẽ tạm ẩn khỏi lịch trình.`,
+Chỉ báo khi bạn chắc chắn (đã tới nơi hoặc thấy thông báo chính thức). Khi đủ người báo và được xác nhận, điểm sẽ tạm ẩn khỏi lịch trình.`,
     );
     if (!ok) return;
     setReporting(true);
@@ -1137,6 +1194,23 @@ Chỉ báo khi bạn chắc chắn (đã tới nơi hoặc thấy thông báo ch
                   />
                   <ActionBtn icon="swap" label="Đổi" pending={mine === 'swap'} disabled={!!busy} onClick={() => onAction({ kind: 'swap', placeId: place.id })} />
                   <ActionBtn icon="trash" label="Xóa" pending={mine === 'remove'} disabled={!!busy} onClick={() => onAction({ kind: 'remove', placeId: place.id })} />
+                  {(canVisit || visited) && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (visited) return;
+                        markVisited(place.id);
+                        trackEvents({ placeId: place.id, type: 'visited' });
+                        setVisitedNow(true);
+                      }}
+                      disabled={visited}
+                      aria-pressed={visited}
+                      title="Đánh dấu bạn đã tới điểm này — giúp người khác biết điểm nào đáng đi"
+                      className={`${actionCls} ${visited ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'text-emerald-700'}`}
+                    >
+                      <Icon name="check" className="h-3.5 w-3.5" /> {visited ? 'Đã đến' : 'Tôi đã đến'}
+                    </button>
+                  )}
                   <button type="button" onClick={onReportClosed} disabled={reporting} className={`${actionCls} text-red-600 hover:border-red-200 hover:bg-red-50`}>
                     <Icon name="ban" className="h-3.5 w-3.5" /> {reporting ? 'Đang gửi…' : 'Báo đóng cửa'}
                   </button>

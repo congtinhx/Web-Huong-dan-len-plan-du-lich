@@ -55,3 +55,26 @@ describe('reorderDay', () => {
     expect(out.totalTravelMin).toBeGreaterThan(sum);
   });
 });
+
+describe('applyManualOrder: giữ thứ tự kéo thả sau khi xếp lại', () => {
+  it('áp lại thứ tự nếu ngày vẫn đúng các điểm; khác điểm → null', async () => {
+    const { applyManualOrder } = await import('./planView');
+    const { generatePlan } = await import('@/lib/planner');
+    const { loadPlaces } = await import('@/lib/data');
+    const PL = loadPlaces('da-lat');
+    const known = Object.fromEntries(PL.map((p) => [p.id, p]));
+    const plan = generatePlan(
+      { city: 'da-lat', days: 1, people: 2, budget: 'mid', interests: [], startDate: '2026-12-04' },
+      PL,
+      { now: new Date('2026-11-29T03:00:00Z') },
+    );
+    const day = plan.days[0];
+    const ids = day.items.map((i) => i.placeId);
+    const wanted = [...ids].reverse();
+    const r = applyManualOrder(day, wanted, known, { city: 'da-lat' })!;
+    expect(r.day.items.map((i) => i.placeId)).toEqual(wanted);
+    expect(applyManualOrder(day, ids, known, { city: 'da-lat' })!.day).toBe(day);
+    expect(applyManualOrder(day, ids.slice(1), known, { city: 'da-lat' })).toBeNull();
+    expect(applyManualOrder(day, [...ids.slice(1), 'dl-khac'], known, { city: 'da-lat' })).toBeNull();
+  });
+});

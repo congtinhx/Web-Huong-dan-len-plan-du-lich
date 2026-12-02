@@ -106,8 +106,36 @@ function trustedHops(): number {
 }
 
 /**
+ * Nền tảng ghi đè header IP của client (client không tự giả được) → đọc thẳng, không cần TRUST_PROXY.
+ * Chỉ dùng khi biến môi trường của nền tảng có mặt.
+ */
+const PLATFORM_IP_HEADERS: readonly { env: string; header: string }[] = [
+  { env: 'NETLIFY', header: 'x-nf-client-connection-ip' },
+  { env: 'FLY_APP_NAME', header: 'fly-client-ip' },
+  { env: 'CF_PAGES', header: 'cf-connecting-ip' },
+];
+
+let warnedAnon = false;
+/** Cảnh báo (1 lần / process) khi production không xác định được IP người dùng. */
+function warnAnonOnce(): void {
+  if (warnedAnon || process.env.NODE_ENV !== 'production') return;
+  warnedAnon = true;
+  console.warn(
+    '[trip-planner] Không xác định được IP người dùng: mọi người đang dùng CHUNG một bộ đếm rate limit, ' +
+      'và báo đóng cửa / sự kiện trend sẽ không được ghi. Nếu self-host sau nginx/caddy, hãy đặt TRUST_PROXY=1 ' +
+      'và cấu hình proxy ghi IP thật vào X-Forwarded-For (xem README, mục Biến môi trường).',
+  );
+}
+
+/** Đã xác định được IP người dùng cho request này chưa (false = đang dùng khoá chung "anon"). */
+export function hasClientIdentity(req: Request): boolean {
+  return clientKey(req) !== ANON_CLIENT_KEY;
+}
+
+/**
  * Khoá rate limit / định danh client theo IP — chỉ tin header khi môi trường đảm bảo header do hạ tầng ghi:
  *  1. Trên Vercel (env VERCEL): `x-vercel-forwarded-for`, rồi `x-real-ip` (nền tảng ghi đè, client không giả được).
+ *  1b. Netlify / Fly.io / Cloudflare Pages: header IP do nền tảng ghi (xem PLATFORM_IP_HEADERS).
  *  2. TRUST_PROXY=N (N ≥ 1, thường là 1): đứng sau N proxy tin cậy nối thêm vào `x-forwarded-for`
  *     → lấy phần tử thứ N tính từ PHẢI (phần tử do proxy gần nhất thêm; phần bên trái client tự gửi được).
  *     Không có XFF thì thử `x-real-ip`.
@@ -115,13 +143,19 @@ function trustedHops(): number {
  *     Dùng IP kết nối nếu tầng chạy cung cấp (`connectionIp` truyền vào, hoặc thuộc tính `ip` trên request
  *     mà một số adapter gắn); không có → khoá chung "anon".
  *     Lưu ý: Next route handler KHÔNG lộ IP socket, nên self-host không đặt TRUST_PROXY thì mọi người chung
- *     khoá "anon" (rate limit thành giới hạn chung của instance; báo đóng cửa cần ≥2 client sẽ không ẩn được điểm).
+ *     khoá "anon": rate limit thành giới hạn chung của instance, báo đóng cửa / events bị từ chối (no-client-id),
+ *     server in cảnh báo 1 lần và trang /admin hiện cảnh báo.
  *     Self-host sau nginx/caddy: đặt TRUST_PROXY=1 và cấu hình proxy nối IP thật vào X-Forwarded-For.
  */
 export function clientKey(req: Request, connectionIp?: string): string {
   const h = req.headers;
   if (process.env.VERCEL?.trim()) {
     const v = cleanIp(h.get('x-vercel-forwarded-for')?.split(',')[0]) ?? cleanIp(h.get('x-real-ip'));
+    if (v) return v;
+  }
+  for (const p of PLATFORM_IP_HEADERS) {
+    if (!process.env[p.env]?.trim()) continue;
+    const v = cleanIp(h.get(p.header));
     if (v) return v;
   }
   const hops = trustedHops();
@@ -132,5 +166,7 @@ export function clientKey(req: Request, connectionIp?: string): string {
   }
   const reqIp = (req as Request & { ip?: unknown }).ip;
   const conn = cleanIp(connectionIp) ?? cleanIp(typeof reqIp === 'string' ? reqIp : undefined);
-  return conn ?? ANON_CLIENT_KEY;
+  if (conn) return conn;
+  warnAnonOnce();
+  return ANON_CLIENT_KEY;
 }

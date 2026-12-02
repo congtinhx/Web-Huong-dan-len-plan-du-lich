@@ -69,16 +69,36 @@ export function interestMatch(place: Place, interests: string[]): number {
   return Math.min(1, 0.7 + 0.3 * (hit / keys.length));
 }
 
-/** Phạt theo ngân sách (≥0). low ưu tiên priceLevel ≤1; high cho phép mọi mức. */
+/**
+ * Phạt theo ngân sách (≥0, tối đa 0.3 = mất hết điểm "hợp ngân sách"). low ưu tiên priceLevel ≤1
+ * (quán ăn >150k và điểm ≥400k còn bị loại hẳn khỏi pool ở planner, trừ khi ghim); high cho phép mọi mức.
+ */
 export function budgetPenalty(place: Place, budget: TripRequest['budget']): number {
-  if (budget === 'low') return place.priceLevel >= 3 ? 0.3 : place.priceLevel === 2 ? 0.1 : 0;
-  if (budget === 'mid') return place.priceLevel >= 3 ? 0.08 : 0;
+  if (budget === 'low') return place.priceLevel >= 3 ? 0.3 : place.priceLevel === 2 ? 0.15 : 0;
+  if (budget === 'mid') return place.priceLevel >= 3 ? 0.15 : 0;
   return 0;
+}
+
+/** Nhóm từ ngần này người trở lên được coi là "nhóm đông" (ưu tiên chỗ rộng, bữa ăn lâu hơn). */
+export const LARGE_GROUP = 6;
+/** Tag hợp nhóm đông / không hợp nhóm đông trong dữ liệu. */
+const GROUP_FRIENDLY_TAGS = ['nhom', 'gia-dinh'];
+const SMALL_VENUE_TAGS = ['nho-xinh'];
+
+/** Điều chỉnh theo số người: nhóm đông ưu tiên chỗ hợp nhóm, tránh quán nhỏ. */
+export function groupAdjust(place: Place, people: number): number {
+  if (!(people >= LARGE_GROUP)) return 0;
+  let v = 0;
+  if (place.tags.some((t) => GROUP_FRIENDLY_TAGS.includes(t))) v += 0.04;
+  if (place.tags.some((t) => SMALL_VENUE_TAGS.includes(t))) v -= 0.1;
+  return v;
 }
 
 export interface ScoreContext {
   interests: string[];
   budget: TripRequest['budget'];
+  /** Số người trong đoàn. */
+  people: number;
   trend: Record<string, number>;
   trendMax: number;
   nowMs: number;
@@ -101,6 +121,7 @@ export function makeScoreContext(
   return {
     interests: req.interests ?? [],
     budget: req.budget,
+    people: Number.isFinite(req.people) && req.people > 0 ? req.people : 2,
     trend,
     trendMax,
     nowMs: now.getTime(),
@@ -184,7 +205,7 @@ export function baseScore(place: Place, ctx: ScoreContext): number {
   const m = interestMatch(place, ctx.interests);
   const t = trendOf(place, ctx);
   const b = 1 - Math.min(1, budgetPenalty(place, ctx.budget) / 0.3);
-  let s = 0.3 * q + 0.15 * pop + 0.25 * m + 0.15 * t + 0.15 * b;
+  let s = 0.3 * q + 0.15 * pop + 0.25 * m + 0.15 * t + 0.15 * b + groupAdjust(place, ctx.people);
   if (isHot(place, ctx)) s += HOT_BONUS;
   return s + TIE_EPS * tieBreak(place.id, ctx.seed);
 }
@@ -201,6 +222,9 @@ export function mealAdjust(place: Place, ctx: ScoreContext): number {
   if (!wantsForeign && FOREIGN_TAGS.some((t) => own.has(t))) v -= 0.2;
   else if (!wantsForeign && own.has('du-khach')) v -= 0.03;
   if (own.has('khu-vuc')) v -= 0.05;
+  // Ngân sách cho bữa chính: "Thoải mái" ưu tiên nhà hàng ≥50k, "Tiết kiệm" tránh thêm.
+  if (ctx.budget === 'high' && place.priceLevel >= 2) v += 0.15;
+  if (ctx.budget === 'low' && place.priceLevel >= 2) v -= 0.15;
   return v;
 }
 

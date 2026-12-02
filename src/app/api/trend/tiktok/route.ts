@@ -78,7 +78,7 @@ export async function POST(req: Request): Promise<Response> {
       metaOk: look.ok,
       status: 'pending',
       createdAt: new Date().toISOString(),
-      client: clientHash(req),
+      ...(clientHash(req) ? { client: clientHash(req) } : {}),
       ...(full?.videoId ?? look.meta.videoId ? { videoId: full?.videoId ?? look.meta.videoId } : {}),
       ...(full?.author ? { author: full.author } : {}),
       ...(title ? { title } : {}),

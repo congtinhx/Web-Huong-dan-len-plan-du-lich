@@ -108,6 +108,10 @@ export function buildTripRequest(parsed: Partial<TripRequest>, explicit: Partial
   if (!Number.isInteger(req.days) || req.days < MIN_DAYS) req.days = DEFAULT_REQUEST.days;
   if (req.days > API_MAX_DAYS) req.days = API_MAX_DAYS;
   req.interests = [...(explicit.interests ?? parsed.interests ?? [])];
+  // Đi trong ngày: giờ về phải sau giờ đến (báo lỗi rõ ràng thay vì trả về lịch rỗng).
+  if (req.days === 1 && req.arriveTime && req.departTime && req.departTime <= req.arriveTime) {
+    throw bad(`Đi trong ngày thì giờ về (${req.departTime}) phải sau giờ đến (${req.arriveTime}).`);
+  }
   const city = getCity(req.city);
   if (!city) throw bad(`Chưa hỗ trợ thành phố "${req.city}".`);
   if (loadPlaces(req.city).length === 0) throw bad(`Chưa có dữ liệu địa điểm cho ${city.name}, bạn thử Đà Lạt nhé.`);

@@ -51,6 +51,21 @@ export interface ClosedReport {
   reason?: string;
 }
 
+/**
+ * Quyết định của quản trị viên cho một địa điểm bị báo đóng cửa:
+ *  - 'hidden'  = xác nhận đã đóng → ẩn khỏi lịch mới (đến khi đặt lại);
+ *  - 'visible' = xác nhận còn mở → KHÔNG tự ẩn nữa dù có thêm báo cáo; báo cáo sau mốc `at` chỉ vào hàng chờ duyệt.
+ * Không có bản ghi = áp dụng luật tự động (xem resolveClosedStatus).
+ */
+export type ModerationStatus = 'hidden' | 'visible';
+export interface PlaceModeration {
+  placeId: string;
+  status: ModerationStatus;
+  /** ISO time của quyết định. */
+  at: string;
+  note?: string;
+}
+
 /** Link đã duyệt, rút gọn cho phần chấm điểm. */
 export interface ApprovedLinkSignal {
   placeId: string;
@@ -62,10 +77,13 @@ export interface CommunitySignals {
   events: CommunityEvent[];
   approvedLinks: ApprovedLinkSignal[];
   reports: ClosedReport[];
+  /** Quyết định của quản trị viên (tuỳ chọn để tương thích dữ liệu/test cũ). */
+  moderation?: PlaceModeration[];
 }
 
 export const EMPTY_SIGNALS: CommunitySignals = Object.freeze({
   events: [],
   approvedLinks: [],
   reports: [],
+  moderation: [],
 }) as CommunitySignals;

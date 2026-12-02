@@ -63,10 +63,13 @@ describe('thông điệp', () => {
     expect(friendlyError({ code: 'LA', message: 'x' }, known).title).toBe('Có lỗi khi lên lịch.');
     expect(extraWarnings(plan)).toEqual(['Điểm ghim dl-a không tồn tại']);
   });
-  it('nextRequestLists: loại thắng khóa, tối đa 50', () => {
+  it('nextRequestLists: loại thắng khóa, giữ 40 điểm loại mới nhất, báo các điểm được trả lại', () => {
     const r = nextRequestLists(['a', 'b', 'a'], ['b', ...Array.from({ length: 60 }, (_, i) => `x${i}`)]);
     expect(r.lockedIds).toEqual(['a', 'b'].filter((id) => !r.excludedIds.includes(id)));
-    expect(r.excludedIds).toHaveLength(50);
+    expect(r.excludedIds).toHaveLength(40);
     expect(r.excludedIds.at(-1)).toBe('x59');
+    expect(r.released).toHaveLength(21);
+    expect(r.released[0]).toBe('b');
+    expect(nextRequestLists([], ['a']).released).toEqual([]);
   });
 });

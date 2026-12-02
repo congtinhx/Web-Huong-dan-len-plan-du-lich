@@ -1,17 +1,18 @@
 import type { Metadata } from 'next';
 import { PhotoProvider } from '@/components/PlacePhoto';
-import PlanView from '@/components/PlanView';
+import PlanView, { EmptyCard } from '@/components/PlanView';
 import { loadPlaces } from '@/lib/data';
 import { googlePhotosEnabled, loadPhotos } from '@/lib/photos';
 import { referencedPlaces } from '@/lib/planView';
+import { sanitizeSharedPlan } from '@/lib/sharedPlan';
 import { decodePlan } from '@/lib/store/urlCodec';
 
 export const metadata: Metadata = { title: 'Lịch trình của bạn · Trip Planner VN' };
 
 /**
- * /plan            → lịch vừa tạo (client đọc sessionStorage).
- * /plan?c=<code>   → link chia sẻ chế độ url: client tự giải mã code; server chỉ xem city trong code
- *                    để gửi kèm dữ liệu địa điểm cần hiển thị (id không còn tồn tại → client bỏ qua + cảnh báo).
+ * /plan            → lịch vừa tạo (client đọc sessionStorage, tab mới thì localStorage).
+ * /plan?c=<code>   → link chia sẻ khi không có lưu trữ bền (dạng link DUY NHẤT của chế độ url).
+ *                    Server giải mã + làm sạch (sanitizeSharedPlan: chỉ giữ câu do planner sinh) rồi mới hiển thị.
  */
 export default async function PlanPage({
   searchParams,
@@ -30,8 +31,25 @@ export default async function PlanPage({
   );
 }
 
+/** /plan?c=<code> (link cũ /p/x?d= được chuyển hướng về đây). */
 function CodePlan({ code }: { code: string }) {
-  const peek = decodePlan(code);
-  const places = peek ? referencedPlaces(peek, loadPlaces(peek.request.city)) : [];
-  return <PlanView source="code" code={code} places={places} />;
+  const decoded = decodePlan(code);
+  const all = decoded ? loadPlaces(decoded.request.city) : [];
+  const plan = decoded ? sanitizeSharedPlan(decoded, all) : null;
+  if (!plan) {
+    return (
+      <EmptyCard
+        emoji="🔗"
+        title="Link lịch trình bị hỏng"
+        text="Mã trong link không đọc được (có thể bị cắt khi sao chép). Nhờ người gửi copy lại link đầy đủ nhé."
+      />
+    );
+  }
+  return (
+    <PlanView
+      source="saved"
+      bundle={{ plan, places: referencedPlaces(plan, all), seed: 1 }}
+      sharePath={`/plan?c=${code}`}
+    />
+  );
 }

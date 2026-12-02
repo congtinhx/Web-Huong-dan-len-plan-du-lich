@@ -54,3 +54,15 @@ describe('buildTripRequest + parser (T10)', () => {
     expect(data.plan.request).toMatchObject({ city: 'da-lat', days: 2, people: 4 });
   });
 });
+
+describe('giờ đến / giờ về', () => {
+  it('đi trong ngày: giờ về không sau giờ đến → 400 rõ ràng', () => {
+    expect(() => buildTripRequest({}, { days: 1, arriveTime: '15:00', departTime: '09:00' })).toThrow(/giờ về \(09:00\) phải sau giờ đến \(15:00\)/);
+    expect(() => buildTripRequest({}, { days: 1, arriveTime: '15:00', departTime: '15:00' })).toThrow();
+    expect(buildTripRequest({}, { days: 1, arriveTime: '08:00', departTime: '20:00' }).days).toBe(1);
+  });
+
+  it('nhiều ngày: giờ về ngày cuối được phép sớm hơn giờ đến ngày đầu', () => {
+    expect(buildTripRequest({}, { days: 2, arriveTime: '15:00', departTime: '09:00' })).toMatchObject({ days: 2 });
+  });
+});

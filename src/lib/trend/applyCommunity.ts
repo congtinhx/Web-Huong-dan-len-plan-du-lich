@@ -4,7 +4,15 @@
  *  chuẩn hoá theo max, chỉ dùng giá trị > 0.)
  */
 import type { Place } from '@/lib/types';
-import { approvedLinkSignals, computeTrendScores, hiddenPlaceIds, TREND_LOOKBACK_DAYS, CLOSED_REPORT_WINDOW_DAYS } from './score';
+import {
+  approvedLinkSignals,
+  CLOSED_REPORT_THRESHOLD,
+  CLOSED_REPORT_WINDOW_DAYS,
+  computeTrendScores,
+  resolveClosedStatus,
+  TREND_LOOKBACK_DAYS,
+  type ClosedPolicy,
+} from './score';
 import { getCommunityStore } from './store';
 import { EMPTY_SIGNALS, type CommunitySignals } from './types';
 
@@ -16,9 +24,24 @@ export interface CommunityApplied {
   hiddenIds: string[];
 }
 
+/** Chính sách mặc định (không duyệt, ngưỡng 3) — server truyền closedPolicy() đọc từ env. */
+export const DEFAULT_CLOSED_POLICY: ClosedPolicy = Object.freeze({
+  threshold: CLOSED_REPORT_THRESHOLD,
+  requireReview: false,
+  windowDays: CLOSED_REPORT_WINDOW_DAYS,
+});
+
 /** Hàm thuần. */
-export function applyCommunity(places: readonly Place[], signals: CommunitySignals, now: Date = new Date()): CommunityApplied {
-  const hidden = hiddenPlaceIds(signals.reports, now);
+export function applyCommunity(
+  places: readonly Place[],
+  signals: CommunitySignals,
+  now: Date = new Date(),
+  policy: ClosedPolicy = DEFAULT_CLOSED_POLICY,
+): CommunityApplied {
+  const hidden = new Set<string>();
+  for (const st of resolveClosedStatus(signals.reports, signals.moderation, now, policy).values()) {
+    if (st.hidden) hidden.add(st.placeId);
+  }
   const visible = hidden.size ? places.filter((p) => !hidden.has(p.id)) : places.slice();
   const raw = computeTrendScores(signals.events, signals.approvedLinks, now);
   const trendScores: Record<string, number> = {};
@@ -88,15 +111,17 @@ export async function loadCommunitySignals(now: Date = new Date()): Promise<Comm
   const eventsSince = new Date(now.getTime() - TREND_LOOKBACK_DAYS * DAY).toISOString();
   const reportsSince = new Date(now.getTime() - CLOSED_REPORT_WINDOW_DAYS * DAY).toISOString();
   const work = (async (): Promise<CommunitySignals> => {
-    const [events, links, reports] = await Promise.all([
+    const [events, links, reports, moderation] = await Promise.all([
       store.listEvents(eventsSince),
       store.listLinks('approved'),
       store.listReports(reportsSince),
+      store.listModeration(),
     ]);
     return {
       events,
       approvedLinks: approvedLinkSignals(links),
       reports,
+      moderation,
     };
   })();
   let timer: ReturnType<typeof setTimeout> | undefined;

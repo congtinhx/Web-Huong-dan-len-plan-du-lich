@@ -1,4 +1,5 @@
 import { loadPlaces } from '@/lib/data';
+import { sanitizeSharedPlan } from '@/lib/sharedPlan';
 import type { DayPlan, FreeSlot, Plan, PlanItem, TripRequest } from '@/lib/types';
 import { HttpError } from './http';
 import { API_MAX_DAYS, checkPartialRequest } from './tripRequest';
@@ -15,7 +16,8 @@ const isMin = (v: unknown): v is number => Number.isInteger(v) && (v as number) 
 /**
  * Kiểm tra plan client gửi lên để lưu (không tin client): request đi qua cùng bộ kiểm tra với /api/plan,
  * đúng kiểu cơ bản, mọi placeId thuộc dữ liệu của thành phố, giới hạn độ dài chuỗi.
- * Trả bản plan sạch (chỉ giữ các trường của hợp đồng, bỏ id client gửi).
+ * Trả bản plan sạch (chỉ giữ các trường của hợp đồng, bỏ id client gửi) và đã qua sanitizeSharedPlan:
+ * cảnh báo / ghi chú / nhãn không khớp mẫu planner bị bỏ (chống chèn chữ lừa đảo vào link chia sẻ).
  */
 export function checkPlanForSave(input: unknown): Plan {
   if (!isObj(input)) throw bad('Thiếu plan để lưu.');
@@ -31,7 +33,8 @@ export function checkPlanForSave(input: unknown): Plan {
     throw bad('Plan thiếu thông tin yêu cầu chuyến đi.');
   }
   const request = r as TripRequest;
-  const known = new Set(loadPlaces(request.city).map((x) => x.id));
+  const cityPlaces = loadPlaces(request.city);
+  const known = new Set(cityPlaces.map((x) => x.id));
   if (known.size === 0) throw bad('Thành phố của plan chưa có dữ liệu.');
 
   if (!Array.isArray(input.days) || input.days.length === 0 || input.days.length > API_MAX_DAYS) {
@@ -117,5 +120,7 @@ export function checkPlanForSave(input: unknown): Plan {
       .map((e) => ({ code: e.code.slice(0, 60), message: e.message.slice(0, 300) }));
     plan.errors = errs;
   }
-  return plan;
+  const clean = sanitizeSharedPlan(plan, cityPlaces);
+  if (!clean) throw bad('Thành phố của plan chưa được hỗ trợ.');
+  return clean;
 }

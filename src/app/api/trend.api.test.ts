@@ -5,6 +5,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 import { loadCommunitySignals, resetCommunityCache } from '@/lib/trend/applyCommunity';
 import type { Plan } from '@/lib/types';
 import { GET as adminGet, POST as adminPost } from './admin/trend/route';
+import { GET as adminPlacesGet, POST as adminPlacesPost } from './admin/places/route';
 import { POST as postEvent } from './events/route';
 import { POST as postPlan } from './plan/route';
 import { POST as postReport } from './reports/closed/route';
@@ -227,14 +228,14 @@ describe('POST /api/trend/tiktok', () => {
 });
 
 describe('POST /api/reports/closed → ẩn điểm', () => {
-  it('≥2 client khác nhau → điểm bị ẩn khỏi /api/plan (kể cả khi ghim)', async () => {
+  it('không duyệt: ≥3 client khác nhau → điểm bị ẩn khỏi /api/plan (kể cả khi ghim)', async () => {
     const r1 = await postReport(jsonReq('/api/reports/closed', { placeId: 'dl-ho-xuan-huong' }, { ip: '192.0.2.1' }));
     expect(r1.status).toBe(201);
-    expect(await r1.json()).toEqual({ stored: true, duplicate: false, reporters: 1, hidden: false });
+    expect(await r1.json()).toEqual({ stored: true, duplicate: false, reporters: 1, hidden: false, pendingReview: false });
     // cùng client báo lại → không tính thêm
     const dup = await postReport(jsonReq('/api/reports/closed', { placeId: 'dl-ho-xuan-huong' }, { ip: '192.0.2.1' }));
     expect(dup.status).toBe(200);
-    expect(await dup.json()).toEqual({ stored: true, duplicate: true, reporters: 1, hidden: false });
+    expect(await dup.json()).toEqual({ stored: true, duplicate: true, reporters: 1, hidden: false, pendingReview: false });
 
     const body = { request: { days: 2, startDate: '2026-12-05', lockedIds: ['dl-ho-xuan-huong'] }, seed: 1 };
     const before = (await (await postPlan(jsonReq('/api/plan', body))).json()) as { plan: Plan };
@@ -242,7 +243,14 @@ describe('POST /api/reports/closed → ẩn điểm', () => {
 
     const r2 = await postReport(jsonReq('/api/reports/closed', { placeId: 'dl-ho-xuan-huong', reason: 'Đóng cửa sửa chữa' }, { ip: '192.0.2.2' }));
     expect(r2.status).toBe(201);
-    expect(await r2.json()).toEqual({ stored: true, duplicate: false, reporters: 2, hidden: true });
+    // 2 người (vd wifi + 4G của cùng một người) chưa đủ để ẩn
+    expect(await r2.json()).toEqual({ stored: true, duplicate: false, reporters: 2, hidden: false, pendingReview: false });
+    const mid = (await (await postPlan(jsonReq('/api/plan', body))).json()) as { plan: Plan };
+    expect(mid.plan.days.flatMap((d) => d.items.map((i) => i.placeId))).toContain('dl-ho-xuan-huong');
+
+    const r3 = await postReport(jsonReq('/api/reports/closed', { placeId: 'dl-ho-xuan-huong' }, { ip: '192.0.2.3' }));
+    expect(r3.status).toBe(201);
+    expect(await r3.json()).toEqual({ stored: true, duplicate: false, reporters: 3, hidden: true, pendingReview: false });
 
     const after = await postPlan(jsonReq('/api/plan', body));
     expect(after.status).toBe(200);
@@ -254,6 +262,59 @@ describe('POST /api/reports/closed → ẩn điểm', () => {
 
     const raw = await readFile(path.join(dir, 'reports.json'), 'utf8');
     expect(raw).not.toContain('192.0.2.');
+  });
+
+  it('có ADMIN_TOKEN: đủ ngưỡng chỉ chờ duyệt; quản trị viên ẩn / bỏ ẩn / đặt lại qua /api/admin/places', async () => {
+    vi.stubEnv('ADMIN_TOKEN', TOKEN);
+    const id = 'dl-ga-da-lat';
+    const req = { request: { days: 2, startDate: '2026-12-05', lockedIds: [id] }, seed: 1 };
+    const used = async () =>
+      ((await (await postPlan(jsonReq('/api/plan', req))).json()) as { plan: Plan }).plan.days.flatMap((d) => d.items.map((i) => i.placeId));
+    for (const n of [1, 2, 3]) {
+      const r = await postReport(jsonReq('/api/reports/closed', { placeId: id, reason: `lý do ${n}` }, { ip: `192.0.3.${n}` }));
+      expect(await r.json()).toMatchObject({ stored: true, reporters: n, hidden: false, pendingReview: true });
+    }
+    expect(await used()).toContain(id); // chưa ai duyệt → chưa ẩn
+
+    const noAuth = await adminPlacesGet(new Request('http://localhost/api/admin/places'));
+    expect(noAuth.status).toBe(401);
+    const list = (await (await adminPlacesGet(new Request('http://localhost/api/admin/places', { headers: adminHeaders }))).json()) as {
+      policy: { threshold: number; requireReview: boolean };
+      reports: { placeId: string; state: string; reporters: number; reasons: string[] }[];
+      places: { id: string }[];
+    };
+    expect(list.policy).toMatchObject({ threshold: 3, requireReview: true });
+    expect(list.reports[0]).toMatchObject({ placeId: id, state: 'pending-review', reporters: 3 });
+    expect(list.reports[0].reasons).toHaveLength(3);
+    expect(list.places.some((p) => p.id === id)).toBe(true);
+
+    const act = (action: string) =>
+      adminPlacesPost(
+        new Request('http://localhost/api/admin/places', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', ...adminHeaders },
+          body: JSON.stringify({ placeId: id, action, note: 'đã kiểm tra' }),
+        }),
+      );
+    expect(await (await act('hide')).json()).toEqual({ placeId: id, state: 'admin-hidden', hidden: true });
+    expect(await used()).not.toContain(id);
+    expect(await (await act('show')).json()).toEqual({ placeId: id, state: 'admin-visible', hidden: false });
+    expect(await used()).toContain(id);
+    // sau "còn mở", người đã báo được báo lại nhưng không tự ẩn nữa
+    const again = await postReport(jsonReq('/api/reports/closed', { placeId: id }, { ip: '192.0.3.1' }));
+    expect(await again.json()).toMatchObject({ duplicate: false, reporters: 1, hidden: false });
+    expect(await (await act('reset')).json()).toMatchObject({ placeId: id, hidden: false });
+    expect((await act('xoa')).status).toBe(400);
+  });
+
+  it('không xác định được IP (self-host thiếu TRUST_PROXY) → không lưu báo cáo / event (no-client-id)', async () => {
+    vi.stubEnv('TRUST_PROXY', '');
+    const r = await postReport(jsonReq('/api/reports/closed', { placeId: 'dl-ga-da-lat' }));
+    expect(r.status).toBe(202);
+    expect(await r.json()).toEqual({ stored: false, reason: 'no-client-id' });
+    const e = await postEvent(jsonReq('/api/events', { placeId: 'dl-ga-da-lat', type: 'keep' }));
+    expect(e.status).toBe(202);
+    expect(await e.json()).toEqual({ stored: false, reason: 'no-client-id' });
   });
 
   it('placeId không tồn tại → 404; reason quá dài → 400; url mode → 202', async () => {

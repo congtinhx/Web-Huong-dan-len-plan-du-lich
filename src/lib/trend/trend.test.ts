@@ -14,6 +14,8 @@ import {
   decayFactor,
   EVENT_WEIGHTS,
   hiddenPlaceIds,
+  reportsSinceMs,
+  resolveClosedStatus,
   TREND_HALF_LIFE_DAYS,
 } from './score';
 import { FileCommunityStore } from './store';
@@ -137,19 +139,82 @@ describe('T9a: decay link đã duyệt tính từ reviewedAt', () => {
   });
 });
 
+describe('kiểm duyệt báo đóng cửa (resolveClosedStatus)', () => {
+  const rep = (placeId: string, client: string, days = 0): ClosedReport => ({ placeId, client, at: ago(days) });
+  const three = [rep('p', 'a'), rep('p', 'b'), rep('p', 'c')];
+  const auto = { threshold: 3, requireReview: false, windowDays: 90 };
+  const review = { ...auto, requireReview: true };
+
+  it('không duyệt: đủ ngưỡng → auto-hidden; chưa đủ → reported', () => {
+    expect(resolveClosedStatus(three, [], NOW, auto).get('p')).toMatchObject({ state: 'auto-hidden', hidden: true, reporters: 3 });
+    expect(resolveClosedStatus(three.slice(0, 2), [], NOW, auto).get('p')).toMatchObject({ state: 'reported', hidden: false });
+  });
+
+  it('chế độ duyệt: đủ ngưỡng chỉ vào hàng chờ, KHÔNG ẩn', () => {
+    expect(resolveClosedStatus(three, [], NOW, review).get('p')).toMatchObject({ state: 'pending-review', hidden: false });
+  });
+
+  it('quản trị viên "còn mở": bỏ ẩn, báo cáo trước quyết định không tính, báo cáo sau chỉ vào hàng chờ', () => {
+    const mod = { placeId: 'p', status: 'visible' as const, at: ago(1) };
+    const st = resolveClosedStatus(three.map((r) => ({ ...r, at: ago(2) })), [mod], NOW, auto).get('p');
+    expect(st).toMatchObject({ state: 'admin-visible', hidden: false, reporters: 0 });
+    const after = [...three, rep('p', 'd')]; // báo sau quyết định
+    expect(resolveClosedStatus(after, [mod], NOW, auto).get('p')).toMatchObject({ state: 'admin-visible', hidden: false, reporters: 4 });
+  });
+
+  it('quản trị viên "đã đóng": ẩn dù không có báo cáo; applyCommunity áp dụng moderation', () => {
+    const mod = { placeId: 'dl-ga-da-lat', status: 'hidden' as const, at: ago(0) };
+    expect(resolveClosedStatus([], [mod], NOW, auto).get('dl-ga-da-lat')).toMatchObject({ state: 'admin-hidden', hidden: true });
+    const r = applyCommunity(PLACES, { events: [], approvedLinks: [], reports: [], moderation: [mod] }, NOW);
+    expect(r.hiddenIds).toEqual(['dl-ga-da-lat']);
+  });
+
+  it('reportsSinceMs: lấy mốc muộn hơn giữa đầu cửa sổ 90 ngày và quyết định quản trị', () => {
+    const win = NOW.getTime() - 90 * 86_400_000;
+    expect(reportsSinceMs(NOW, undefined)).toBe(win);
+    expect(reportsSinceMs(NOW, { placeId: 'p', status: 'visible', at: ago(200) })).toBe(win);
+    expect(reportsSinceMs(NOW, { placeId: 'p', status: 'visible', at: ago(3) })).toBe(Date.parse(ago(3)));
+  });
+
+  it('FileCommunityStore: báo lại được sau 90 ngày; moderation set/clear', async () => {
+    const d = await mkdtemp(path.join(os.tmpdir(), 'trip-mod-'));
+    try {
+      const s = new FileCommunityStore(d);
+      expect(await s.addReport({ placeId: 'p', client: 'a', at: ago(100) })).toEqual({ duplicate: false });
+      // báo cáo cũ đã hết hiệu lực → báo lại hôm nay được tính
+      expect(await s.addReport({ placeId: 'p', client: 'a', at: ago(0) })).toEqual({ duplicate: false });
+      expect(await s.addReport({ placeId: 'p', client: 'a', at: ago(0) })).toEqual({ duplicate: true });
+      // sau quyết định "còn mở" cách đây 1 ngày, báo cáo 2 ngày trước không chặn báo lại
+      expect(await s.addReport({ placeId: 'q', client: 'a', at: ago(2) })).toEqual({ duplicate: false });
+      expect(await s.addReport({ placeId: 'q', client: 'a', at: ago(0) }, ago(1))).toEqual({ duplicate: false });
+
+      await s.setModeration({ placeId: 'p', status: 'hidden', at: ago(0) });
+      await s.setModeration({ placeId: 'p', status: 'visible', at: ago(0), note: 'đã gọi điện' });
+      expect(await s.listModeration()).toEqual([{ placeId: 'p', status: 'visible', at: ago(0), note: 'đã gọi điện' }]);
+      expect(await s.clearModeration('p')).toBe(true);
+      expect(await s.clearModeration('p')).toBe(false);
+      expect(await s.listModeration()).toEqual([]);
+    } finally {
+      await rm(d, { recursive: true, force: true });
+    }
+  });
+});
+
 describe('báo đóng cửa → ẩn điểm', () => {
   const rep = (placeId: string, client: string, days = 0): ClosedReport => ({ placeId, client, at: ago(days) });
 
-  it('1 báo cáo: chưa ẩn; 2 báo cáo cùng client: chưa ẩn; 2 client khác nhau: ẩn', () => {
+  it('mặc định cần 3 client khác nhau: 2 client chưa ẩn, cùng client báo nhiều lần không tính', () => {
     expect(hiddenPlaceIds([rep('p', 'a')], NOW).has('p')).toBe(false);
-    expect(hiddenPlaceIds([rep('p', 'a'), rep('p', 'a')], NOW).has('p')).toBe(false);
-    expect(hiddenPlaceIds([rep('p', 'a'), rep('p', 'b')], NOW).has('p')).toBe(true);
+    expect(hiddenPlaceIds([rep('p', 'a'), rep('p', 'a'), rep('p', 'a')], NOW).has('p')).toBe(false);
+    expect(hiddenPlaceIds([rep('p', 'a'), rep('p', 'b')], NOW).has('p')).toBe(false);
+    expect(hiddenPlaceIds([rep('p', 'a'), rep('p', 'b'), rep('p', 'c')], NOW).has('p')).toBe(true);
+    expect(hiddenPlaceIds([rep('p', 'a'), rep('p', 'b')], NOW, 2).has('p')).toBe(true); // ngưỡng tuỳ chỉnh
     expect(closedReporters([rep('p', 'a'), rep('p', 'b'), rep('p', 'b'), rep('q', 'a')], NOW).get('p')).toBe(2);
   });
 
   it('báo cáo cũ hơn 90 ngày không còn tính', () => {
-    expect(hiddenPlaceIds([rep('p', 'a', 100), rep('p', 'b')], NOW).has('p')).toBe(false);
-    expect(hiddenPlaceIds([rep('p', 'a', 80), rep('p', 'b')], NOW).has('p')).toBe(true);
+    expect(hiddenPlaceIds([rep('p', 'a', 100), rep('p', 'b'), rep('p', 'c')], NOW).has('p')).toBe(false);
+    expect(hiddenPlaceIds([rep('p', 'a', 80), rep('p', 'b'), rep('p', 'c')], NOW).has('p')).toBe(true);
   });
 
   it('applyCommunity loại điểm bị ẩn và gắn trendScores (đúng tên planner đọc)', () => {
@@ -160,12 +225,18 @@ describe('báo đóng cửa → ẩn điểm', () => {
         { placeId: 'dl-ga-da-lat', type: 'remove', at: ago(0), client: 'a' },
       ],
       approvedLinks: [],
-      reports: [rep('dl-ho-xuan-huong', 'a'), rep('dl-ho-xuan-huong', 'b'), rep('dl-ga-da-lat', 'a')],
+      reports: [
+        rep('dl-ho-xuan-huong', 'a'),
+        rep('dl-ho-xuan-huong', 'b'),
+        rep('dl-ho-xuan-huong', 'c'),
+        rep('dl-ga-da-lat', 'a'),
+        rep('dl-ga-da-lat', 'b'),
+      ],
     };
     const r = applyCommunity(PLACES, signals, NOW);
     expect(r.hiddenIds).toEqual(['dl-ho-xuan-huong']);
     expect(r.places.some((p) => p.id === 'dl-ho-xuan-huong')).toBe(false);
-    expect(r.places.some((p) => p.id === 'dl-ga-da-lat')).toBe(true); // 1 báo cáo chưa ẩn
+    expect(r.places.some((p) => p.id === 'dl-ga-da-lat')).toBe(true); // 2 báo cáo chưa ẩn
     expect(r.places).toHaveLength(PLACES.length - 1);
     // chỉ giá trị dương, chỉ điểm còn hiển thị
     expect(Object.keys(r.trendScores ?? {})).toEqual(['dl-thac-cam-ly']);
@@ -173,7 +244,7 @@ describe('báo đóng cửa → ẩn điểm', () => {
   });
 
   it('điểm bị ẩn không xuất hiện trong plan kể cả khi người dùng ghim', () => {
-    const reports = [rep('dl-ho-xuan-huong', 'a'), rep('dl-ho-xuan-huong', 'b')];
+    const reports = [rep('dl-ho-xuan-huong', 'a'), rep('dl-ho-xuan-huong', 'b'), rep('dl-ho-xuan-huong', 'c')];
     const r = applyCommunity(PLACES, { events: [], approvedLinks: [], reports }, NOW);
     const plan = generatePlan(
       { city: 'da-lat', days: 2, people: 2, budget: 'mid', interests: [], lockedIds: ['dl-ho-xuan-huong'], startDate: '2026-12-05' },

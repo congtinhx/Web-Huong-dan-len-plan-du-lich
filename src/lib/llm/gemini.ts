@@ -25,6 +25,30 @@ interface GenerateContentResponse {
   candidates?: { content?: { parts?: { text?: string }[] } }[];
 }
 
+// ------------------------------------------------------------ trần gọi LLM theo giờ
+
+const DEFAULT_HOURLY_CAP = 300;
+const llmCalls: number[] = [];
+
+/** Số lần gọi Gemini tối đa mỗi giờ / instance (env GEMINI_HOURLY_CAP, mặc định 300; 0 = tắt hẳn LLM). */
+export function hourlyCap(): number {
+  const n = Number(process.env.GEMINI_HOURLY_CAP?.trim());
+  return process.env.GEMINI_HOURLY_CAP?.trim() && Number.isInteger(n) && n >= 0 ? n : DEFAULT_HOURLY_CAP;
+}
+
+/** Xin 1 lượt gọi LLM; false = đã chạm trần trong 60 phút gần nhất. */
+export function takeLlmBudget(now = Date.now()): boolean {
+  while (llmCalls.length && now - llmCalls[0] >= 3600_000) llmCalls.shift();
+  if (llmCalls.length >= hourlyCap()) return false;
+  llmCalls.push(now);
+  return true;
+}
+
+/** Cho test. */
+export function resetLlmBudget(): void {
+  llmCalls.length = 0;
+}
+
 /**
  * Gọi Gemini với responseMimeType=application/json + responseJsonSchema.
  * Trả về object đã JSON.parse (chưa validate — caller phải tự validate), hoặc null.
@@ -32,6 +56,7 @@ interface GenerateContentResponse {
 export async function callGeminiJson(opts: GeminiJsonOptions): Promise<unknown | null> {
   const { geminiApiKey, geminiModel } = serverEnv();
   if (!geminiApiKey) return null;
+  if (!takeLlmBudget()) return null; // chạm trần giờ này → caller dùng bản dự phòng (luật / câu chuyện mẫu)
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), opts.timeoutMs ?? GEMINI_TIMEOUT_MS);

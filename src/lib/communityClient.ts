@@ -51,6 +51,8 @@ const serverError = (r: ApiReply, fallback: string) => str(r.data?.error) || fal
 const NO_NET = 'Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại nhé.';
 const NO_STORE =
   'Máy chủ đang chạy chế độ không lưu trữ (chưa cấu hình Supabase) nên chưa ghi nhận được. Cảm ơn bạn đã gửi!';
+const NO_CLIENT_ID =
+  'Máy chủ chưa xác định được người gửi (cấu hình proxy chưa đúng) nên chưa ghi nhận báo cáo. Cảm ơn bạn!';
 
 /** Kết quả POST /api/trend/tiktok → câu hiển thị. */
 export function tiktokFeedback(r: ApiReply): Feedback {
@@ -84,18 +86,23 @@ export function tiktokFeedback(r: ApiReply): Feedback {
 export function closedFeedback(r: ApiReply, placeName: string): Feedback {
   if (r.status === 0) return { tone: 'error', text: NO_NET };
   const hidden = r.data?.hidden === true;
+  const review = r.data?.pendingReview === true;
   const n = typeof r.data?.reporters === 'number' ? r.data.reporters : 0;
   if (r.status === 201 && r.data?.stored === true) {
-    return hidden
-      ? {
-          tone: 'success',
-          text: `Cảm ơn bạn! Đã có ${n} người báo “${placeName}” đóng cửa — điểm này sẽ tạm ẩn khỏi lịch mới. Bấm “Xếp lại” để thay điểm khác.`,
-        }
+    if (hidden) {
+      return {
+        tone: 'success',
+        text: `Cảm ơn bạn! Đã có ${n} người báo “${placeName}” đóng cửa — điểm này sẽ tạm ẩn khỏi lịch mới. Bấm “Xếp lại” để thay điểm khác.`,
+      };
+    }
+    return review
+      ? { tone: 'success', text: `Cảm ơn bạn! Báo cáo (${n} người báo) đã được chuyển cho quản trị viên kiểm tra trước khi ẩn điểm.` }
       : { tone: 'success', text: `Cảm ơn bạn! Đã ghi nhận báo cáo (${n} người báo). Khi đủ người báo, điểm sẽ tạm ẩn.` };
   }
   if (r.status === 200 && r.data?.duplicate === true) {
     return { tone: 'info', text: `Bạn đã báo “${placeName}” rồi${hidden ? ' — điểm này đang được tạm ẩn' : ''}. Cảm ơn nhé!` };
   }
+  if (r.status === 202 && r.data?.reason === 'no-client-id') return { tone: 'warn', text: NO_CLIENT_ID };
   if (r.status === 202 && r.data?.stored === false) return { tone: 'warn', text: NO_STORE };
   if (r.status === 404) return { tone: 'error', text: 'Điểm này không còn trong dữ liệu.' };
   if (r.status === 429) return { tone: 'error', text: serverError(r, 'Bạn gửi hơi nhanh, thử lại sau 1 phút nhé.') };
@@ -109,6 +116,45 @@ export function submitTikTok(url: string, hint: string, city = 'da-lat', fetchIm
 
 export function reportClosed(placeId: string, fetchImpl?: FetchLike) {
   return postJsonReply('/api/reports/closed', { placeId }, fetchImpl);
+}
+
+/* ----------------------------- "Tôi đã đến" ----------------------------- */
+
+const VISITED_KEY = 'tp:visited';
+const MAX_VISITED = 500;
+
+function readVisited(): string[] {
+  try {
+    const v = JSON.parse(localStorage.getItem(VISITED_KEY) ?? '[]') as unknown;
+    return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Người dùng đã bấm "Tôi đã đến" điểm này (trên trình duyệt này) chưa. */
+export function hasVisited(placeId: string): boolean {
+  return readVisited().includes(placeId);
+}
+
+export function markVisited(placeId: string): void {
+  try {
+    const list = readVisited().filter((x) => x !== placeId);
+    list.push(placeId);
+    localStorage.setItem(VISITED_KEY, JSON.stringify(list.slice(-MAX_VISITED)));
+  } catch {
+    /* private mode: bỏ qua */
+  }
+}
+
+/**
+ * Chỉ cho bấm "Tôi đã đến" khi ngày của mục đã tới (hôm nay hoặc trước đó, theo ngày ở máy người dùng):
+ * lịch cho tương lai thì chưa thể "đã đến". Không có ngày → không cho.
+ */
+export function canMarkVisited(dayDate: string | undefined, now: Date = new Date()): boolean {
+  if (!dayDate || !/^\d{4}-\d{2}-\d{2}$/.test(dayDate)) return false;
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  return dayDate <= today;
 }
 
 /* ----------------------------- Hàng đợi events ----------------------------- */

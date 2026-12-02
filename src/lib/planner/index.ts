@@ -8,6 +8,7 @@ import {
   interestKeys,
   isHot,
   isLowProfile,
+  LARGE_GROUP,
   makeScoreContext,
   mealAdjust,
   type ScoreContext,
@@ -106,6 +107,10 @@ const isSunrise = (p: Place) => p.bestTime === 'sunrise';
 export const isEveningPlace = (p: Place) =>
   !isMealPlace(p) && (p.bestTime === 'evening' || p.category === 'nightlife' || p.tags.includes('dem'));
 const actDur = (p: Place) => Math.max(15, p.durationMin || 60);
+/** Ngân sách "Tiết kiệm": giá/người từ mức này trở lên thì không xếp (trừ khi ghim). */
+const LOW_BUDGET_HARD_CAP = 400_000;
+const isTooPricey = (p: Place) =>
+  (p.category === 'food' && p.priceLevel >= 3) || (p.avgCostVnd ?? 0) >= LOW_BUDGET_HARD_CAP;
 
 type DaySpec =
   | { kind: 'regular'; cluster: number; center: LatLng; area?: string }
@@ -183,9 +188,13 @@ export function generatePlan(req: TripRequest, places: Place[], opts: PlannerOpt
 
   // ---------- 1. Lọc ----------
   const excluded = new Set(req.excludedIds ?? []);
+  const lockedReq = new Set(req.lockedIds ?? []);
   const seenIds = new Set<string>();
   const pool = places.filter((p) => {
     if (p.city !== cityId || isClosed(p) || excluded.has(p.id) || seenIds.has(p.id)) return false;
+    // Ngân sách "Tiết kiệm": bỏ hẳn quán ăn >150k/người và điểm rất đắt (≥ LOW_BUDGET_HARD_CAP), trừ khi tự ghim.
+    // Điểm tham quan 150–400k (vd thác, thung lũng có vé) vẫn giữ nhưng bị trừ điểm mạnh (budgetPenalty).
+    if (req.budget === 'low' && !lockedReq.has(p.id) && isTooPricey(p)) return false;
     seenIds.add(p.id);
     return true;
   });
@@ -227,6 +236,8 @@ export function generatePlan(req: TripRequest, places: Place[], opts: PlannerOpt
   const score = new Map<string, number>();
   for (const p of pool) score.set(p.id, baseScore(p, ctx));
   const sc = (p: Place) => score.get(p.id) ?? 0;
+  /** Thời lượng bữa chính; nhóm đông (≥ LARGE_GROUP người) ăn lâu hơn ~15'. */
+  const mealDur = (p: Place) => Math.max(30, p.durationMin || 45) + (ctx.people >= LARGE_GROUP ? 15 : 0);
   const ms = (p: Place) => sc(p) + mealAdjust(p, ctx);
   const byScore = (a: Place, b: Place) => sc(b) - sc(a) || (a.id < b.id ? -1 : 1);
 
@@ -446,7 +457,7 @@ export function generatePlan(req: TripRequest, places: Place[], opts: PlannerOpt
         slot,
         score: ms(p),
         windows: openWindows(p, weekday),
-        dur: Math.max(30, p.durationMin || 45),
+        dur: mealDur(p),
         locked: locked.has(p.id),
         hot: isHot(p, ctx),
       });
@@ -459,7 +470,7 @@ export function generatePlan(req: TripRequest, places: Place[], opts: PlannerOpt
         if (takenElsewhere(p, di) || !p.meals!.includes(slot)) return false;
         if (forcedIds.has(p.id) && forced.get(slot) !== p) return false;
         if (lockedDayOf.get(p.id) === di && forced.get(slot) !== p && !wide) return false;
-        const dur = Math.max(30, p.durationMin || 45);
+        const dur = mealDur(p);
         return earliestFit(openWindows(p, weekday), ws, dur, we) >= 0;
       });
       const rank = (from: LatLng) =>

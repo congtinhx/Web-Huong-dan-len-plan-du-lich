@@ -108,12 +108,21 @@ export function formatDayDate(date?: string): string {
   return `${WEEKDAY[wd]} ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}`;
 }
 
-/** Tổng hợp id đã khóa/loại hợp lệ để gửi lại /api/plan (tối đa 50 mỗi danh sách theo API). */
+/** Số điểm bị loại tối đa giữ lại khi xếp lại (API nhận ≤50). Quá thì "trả lại" điểm bị loại sớm nhất. */
+export const MAX_EXCLUDED = 40;
+export const MAX_LOCKED = 50;
+
+/**
+ * Tổng hợp id đã khóa/loại hợp lệ để gửi lại /api/plan. Danh sách loại giữ MAX_EXCLUDED mục MỚI NHẤT;
+ * `released` = các điểm bị loại cũ được trả lại (để giao diện báo cho người dùng biết).
+ */
 export function nextRequestLists(locked: Iterable<string>, excluded: Iterable<string>) {
-  const ex = [...new Set(excluded)].slice(-50);
+  const all = [...new Set(excluded)];
+  const ex = all.slice(-MAX_EXCLUDED);
+  const released = all.slice(0, Math.max(0, all.length - MAX_EXCLUDED));
   const exSet = new Set(ex);
-  const lk = [...new Set(locked)].filter((id) => !exSet.has(id)).slice(0, 50);
-  return { lockedIds: lk, excludedIds: ex };
+  const lk = [...new Set(locked)].filter((id) => !exSet.has(id)).slice(0, MAX_LOCKED);
+  return { lockedIds: lk, excludedIds: ex, released };
 }
 
 export interface ReorderResult {
@@ -171,4 +180,33 @@ export function reorderDay(
   const out: DayPlan = { ...day, items, totalTravelMin: total };
   delete out.freeSlots;
   return { day: out, conflicts };
+}
+
+/**
+ * Áp lại thứ tự người dùng đã kéo thả (`order` = danh sách placeId) cho một ngày, nếu ngày đó vẫn đúng các
+ * điểm ấy (không thêm/bớt). Giờ giấc tính lại như kéo thả (reorderDay). Không áp được → null.
+ */
+export function applyManualOrder(
+  day: DayPlan,
+  order: readonly string[],
+  known: Record<string, Place>,
+  opts: { city: string; hotel?: LatLng },
+): ReorderResult | null {
+  const ids = day.items.map((it) => it.placeId);
+  if (ids.length !== order.length || ids.length === 0) return null;
+  const a = [...ids].sort();
+  const b = [...order].sort();
+  if (a.some((x, i) => x !== b[i]) || new Set(order).size !== order.length) return null;
+  if (ids.every((x, i) => x === order[i])) return { day, conflicts: [] };
+  let cur = day;
+  let conflicts: string[] = [];
+  for (let i = 0; i < order.length; i++) {
+    const from = cur.items.findIndex((it) => it.placeId === order[i]);
+    if (from !== i) {
+      const r = reorderDay(cur, from, i, known, opts);
+      cur = r.day;
+      conflicts = r.conflicts;
+    }
+  }
+  return { day: cur, conflicts };
 }

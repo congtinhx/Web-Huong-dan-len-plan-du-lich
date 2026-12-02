@@ -36,9 +36,19 @@ export default function TripForm() {
 
   const touch = (f: Field) => setTouched((s) => (s.has(f) ? s : new Set(s).add(f)));
   const hasText = text.trim().length > 0;
+  // Đi trong ngày mà giờ về không sau giờ đến → báo ngay ở form (server cũng chặn, trả 400).
+  // Có câu tự do mà chưa chỉnh ô số ngày thì số ngày lấy từ câu → để server kiểm.
+  const timeError =
+    days === 1 && (!hasText || touched.has('days')) && arriveTime && departTime && departTime <= arriveTime
+      ? 'Đi trong ngày thì giờ về phải sau giờ đến.'
+      : null;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (timeError) {
+      setError(timeError);
+      return;
+    }
     setError(null);
     setLoading(true);
     try {
@@ -235,6 +245,11 @@ export default function TripForm() {
             />
           </Group>
         </div>
+        {timeError && (
+          <p role="alert" className="-mt-2 text-xs font-medium text-red-700">
+            ⏰ {timeError}
+          </p>
+        )}
 
         <Group label="🏨 Khu khách sạn" color="text-indigo-700" touched={touched.has('hotel')}>
           <select

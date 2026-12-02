@@ -307,7 +307,7 @@ describe('urlCodec', () => {
   it.each([4, 5])('nén pako: plan %i ngày packed ngắn hơn rõ rệt JSON+base64, URL ≤ 2000 ký tự', (days) => {
     const plan = makePlan(days, 'packed', { interests: ['song-ao', 'chill', 'an-vat', 'thien-nhien'] });
     const code = encodePlan(plan);
-    const url = `https://trip-planner.vercel.app/p/x?d=${code}`;
+    const url = `https://trip-planner.vercel.app/plan?c=${code}`;
     const fullJson = JSON.stringify(plan);
     const plainB64 = btoa(String.fromCharCode(...new TextEncoder().encode(fullJson))).replace(/=+$/, '');
     const compactNoZip = encodePlan(plan, { noCompression: true });

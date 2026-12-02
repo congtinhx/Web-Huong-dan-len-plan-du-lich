@@ -13,8 +13,10 @@ const NO_STORE = { 'Cache-Control': 'no-store' };
  * Content-Type: application/json, body ≤64 KB: { plan: Plan } (hoặc chính Plan).
  * 200, có store bền (Supabase / file):  { mode: "supabase"|"file", id, url: "/p/<id>" }
  * 200, không có store (Vercel không Supabase) hoặc store lỗi:
- *      { mode: "url", code, url: "/p/x?d=<code>", fallback?: true }
- *      — client mở /p/x?d=<code>, giải mã bằng decodePlan (src/lib/store/urlCodec.ts).
+ *      { mode: "url", code, url: "/plan?c=<code>", fallback?: true }
+ *      — một dạng link duy nhất /plan?c=<code> (server giải mã + lọc nội dung, xem sharedPlan.ts).
+ *      Link cũ /p/x?d=<code> vẫn mở được (chuyển hướng sang /plan?c=).
+ * Plan được làm sạch trước khi lưu: chỉ giữ câu cảnh báo/ghi chú khớp mẫu của planner (sanitizeSharedPlan).
  * Lỗi → { error } 400 / 413 / 415 / 429 / 500.
  */
 export async function POST(req: Request): Promise<Response> {
@@ -41,7 +43,7 @@ export async function POST(req: Request): Promise<Response> {
     }
     const code = encodePlan(plan);
     return Response.json(
-      { mode: 'url', code, url: `/p/x?d=${code}`, ...(fallback ? { fallback: true } : {}) },
+      { mode: 'url', code, url: `/plan?c=${code}`, ...(fallback ? { fallback: true } : {}) },
       { headers: NO_STORE },
     );
   } catch (e) {

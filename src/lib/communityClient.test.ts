@@ -116,3 +116,15 @@ describe('createEventQueue', () => {
     expect(f3.calls).toHaveLength(3);
   });
 });
+
+describe('"Tôi đã đến"', () => {
+  it('canMarkVisited: chỉ khi ngày của mục đã tới', async () => {
+    const { canMarkVisited } = await import('./communityClient');
+    const now = new Date(2026, 11, 5, 10, 0); // 05/12/2026 giờ máy
+    expect(canMarkVisited('2026-12-05', now)).toBe(true);
+    expect(canMarkVisited('2026-12-04', now)).toBe(true);
+    expect(canMarkVisited('2026-12-06', now)).toBe(false);
+    expect(canMarkVisited(undefined, now)).toBe(false);
+    expect(canMarkVisited('hôm nay', now)).toBe(false);
+  });
+});
