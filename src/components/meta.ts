@@ -12,6 +12,18 @@ export const CATEGORY: Record<Category, { label: string; emoji: string; card: st
   activity: { label: 'Hoạt động', emoji: '🎢', card: 'bg-fuchsia-50 border-fuchsia-300', chip: 'bg-fuchsia-200 text-fuchsia-900', dot: '#c026d3' },
 };
 
+/** Tông pastel cho giao diện workspace (badge + thumbnail). */
+export const CATEGORY_TONE: Record<Category, { badge: string; thumb: string }> = {
+  food: { badge: 'bg-orange-100 text-orange-700', thumb: 'bg-gradient-to-br from-orange-50 to-orange-100' },
+  cafe: { badge: 'bg-amber-100 text-amber-800', thumb: 'bg-gradient-to-br from-amber-50 to-amber-100' },
+  sight: { badge: 'bg-emerald-100 text-emerald-700', thumb: 'bg-gradient-to-br from-emerald-50 to-emerald-100' },
+  nature: { badge: 'bg-green-100 text-green-700', thumb: 'bg-gradient-to-br from-green-50 to-lime-100' },
+  market: { badge: 'bg-yellow-100 text-yellow-800', thumb: 'bg-gradient-to-br from-yellow-50 to-yellow-100' },
+  nightlife: { badge: 'bg-violet-100 text-violet-700', thumb: 'bg-gradient-to-br from-violet-50 to-violet-100' },
+  shopping: { badge: 'bg-pink-100 text-pink-700', thumb: 'bg-gradient-to-br from-pink-50 to-pink-100' },
+  activity: { badge: 'bg-teal-100 text-teal-700', thumb: 'bg-gradient-to-br from-teal-50 to-teal-100' },
+};
+
 export const MEAL_LABEL: Record<MealSlot, string> = { breakfast: 'Bữa sáng', lunch: 'Bữa trưa', dinner: 'Bữa tối' };
 
 /** Tag sở thích (khớp INTEREST_RULES của parser và tag dữ liệu). */

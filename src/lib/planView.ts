@@ -1,3 +1,5 @@
+import { getCity, travelMinutes, type LatLng } from '@/lib/geo';
+import { earliestFit, fmtMin, isValidDate, openWindows, weekdayOf } from '@/lib/planner/time';
 import type { DayPlan, FreeSlot, Place, Plan, PlanItem } from '@/lib/types';
 
 /**
@@ -112,4 +114,61 @@ export function nextRequestLists(locked: Iterable<string>, excluded: Iterable<st
   const exSet = new Set(ex);
   const lk = [...new Set(locked)].filter((id) => !exSet.has(id)).slice(0, 50);
   return { lockedIds: lk, excludedIds: ex };
+}
+
+export interface ReorderResult {
+  day: DayPlan;
+  /** placeId các mục mà sau khi đổi thứ tự không lọt vào giờ mở cửa của ngày đó. */
+  conflicts: string[];
+}
+
+/**
+ * Đổi chỗ mục lịch `from` → `to` trong một ngày (kéo thả ở client) rồi tính lại giờ:
+ * giữ giờ rời khách sạn/bắt đầu ngày cũ, giữ thời lượng từng mục, chặng đi lại ước tính bằng travelMinutes,
+ * chờ tới giờ mở cửa nếu đến sớm (khi biết ngày). Khoảng "Nghỉ/tự do" cũ không còn đúng nên bị bỏ.
+ * Không sửa object gốc; from/to không hợp lệ hoặc bằng nhau → trả lại đúng `day`.
+ */
+export function reorderDay(
+  day: DayPlan,
+  from: number,
+  to: number,
+  known: Record<string, Place>,
+  opts: { city: string; hotel?: LatLng },
+): ReorderResult {
+  const n = day.items.length;
+  if (from === to || from < 0 || to < 0 || from >= n || to >= n) return { day, conflicts: [] };
+  const order = [...day.items];
+  const [moved] = order.splice(from, 1);
+  order.splice(to, 0, moved);
+
+  const city = getCity(opts.city) ?? { speedKmh: 22, detourFactor: 1.4 };
+  const weekday = isValidDate(day.date) ? weekdayOf(day.date) : null;
+  const first = day.items[0];
+  let clock = toMin(first.start) - (opts.hotel ? first.travelMinFromPrev : 0);
+  let prev: LatLng | null = opts.hotel ?? null;
+  let total = 0;
+  const conflicts: string[] = [];
+
+  const items: PlanItem[] = order.map((it) => {
+    const p = known[it.placeId];
+    let dur = toMin(it.end) - toMin(it.start);
+    if (dur < 0) dur += 1440;
+    const travel = p ? (prev ? travelMinutes(prev, p, city) : 0) : it.travelMinFromPrev;
+    const arrive = clock + travel;
+    let start = arrive;
+    if (p && weekday !== null) {
+      const fit = earliestFit(openWindows(p, weekday), arrive, dur);
+      if (fit < 0) conflicts.push(it.placeId);
+      else start = fit;
+    }
+    clock = start + dur;
+    total += travel;
+    if (p) prev = p;
+    return { ...it, start: fmtMin(start), end: fmtMin(start + dur), travelMinFromPrev: travel };
+  });
+  if (opts.hotel && prev && prev !== opts.hotel) total += travelMinutes(prev, opts.hotel, city);
+
+  const out: DayPlan = { ...day, items, totalTravelMin: total };
+  delete out.freeSlots;
+  return { day: out, conflicts };
 }

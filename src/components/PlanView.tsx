@@ -1,8 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { useMemo, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useState, useSyncExternalStore, type DragEvent, type ReactNode } from 'react';
 import { closedFeedback, reportClosed, trackEvents, type Feedback } from '@/lib/communityClient';
+import { getCity } from '@/lib/geo';
 import { dayDirections, placeSearchUrl, SPLIT_NOTE, type MapPoint } from '@/lib/mapsLinks';
 import {
   extraWarnings,
@@ -11,14 +12,16 @@ import {
   humanizeMessage,
   indexPlaces,
   nextRequestLists,
+  reorderDay,
   sanitizePlan,
   timeline,
 } from '@/lib/planView';
 import { decodePlan } from '@/lib/store/urlCodec';
 import type { DayPlan, FreeSlot, Place, Plan, PlanItem } from '@/lib/types';
 import { parseLastPlan, readLastPlanRaw, requestPlan, savePlan, storeLastPlan, type PlanBundle } from './clientApi';
-import DayMap from './DayMap';
-import { AREA_LABEL, BUDGETS, CATEGORY, CITY_LABEL, DAY_GRADIENTS, MEAL_LABEL, PACES, PRICE_LABEL } from './meta';
+import { Icon, type IconName } from './icons';
+import { AREA_LABEL, BUDGETS, CATEGORY, CATEGORY_TONE, CITY_LABEL, MEAL_LABEL, PACES, PRICE_LABEL } from './meta';
+import TripMap, { type MapStop } from './TripMap';
 
 const MAPS_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY?.trim() || '';
 
@@ -30,6 +33,7 @@ type Props =
 const noopSubscribe = () => () => {};
 
 type Action = { kind: 'lock' | 'swap' | 'remove' | 'reroll'; placeId?: string };
+type Drag = { from: number; over: number };
 
 function initialFromProps(props: Props): { bundle: PlanBundle | null; broken: boolean; sharePath: string | null } {
   if (props.source === 'saved') return { bundle: props.bundle, broken: false, sharePath: props.sharePath };
@@ -39,6 +43,25 @@ function initialFromProps(props: Props): { bundle: PlanBundle | null; broken: bo
     return { bundle: { plan, places: props.places, seed: 1 }, broken: false, sharePath: `/plan?c=${props.code}` };
   }
   return { bundle: null, broken: false, sharePath: null };
+}
+
+/** Bỏ dấu tiếng Việt + lowercase để tìm kiếm "ho xuan huong" vẫn khớp "Hồ Xuân Hương". */
+const norm = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/đ/g, 'd')
+    .trim();
+
+function matches(p: Place | undefined, q: string): boolean {
+  if (!p || !q) return !q;
+  const cat = CATEGORY[p.category]?.label ?? '';
+  return norm(`${p.name} ${cat} ${p.tags.join(' ')}`).includes(q);
+}
+
+function durationLabel(days: number) {
+  return days <= 1 ? '1 Ngày' : `${days} Ngày ${days - 1} Đêm`;
 }
 
 export default function PlanView(props: Props) {
@@ -61,9 +84,24 @@ export default function PlanView(props: Props) {
   const [sharePath, setSharePath] = useState<string | null>(init.sharePath);
   const [saving, setSaving] = useState(false);
   const [copied, setCopied] = useState(false);
+  // Trạng thái giao diện workspace
+  const [dayIdx, setDayIdx] = useState(0);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [query, setQuery] = useState('');
+  const [mapQuery, setMapQuery] = useState('');
+  const [mobileTab, setMobileTab] = useState<'list' | 'map'>('list');
+  const [bellOpen, setBellOpen] = useState(false);
+  const [drag, setDrag] = useState<Drag | null>(null);
 
   const known = useMemo(() => indexPlaces(bundle?.places ?? []), [bundle]);
   const view = useMemo(() => (bundle ? sanitizePlan(bundle.plan, known) : null), [bundle, known]);
+
+  useEffect(() => {
+    if (!notice) return;
+    const t = setTimeout(() => setNotice(null), 6000);
+    return () => clearTimeout(t);
+  }, [notice]);
 
   if (!ready) return <LoadingCard text="Đang mở lịch trình…" />;
   if (init.broken) {
@@ -112,6 +150,7 @@ export default function PlanView(props: Props) {
       storeLastPlan(next);
       setSharePath(null);
       setCopied(false);
+      if (action.kind !== 'lock') setSelectedId(null);
       const name = id ? (known[id]?.name ?? id) : '';
       setNotice(
         action.kind === 'lock'
@@ -131,6 +170,28 @@ export default function PlanView(props: Props) {
     }
   }
 
+  /** Kéo thả / nút ↑↓: đổi thứ tự trong ngày ở client, giờ giấc ước tính lại theo quãng đường. */
+  function reorder(dayIndex: number, from: number, to: number) {
+    if (!bundle || !view || busy) return;
+    const d = view.plan.days[dayIndex];
+    if (!d) return;
+    const res = reorderDay(d, from, to, known, { city: req.city, hotel: req.hotel });
+    if (res.day === d) return;
+    const days = view.plan.days.map((x, i) => (i === dayIndex ? res.day : x));
+    const next: PlanBundle = { ...bundle, plan: { ...bundle.plan, days } };
+    setBundle(next);
+    storeLastPlan(next);
+    setSharePath(null);
+    setCopied(false);
+    setError(null);
+    const name = known[d.items[from].placeId]?.name ?? '';
+    setNotice(
+      res.conflicts.length
+        ? `Đã chuyển “${name}”. Lưu ý: ${res.conflicts.map((id) => known[id]?.name ?? id).join(', ')} có thể ngoài giờ mở cửa.`
+        : `Đã chuyển “${name}” — giờ giấc được ước tính lại theo quãng đường.`,
+    );
+  }
+
   async function share() {
     setSaving(true);
     setError(null);
@@ -140,6 +201,7 @@ export default function PlanView(props: Props) {
       const ids = new Set(bundle!.plan.days.flatMap((d) => d.items.map((it) => it.placeId)));
       trackEvents([...ids].map((placeId) => ({ placeId, type: 'save' as const })));
       setCopied(false);
+      setMobileTab('list');
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -160,278 +222,658 @@ export default function PlanView(props: Props) {
     }
   }
 
+  function selectDay(i: number) {
+    setDayIdx(i);
+    setSelectedId(null);
+    setHoveredId(null);
+  }
+  function toggleSelect(id: string) {
+    setSelectedId((cur) => (cur === id ? null : id));
+  }
+  function selectFromMap(id: string) {
+    setSelectedId(id);
+    requestAnimationFrame(() => document.getElementById(`stop-${id}`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+  }
+
   const status = plan.status ?? 'ok';
   const errors = plan.errors ?? [];
   const warnings = extraWarnings(plan);
   const pace = PACES.find((p) => p.id === (req.pace ?? 'normal'));
   const budget = BUDGETS.find((b) => b.id === req.budget);
+  const city = getCity(req.city);
+  const cityName = CITY_LABEL[req.city] ?? city?.name ?? req.city;
+  const days = plan.days;
+  const di = days.length ? Math.min(dayIdx, days.length - 1) : 0;
+  const day: DayPlan | undefined = days[di];
+  const activeId = hoveredId ?? selectedId;
+  const q = norm(query);
+
+  const stops: MapStop[] = day
+    ? day.items.map((it, i) => {
+        const p = known[it.placeId];
+        return { id: it.placeId, lat: p.lat, lng: p.lng, name: p.name, n: i + 1 };
+      })
+    : [];
+  const center = req.hotel ?? city?.center ?? (stops[0] ? { lat: stops[0].lat, lng: stops[0].lng } : { lat: 11.9404, lng: 108.4583 });
+
+  const entries = day ? timeline(day) : [];
+  const shown = q ? entries.filter((e) => e.kind === 'item' && matches(known[e.item.placeId], q)) : entries;
+  const otherMatches = q
+    ? days
+        .map((d, i) => ({ i, day: d.day, count: i === di ? 0 : d.items.filter((it) => matches(known[it.placeId], q)).length }))
+        .filter((x) => x.count > 0)
+    : [];
+
+  const mq = norm(mapQuery);
+  const mapResults = mq
+    ? days
+        .flatMap((d, i) => d.items.map((it, k) => ({ di: i, day: d.day, item: it, n: k + 1, place: known[it.placeId] })))
+        .filter((r) => matches(r.place, mq))
+        .slice(0, 6)
+    : [];
+
+  const legs = (() => {
+    if (!day || day.items.length === 0) return [];
+    const points: MapPoint[] = [
+      ...(req.hotel ? [{ lat: req.hotel.lat, lng: req.hotel.lng, name: req.hotel.name }] : []),
+      ...day.items.map((it) => known[it.placeId]).map((p) => ({ lat: p.lat, lng: p.lng, name: p.name, googlePlaceId: p.googlePlaceId })),
+    ];
+    return dayDirections(points, req.hotel ? { returnTo: { lat: req.hotel.lat, lng: req.hotel.lng, name: req.hotel.name } } : {});
+  })();
+
+  const notifCount = warnings.length + (status === 'partial' ? errors.length : 0) + (view.missingIds.length ? 1 : 0);
+  const selectedItem = day && selectedId ? day.items.findIndex((it) => it.placeId === selectedId) : -1;
+
+  const warningList = (
+    <ul className="space-y-2">
+      {status === 'partial' &&
+        errors.map((e, i) => {
+          const f = friendlyError(e, known);
+          return (
+            <li key={`e${i}`} className="flex gap-2">
+              <Icon name="alert" className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
+              <span>
+                {f.title} <span className="text-slate-400">({f.detail})</span>
+              </span>
+            </li>
+          );
+        })}
+      {view.missingIds.length > 0 && (
+        <li className="flex gap-2">
+          <Icon name="alert" className="mt-0.5 h-4 w-4 shrink-0 text-orange-500" />
+          <span>{view.missingIds.length} điểm trong link không còn trong dữ liệu nên đã được bỏ qua.</span>
+        </li>
+      )}
+      {warnings.map((w, i) => (
+        <li key={`w${i}`} className="flex gap-2">
+          <Icon name="sparkles" className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+          <span>{humanizeMessage(w, known)}</span>
+        </li>
+      ))}
+    </ul>
+  );
 
   return (
-    <div className="flex flex-col gap-5" aria-busy={!!busy}>
-      <header className="rounded-3xl bg-gradient-to-br from-violet-600 via-fuchsia-500 to-pink-500 p-5 text-white shadow-xl">
-        <Link href="/" className="text-sm font-bold text-white/90 hover:underline">
-          ← Lên lịch mới
-        </Link>
-        <h1 className="mt-1 font-display text-3xl font-extrabold leading-tight">
-          {CITY_LABEL[req.city] ?? req.city} {req.days} ngày 🎒
-        </h1>
-        <div className="mt-3 flex flex-wrap gap-2 text-sm font-bold">
-          <span className="rounded-full bg-white/20 px-3 py-1">👯 {req.people} người</span>
-          {pace && <span className="rounded-full bg-white/20 px-3 py-1">{pace.emoji} {pace.label}</span>}
-          {budget && <span className="rounded-full bg-white/20 px-3 py-1">{budget.emoji} {budget.label}</span>}
-          {req.hotel && <span className="rounded-full bg-white/20 px-3 py-1">🏨 {req.hotel.name}</span>}
-          <StatusBadge status={status} />
-        </div>
-      </header>
+    <div className="workspace flex h-dvh w-full overflow-hidden bg-[#F8FAFC] text-slate-800" aria-busy={!!busy}>
+      <Sidebar />
 
-      {status === 'failed' && (
-        <section role="alert" className="rounded-3xl border-2 border-red-300 bg-red-50 p-5 text-red-900">
-          <h2 className="font-display text-xl font-extrabold">😢 Chưa lên được lịch</h2>
-          <ul className="mt-2 list-disc space-y-1 pl-5">
-            {(errors.length ? errors : [{ code: '', message: 'Không có ngày nào xếp được.' }]).map((e, i) => {
-              const f = friendlyError(e, known);
-              return (
-                <li key={i}>
-                  <b>{f.title}</b> <span className="text-sm opacity-80">{f.detail}</span>
-                </li>
-              );
-            })}
-          </ul>
-          <Link href="/" className="mt-4 inline-block rounded-2xl bg-red-600 px-4 py-2 font-bold text-white">
-            Sửa lại thông tin
-          </Link>
-        </section>
-      )}
-
-      {status === 'partial' && errors.length > 0 && (
-        <section className="rounded-3xl border-2 border-amber-300 bg-amber-50 p-4 text-amber-950">
-          <h2 className="font-bold">⚠️ Lịch dùng được nhưng còn vài chỗ chưa trọn</h2>
-          <ul className="mt-1 list-disc space-y-1 pl-5 text-sm">
-            {errors.map((e, i) => {
-              const f = friendlyError(e, known);
-              return (
-                <li key={i}>
-                  {f.title} <span className="opacity-75">({f.detail})</span>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
-
-      {view.missingIds.length > 0 && (
-        <section role="status" className="rounded-3xl border-2 border-orange-300 bg-orange-50 p-4 text-sm text-orange-950">
-          🧹 {view.missingIds.length} điểm trong link này không còn trong dữ liệu (đã đổi tên hoặc ngừng hoạt động) nên mình đã
-          bỏ qua. Bạn có thể bấm “Xếp lại” để lấp chỗ trống.
-        </section>
-      )}
-
-      {warnings.length > 0 && (
-        <details className="rounded-3xl bg-yellow-50 p-4 text-sm text-yellow-950 ring-2 ring-yellow-200">
-          <summary className="cursor-pointer font-bold">💡 {warnings.length} lưu ý từ bộ xếp lịch</summary>
-          <ul className="mt-2 list-disc space-y-1 pl-5">
-            {warnings.map((w, i) => (
-              <li key={i}>{humanizeMessage(w, known)}</li>
-            ))}
-          </ul>
-        </details>
-      )}
-
-      {notice && (
-        <p role="status" className="rounded-2xl bg-teal-50 p-3 text-sm font-medium text-teal-900 ring-2 ring-teal-200">
-          ✅ {notice}
-        </p>
-      )}
-      {error && (
-        <p role="alert" className="rounded-2xl bg-red-50 p-3 text-sm font-medium text-red-800 ring-2 ring-red-200">
-          😵 {error}
-        </p>
-      )}
-
-      {plan.days.length > 0 && (
-        <section className="flex flex-col gap-3 rounded-3xl bg-white p-4 shadow-md ring-2 ring-sky-200">
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={share}
-              disabled={saving || !!busy}
-              className="flex-1 rounded-2xl bg-gradient-to-r from-sky-500 to-violet-600 px-4 py-3 font-bold text-white shadow-md disabled:opacity-60"
-            >
-              {saving ? 'Đang lưu…' : '💾 Lưu & chia sẻ'}
-            </button>
-            <button
-              type="button"
-              onClick={() => regenerate({ kind: 'reroll' })}
-              disabled={!!busy}
-              className="rounded-2xl bg-amber-300 px-4 py-3 font-bold text-ink shadow-md disabled:opacity-60"
-            >
-              {busy?.kind === 'reroll' ? 'Đang xếp…' : '🎲 Xếp lại'}
-            </button>
-          </div>
-          {sharePath && (
-            <div className="flex flex-col gap-2 sm:flex-row">
-              <input
-                id="share-link"
-                readOnly
-                value={shareUrl}
-                onFocus={(e) => e.target.select()}
-                className="min-w-0 flex-1 rounded-2xl border-2 border-sky-200 bg-sky-50 px-3 py-2 text-sm"
-                aria-label="Link chia sẻ"
-              />
-              <button type="button" onClick={copy} className="rounded-2xl bg-sky-600 px-4 py-2 font-bold text-white">
-                {copied ? 'Đã copy ✓' : '📋 Copy link'}
+      <div className="flex min-w-0 flex-1">
+        {/* ───────────── Cột trái: lịch trình ───────────── */}
+        <section
+          className={`${mobileTab === 'map' ? 'hidden' : 'flex'} min-w-0 flex-1 flex-col overflow-y-auto lg:flex lg:w-[55%] lg:flex-none`}
+          aria-label="Lịch trình chi tiết"
+        >
+          <div className="sticky top-0 z-20 bg-[#F8FAFC]/85 backdrop-blur-md">
+            <div className="flex items-center gap-3 px-5 py-4 sm:px-8">
+              <Link href="/" className="md:hidden" aria-label="Trang chủ">
+                <Logo />
+              </Link>
+              <label className="relative min-w-0 flex-1">
+                <span className="sr-only">Tìm kiếm trong lịch trình</span>
+                <Icon name="search" className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Tìm kiếm..."
+                  className="w-full rounded-full bg-slate-100/80 py-2.5 pl-11 pr-4 text-sm text-slate-800 outline-none ring-1 ring-transparent transition-all duration-200 placeholder:text-slate-400 hover:bg-slate-100 focus:bg-white focus:ring-emerald-300"
+                />
+              </label>
+              <button
+                type="button"
+                onClick={() => regenerate({ kind: 'reroll' })}
+                disabled={!!busy || days.length === 0}
+                title="Xếp lại lịch (giữ các điểm đã khóa)"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 shadow-sm transition-all duration-200 hover:border-slate-300 hover:bg-slate-50 disabled:opacity-50"
+              >
+                <Icon name="shuffle" className={`h-4 w-4 ${busy?.kind === 'reroll' ? 'animate-spin' : ''}`} />
+                <span className="hidden sm:inline">{busy?.kind === 'reroll' ? 'Đang xếp…' : 'Xếp lại'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={share}
+                disabled={saving || !!busy || days.length === 0}
+                aria-label="Lưu & chia sẻ"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white shadow-sm transition-all duration-200 hover:bg-emerald-600 disabled:opacity-50 lg:hidden"
+              >
+                <Icon name="share" className="h-4 w-4" />
               </button>
             </div>
-          )}
-          <p className="text-xs text-ink/60">
-            Mẹo: 🔒 khóa điểm bạn chắc chắn muốn đi, 🔄 đổi hoặc 🗑️ bỏ điểm không thích — lịch sẽ tự xếp lại.
-          </p>
-        </section>
-      )}
+            <div className={`h-0.5 w-full overflow-hidden transition-opacity duration-200 ${busy || saving ? 'opacity-100' : 'opacity-0'}`}>
+              <div className="h-full w-full animate-pulse bg-emerald-400" />
+            </div>
+          </div>
 
-      {plan.days.map((day, di) => (
-        <DaySection
-          key={day.day}
-          day={day}
-          index={di}
-          description={bundle.descriptions?.[di]}
-          known={known}
-          locked={locked}
-          busy={busy}
-          hotel={req.hotel}
-          onAction={regenerate}
-        />
-      ))}
+          <div className="mx-auto w-full max-w-3xl px-5 pb-28 sm:px-8 lg:pb-12">
+            {/* Header hành trình */}
+            <header className="pt-2">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-600">Lịch trình · {cityName}</p>
+              <h1 className="mt-1.5 text-[28px] font-bold leading-tight tracking-tight text-slate-900 sm:text-[32px]">
+                Hành trình khám phá {cityName}
+              </h1>
+              <p className="mt-1 text-[15px] text-slate-500">{durationLabel(req.days)}</p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <MetaChip icon="people">{req.people} người</MetaChip>
+                {pace && <MetaChip>{pace.emoji} {pace.label}</MetaChip>}
+                {budget && <MetaChip>{budget.emoji} {budget.label}</MetaChip>}
+                {req.hotel && <MetaChip icon="hotel">{req.hotel.name}</MetaChip>}
+                <StatusBadge status={status} />
+              </div>
+            </header>
+
+            {sharePath && (
+              <div className="mt-5 flex flex-col gap-2 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-3 sm:flex-row sm:items-center">
+                <Icon name="check" className="hidden h-5 w-5 shrink-0 text-emerald-600 sm:block" />
+                <input
+                  id="share-link"
+                  readOnly
+                  value={shareUrl}
+                  onFocus={(e) => e.target.select()}
+                  className="min-w-0 flex-1 rounded-xl border border-emerald-200 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:ring-2 focus:ring-emerald-300"
+                  aria-label="Link chia sẻ"
+                />
+                <button
+                  type="button"
+                  onClick={copy}
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition-all duration-200 hover:bg-emerald-700"
+                >
+                  <Icon name={copied ? 'check' : 'copy'} className="h-4 w-4" />
+                  {copied ? 'Đã copy' : 'Copy link'}
+                </button>
+              </div>
+            )}
+
+            {status === 'failed' && (
+              <Callout tone="red" icon="ban" title="Chưa lên được lịch" role="alert">
+                <ul className="mt-1 list-disc space-y-1 pl-5">
+                  {(errors.length ? errors : [{ code: '', message: 'Không có ngày nào xếp được.' }]).map((e, i) => {
+                    const f = friendlyError(e, known);
+                    return (
+                      <li key={i}>
+                        <b className="font-medium">{f.title}</b> <span className="opacity-75">{f.detail}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <Link
+                  href="/"
+                  className="mt-3 inline-flex rounded-xl bg-red-600 px-4 py-2 text-sm font-medium text-white transition-all duration-200 hover:bg-red-700"
+                >
+                  Sửa lại thông tin
+                </Link>
+              </Callout>
+            )}
+
+            {notifCount > 0 && (
+              <details className="group mt-5 rounded-2xl border border-amber-200/70 bg-amber-50/60 p-4 text-sm text-amber-950 lg:hidden">
+                <summary className="flex cursor-pointer list-none items-center gap-2 font-medium">
+                  <Icon name="bell" className="h-4 w-4 text-amber-500" />
+                  {notifCount} lưu ý từ bộ xếp lịch
+                  <Icon name="down" className="ml-auto h-4 w-4 transition-transform duration-200 group-open:rotate-180" />
+                </summary>
+                <div className="mt-3 text-amber-900/90">{warningList}</div>
+              </details>
+            )}
+
+            {notice && (
+              <p
+                role="status"
+                className="mt-5 flex items-start gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900"
+              >
+                <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                <span className="flex-1">{notice}</span>
+                <button type="button" onClick={() => setNotice(null)} aria-label="Đóng" className="text-emerald-700/60 hover:text-emerald-900">
+                  <Icon name="x" className="h-4 w-4" />
+                </button>
+              </p>
+            )}
+            {error && (
+              <p role="alert" className="mt-5 flex items-start gap-2 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+                <Icon name="alert" className="mt-0.5 h-4 w-4 shrink-0" />
+                <span className="flex-1">{error}</span>
+                <button type="button" onClick={() => setError(null)} aria-label="Đóng" className="text-red-700/60 hover:text-red-900">
+                  <Icon name="x" className="h-4 w-4" />
+                </button>
+              </p>
+            )}
+
+            {days.length > 0 && day && (
+              <>
+                {/* Tabs chọn ngày */}
+                <div role="tablist" aria-label="Chọn ngày" className="-mx-1 mt-7 flex gap-1.5 overflow-x-auto px-1 pb-1">
+                  {days.map((d, i) => (
+                    <button
+                      key={d.day}
+                      type="button"
+                      role="tab"
+                      aria-selected={i === di}
+                      title={formatDayDate(d.date) || undefined}
+                      onClick={() => selectDay(i)}
+                      className={`shrink-0 rounded-full px-4 py-2 text-sm transition-all duration-200 ${
+                        i === di
+                          ? 'bg-emerald-200/70 font-medium text-emerald-950 shadow-sm'
+                          : 'text-slate-500 hover:bg-slate-100 hover:text-slate-800'
+                      }`}
+                    >
+                      Ngày {d.day}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Thông tin ngày */}
+                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-500">
+                  {formatDayDate(day.date) && (
+                    <span className="inline-flex items-center gap-1.5">
+                      <Icon name="calendar" className="h-4 w-4 text-slate-400" />
+                      {formatDayDate(day.date)}
+                    </span>
+                  )}
+                  <span className="inline-flex items-center gap-1.5">
+                    <Icon name="pin" className="h-4 w-4 text-slate-400" />
+                    Khu {AREA_LABEL[day.area] ?? day.area}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Icon name="clock" className="h-4 w-4 text-slate-400" />~{day.totalTravelMin} phút di chuyển
+                  </span>
+                  <span>{day.items.length} điểm</span>
+                </div>
+
+                {legs.length > 0 && (
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    {legs.map((leg) => (
+                      <a
+                        key={leg.index}
+                        href={leg.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-3 py-1.5 text-xs font-medium text-sky-700 ring-1 ring-sky-100 transition-all duration-200 hover:bg-sky-100"
+                      >
+                        <Icon name="navigation" className="h-3.5 w-3.5" />
+                        Chỉ đường{leg.label ? ` · ${leg.label}` : ''}
+                        {leg.returnsHome ? ' · về KS' : ''}
+                      </a>
+                    ))}
+                  </div>
+                )}
+                {legs.length > 1 && <p className="mt-2 text-xs leading-relaxed text-slate-400">{SPLIT_NOTE}</p>}
+
+                {bundle.descriptions?.[di] && (
+                  <div className="mt-5 flex gap-3 rounded-2xl border border-slate-100 bg-white p-4 text-sm leading-relaxed text-slate-600 shadow-sm">
+                    <Icon name="sparkles" className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                    <p>{bundle.descriptions[di]}</p>
+                  </div>
+                )}
+
+                {/* Timeline */}
+                <ol className="mt-6">
+                  {shown.map((e, k) =>
+                    e.kind === 'free' ? (
+                      <FreeRow key={`f-${e.slot.start}`} slot={e.slot} known={known} isLast={k === shown.length - 1} />
+                    ) : (
+                      <ItemRow
+                        key={`i-${e.item.placeId}`}
+                        item={e.item}
+                        index={e.index}
+                        total={day.items.length}
+                        isFirst={k === 0}
+                        isLast={k === shown.length - 1}
+                        fromHotel={!!req.hotel && e.index === 0}
+                        place={known[e.item.placeId]}
+                        locked={locked.has(e.item.placeId)}
+                        busy={busy}
+                        active={activeId === e.item.placeId}
+                        selected={selectedId === e.item.placeId}
+                        drag={drag}
+                        onSelect={() => toggleSelect(e.item.placeId)}
+                        onHover={setHoveredId}
+                        onAction={regenerate}
+                        onMove={(to) => reorder(di, e.index, to)}
+                        onDragStart={(i) => setDrag({ from: i, over: i })}
+                        onDragOver={(i) => setDrag((d) => (d && d.over !== i ? { ...d, over: i } : d))}
+                        onDrop={() => {
+                          if (drag) reorder(di, drag.from, drag.over);
+                          setDrag(null);
+                        }}
+                        onDragEnd={() => setDrag(null)}
+                      />
+                    ),
+                  )}
+                  {entries.length === 0 && (
+                    <li className="rounded-2xl border border-dashed border-slate-200 bg-white/60 p-5 text-center text-sm text-slate-500">
+                      Ngày này chưa xếp được điểm nào.
+                    </li>
+                  )}
+                  {q && shown.length === 0 && entries.length > 0 && (
+                    <li className="rounded-2xl border border-dashed border-slate-200 bg-white/60 p-5 text-center text-sm text-slate-500">
+                      Không có điểm nào khớp “{query.trim()}” trong Ngày {day.day}.
+                      {otherMatches.length > 0 && (
+                        <span className="mt-3 flex flex-wrap justify-center gap-2">
+                          {otherMatches.map((m) => (
+                            <button
+                              key={m.i}
+                              type="button"
+                              onClick={() => selectDay(m.i)}
+                              className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 ring-1 ring-emerald-200 transition-all duration-200 hover:bg-emerald-100"
+                            >
+                              Ngày {m.day} · {m.count} kết quả
+                            </button>
+                          ))}
+                        </span>
+                      )}
+                    </li>
+                  )}
+                </ol>
+
+                <p className="mt-6 text-xs leading-relaxed text-slate-400">
+                  Mẹo: bấm vào một điểm để khóa, đổi hoặc xóa · kéo biểu tượng <Icon name="grip" className="inline h-3.5 w-3.5" /> để sắp
+                  xếp lại thứ tự trong ngày (giờ được ước tính lại theo quãng đường).
+                </p>
+              </>
+            )}
+          </div>
+        </section>
+
+        {/* ───────────── Cột phải: bản đồ ───────────── */}
+        <section
+          className={`${mobileTab === 'list' ? 'hidden' : 'block'} relative min-w-0 flex-1 lg:block lg:w-[45%] lg:flex-none lg:py-3 lg:pr-3`}
+          aria-label="Bản đồ"
+        >
+          <div className="relative h-full w-full overflow-hidden lg:rounded-2xl lg:border lg:border-slate-200 lg:shadow-sm">
+            <TripMap
+              apiKey={MAPS_KEY || undefined}
+              center={center}
+              stops={stops}
+              hotel={req.hotel}
+              activeId={activeId}
+              selectedId={selectedId}
+              onSelect={selectFromMap}
+              onHover={setHoveredId}
+            >
+              {/* Tìm địa điểm nổi */}
+              <div className="absolute left-4 top-4 z-[1000] w-[min(20rem,calc(100%-11.5rem))]">
+                <label className="relative block">
+                  <span className="sr-only">Tìm điểm trên bản đồ</span>
+                  <Icon name="search" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <input
+                    type="search"
+                    value={mapQuery}
+                    onChange={(e) => setMapQuery(e.target.value)}
+                    placeholder="Tìm địa điểm…"
+                    className="w-full rounded-xl bg-white py-2.5 pl-10 pr-3 text-sm text-slate-800 shadow-md outline-none ring-1 ring-slate-900/5 transition-all duration-200 placeholder:text-slate-400 focus:ring-2 focus:ring-emerald-300"
+                  />
+                </label>
+                {mq && (
+                  <div className="mt-2 overflow-hidden rounded-xl bg-white py-1 shadow-lg ring-1 ring-slate-900/5">
+                    {mapResults.length === 0 && <p className="px-3 py-2.5 text-sm text-slate-400">Không có điểm nào khớp.</p>}
+                    {mapResults.map((r) => (
+                      <button
+                        key={`${r.di}-${r.item.placeId}`}
+                        type="button"
+                        onClick={() => {
+                          setDayIdx(r.di);
+                          setHoveredId(null);
+                          setMapQuery('');
+                          selectFromMap(r.item.placeId);
+                        }}
+                        className="flex w-full items-center gap-3 px-3 py-2 text-left transition-colors duration-200 hover:bg-emerald-50"
+                      >
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-orange-500 text-[11px] font-bold text-white">
+                          {r.n}
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block truncate text-sm font-medium text-slate-800">{r.place?.name}</span>
+                          <span className="block text-xs text-slate-400">
+                            Ngày {r.day} · {r.item.start}
+                          </span>
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Tiện ích nhanh */}
+              <div className="absolute right-4 top-4 z-[1000] flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={share}
+                  disabled={saving || !!busy || days.length === 0}
+                  title="Lưu & chia sẻ"
+                  className="inline-flex h-10 items-center gap-2 rounded-xl bg-white px-3 text-sm font-medium text-slate-700 shadow-md ring-1 ring-slate-900/5 transition-all duration-200 hover:bg-slate-50 hover:text-slate-900 disabled:opacity-50"
+                >
+                  <Icon name="share" className="h-4 w-4" />
+                  <span className="hidden xl:inline">{saving ? 'Đang lưu…' : 'Lưu & chia sẻ'}</span>
+                </button>
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setBellOpen((o) => !o)}
+                    aria-expanded={bellOpen}
+                    aria-label={`Thông báo (${notifCount})`}
+                    className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-white text-slate-700 shadow-md ring-1 ring-slate-900/5 transition-all duration-200 hover:bg-slate-50"
+                  >
+                    <Icon name="bell" className="h-[18px] w-[18px]" />
+                    {notifCount > 0 && (
+                      <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-orange-500 px-1 text-[10px] font-bold text-white ring-2 ring-white">
+                        {notifCount}
+                      </span>
+                    )}
+                  </button>
+                  {bellOpen && (
+                    <div className="absolute right-0 top-12 w-80 max-w-[calc(100vw-2rem)] rounded-2xl bg-white p-4 text-sm text-slate-600 shadow-xl ring-1 ring-slate-900/5">
+                      <div className="mb-3 flex items-center justify-between">
+                        <p className="font-semibold text-slate-900">Lưu ý từ bộ xếp lịch</p>
+                        <button type="button" onClick={() => setBellOpen(false)} aria-label="Đóng" className="text-slate-400 hover:text-slate-700">
+                          <Icon name="x" className="h-4 w-4" />
+                        </button>
+                      </div>
+                      <div className="max-h-72 overflow-y-auto pr-1">
+                        {notifCount ? warningList : <p className="text-slate-400">Không có lưu ý nào — lịch trình ổn rồi 🎉</p>}
+                      </div>
+                    </div>
+                  )}
+                </div>
+                <span
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-500 text-sm font-semibold text-white shadow-md ring-2 ring-white"
+                  title="Tài khoản (sắp ra mắt)"
+                  aria-label="Tài khoản"
+                >
+                  B
+                </span>
+              </div>
+
+              {/* Mobile: thẻ xem nhanh điểm đang chọn */}
+              {day && selectedItem >= 0 && (
+                <div className="absolute inset-x-4 bottom-20 z-[1000] lg:hidden">
+                  <MapPeek
+                    item={day.items[selectedItem]}
+                    n={selectedItem + 1}
+                    place={known[day.items[selectedItem].placeId]}
+                    onOpen={() => {
+                      setMobileTab('list');
+                      selectFromMap(day.items[selectedItem].placeId);
+                    }}
+                    onClose={() => setSelectedId(null)}
+                  />
+                </div>
+              )}
+            </TripMap>
+          </div>
+        </section>
+      </div>
+
+      {/* Mobile: chuyển Danh sách ↔ Bản đồ */}
+      <div className="fixed bottom-4 left-1/2 z-[1200] flex -translate-x-1/2 rounded-full border border-slate-200 bg-white/95 p-1 shadow-lg backdrop-blur lg:hidden">
+        {(
+          [
+            ['list', 'list', 'Danh sách'],
+            ['map', 'map', 'Bản đồ'],
+          ] as const
+        ).map(([id, icon, label]) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => setMobileTab(id)}
+            aria-pressed={mobileTab === id}
+            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm transition-all duration-200 ${
+              mobileTab === id ? 'bg-emerald-500 font-medium text-white shadow-sm' : 'text-slate-500 hover:text-slate-800'
+            }`}
+          >
+            <Icon name={icon} className="h-4 w-4" />
+            {label}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
 
-function DaySection({
-  day,
-  index,
-  description,
-  known,
-  locked,
-  busy,
-  hotel,
-  onAction,
-}: {
-  day: DayPlan;
-  index: number;
-  description?: string;
-  known: Record<string, Place>;
-  locked: Set<string>;
-  busy: Action | null;
-  hotel?: { lat: number; lng: number; name: string };
-  onAction: (a: Action) => void;
-}) {
-  const points: MapPoint[] = [
-    ...(hotel ? [{ lat: hotel.lat, lng: hotel.lng, name: hotel.name }] : []),
-    ...day.items.map((it) => known[it.placeId]).map((p) => ({ lat: p.lat, lng: p.lng, name: p.name, googlePlaceId: p.googlePlaceId })),
-  ];
-  const legs = dayDirections(points, hotel ? { returnTo: { lat: hotel.lat, lng: hotel.lng, name: hotel.name } } : {});
-  const entries = timeline(day);
-  const dateLabel = formatDayDate(day.date);
+/* ───────────────────────── Sidebar ───────────────────────── */
 
+function Logo() {
   return (
-    <section className="overflow-hidden rounded-3xl bg-white shadow-md" aria-labelledby={`day-${day.day}`}>
-      <div className={`bg-gradient-to-r ${DAY_GRADIENTS[index % DAY_GRADIENTS.length]} p-4 text-white`}>
-        <h2 id={`day-${day.day}`} className="font-display text-2xl font-extrabold">
-          Ngày {day.day}
-          {dateLabel && <span className="ml-2 text-base font-semibold text-white/90">· {dateLabel}</span>}
-        </h2>
-        <p className="text-sm font-medium text-white/90">
-          📍 Khu {AREA_LABEL[day.area] ?? day.area} · 🛵 đi lại ~{day.totalTravelMin} phút · {day.items.length} điểm
-        </p>
-      </div>
-
-      <div className="flex flex-col gap-3 p-4">
-        {description && <p className="rounded-2xl bg-violet-50 p-3 text-sm text-violet-950">{description}</p>}
-
-        {MAPS_KEY && day.items.length > 0 && (
-          <DayMap
-            apiKey={MAPS_KEY}
-            hotel={hotel}
-            stops={day.items.map((it) => {
-              const p = known[it.placeId];
-              return { lat: p.lat, lng: p.lng, name: p.name, color: CATEGORY[p.category]?.dot ?? '#7c3aed' };
-            })}
-          />
-        )}
-
-        {legs.length > 0 && (
-          <div className="rounded-2xl bg-sky-50 p-3 ring-2 ring-sky-100">
-            <div className="flex flex-wrap gap-2">
-              {legs.map((leg) => (
-                <a
-                  key={leg.index}
-                  href={leg.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-2xl bg-sky-600 px-4 py-2 text-sm font-bold text-white shadow hover:bg-sky-700"
-                >
-                  🧭 Chỉ đường{leg.label ? ` · ${leg.label}` : ''}
-                  {leg.returnsHome ? ' · 🏨 về KS' : ''}
-                </a>
-              ))}
-            </div>
-            {legs.some((l) => l.returnsHome) && (
-              <p className="mt-2 text-xs text-sky-900">🏨 Đã gồm chặng quay về khách sạn cuối ngày.</p>
-            )}
-            {legs.length > 1 ? (
-              <p className="mt-2 text-xs text-sky-900">
-                ℹ️ {SPLIT_NOTE} Hết chặng này mở chặng tiếp theo nhé.
-              </p>
-            ) : (
-              !MAPS_KEY && <p className="mt-2 text-xs text-sky-900">Mở Google Maps để xem bản đồ và chỉ đường cả ngày.</p>
-            )}
-          </div>
-        )}
-
-        <ol className="flex flex-col gap-3">
-          {entries.map((e) =>
-            e.kind === 'free' ? (
-              <FreeCard key={`f-${e.slot.start}`} slot={e.slot} known={known} />
-            ) : (
-              <ItemCard
-                key={`i-${e.item.placeId}`}
-                item={e.item}
-                n={e.index + 1}
-                place={known[e.item.placeId]}
-                locked={locked.has(e.item.placeId)}
-                busy={busy}
-                onAction={onAction}
-              />
-            ),
-          )}
-          {entries.length === 0 && (
-            <li className="rounded-2xl bg-ink/5 p-4 text-sm">Ngày này chưa xếp được điểm nào.</li>
-          )}
-        </ol>
-      </div>
-    </section>
+    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500 text-white shadow-sm shadow-emerald-500/30">
+      <Icon name="compass" className="h-5 w-5" strokeWidth={2} />
+    </span>
   );
 }
 
-function ItemCard({
+function NavItem({ icon, label, href, active, soon }: { icon: IconName; label: string; href?: string; active?: boolean; soon?: boolean }) {
+  const cls = `group relative flex h-10 w-10 items-center justify-center rounded-xl transition-all duration-200 ${
+    active ? 'bg-emerald-50 text-emerald-600' : 'text-slate-400 hover:bg-slate-100 hover:text-slate-700'
+  } ${soon ? 'cursor-default' : ''}`;
+  const inner = (
+    <>
+      <Icon name={icon} className="h-5 w-5" />
+      <span className="pointer-events-none absolute left-full z-50 ml-3 whitespace-nowrap rounded-md bg-slate-900 px-2 py-1 text-xs text-white opacity-0 shadow transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+        {label}
+        {soon ? ' · sắp ra mắt' : ''}
+      </span>
+    </>
+  );
+  if (href) {
+    return (
+      <Link href={href} className={cls} aria-label={label}>
+        {inner}
+      </Link>
+    );
+  }
+  return (
+    <button type="button" className={cls} aria-label={label} aria-current={active ? 'page' : undefined} aria-disabled={soon || undefined}>
+      {inner}
+    </button>
+  );
+}
+
+function Sidebar() {
+  return (
+    <aside className="hidden w-16 shrink-0 flex-col items-center border-r border-slate-200 bg-white py-4 md:flex">
+      <Link href="/" aria-label="Trip Planner VN — trang chủ" className="transition-transform duration-200 hover:scale-105">
+        <Logo />
+      </Link>
+      <nav className="mt-8 flex flex-1 flex-col items-center gap-2" aria-label="Điều hướng">
+        <NavItem icon="home" label="Trang chủ" href="/" />
+        <NavItem icon="route" label="Lịch trình" active />
+        <NavItem icon="checklist" label="Checklist hành lý" soon />
+        <NavItem icon="settings" label="Cài đặt" soon />
+      </nav>
+      <div className="flex flex-col items-center gap-2">
+        <NavItem icon="help" label="Trợ giúp" soon />
+        <NavItem icon="user" label="Tài khoản" soon />
+      </div>
+    </aside>
+  );
+}
+
+/* ───────────────────────── Timeline ───────────────────────── */
+
+function Rail({ time, line, active }: { time?: string; line: boolean; active?: boolean }) {
+  return (
+    <div className="flex w-12 shrink-0 flex-col items-center">
+      {time && (
+        <span
+          className={`pt-4 text-[13px] font-semibold tabular-nums transition-colors duration-200 ${active ? 'text-emerald-600' : 'text-slate-500'}`}
+        >
+          {time}
+        </span>
+      )}
+      {line && <span className={`${time ? 'mt-2' : ''} w-0 flex-1 border-l-2 border-dashed border-slate-300`} />}
+    </div>
+  );
+}
+
+function ItemRow({
   item,
-  n,
+  index,
+  total,
+  isFirst,
+  isLast,
+  fromHotel,
   place,
   locked,
   busy,
+  active,
+  selected,
+  drag,
+  onSelect,
+  onHover,
   onAction,
+  onMove,
+  onDragStart,
+  onDragOver,
+  onDrop,
+  onDragEnd,
 }: {
   item: PlanItem;
-  n: number;
+  index: number;
+  total: number;
+  isFirst: boolean;
+  isLast: boolean;
+  fromHotel: boolean;
   place: Place;
   locked: boolean;
   busy: Action | null;
+  active: boolean;
+  selected: boolean;
+  drag: Drag | null;
+  onSelect: () => void;
+  onHover: (id: string | null) => void;
   onAction: (a: Action) => void;
+  onMove: (to: number) => void;
+  onDragStart: (i: number) => void;
+  onDragOver: (i: number) => void;
+  onDrop: () => void;
+  onDragEnd: () => void;
 }) {
   const cat = CATEGORY[place.category] ?? CATEGORY.sight;
+  const tone = CATEGORY_TONE[place.category] ?? CATEGORY_TONE.sight;
   const mine = busy?.placeId === place.id ? busy.kind : null;
   const [reporting, setReporting] = useState(false);
   const [report, setReport] = useState<Feedback | null>(null);
+  const closed = place.businessStatus && place.businessStatus !== 'OPERATIONAL';
+  const dragging = drag?.from === index;
+  const dropHere = !!drag && drag.over === index && drag.from !== index;
+
   async function onReportClosed() {
     if (reporting) return;
     const ok = window.confirm(
@@ -445,78 +887,235 @@ Chỉ báo khi bạn chắc chắn (đã tới nơi hoặc thấy thông báo ch
     setReport(closedFeedback(await reportClosed(place.id), place.name));
     setReporting(false);
   }
-  const closed = place.businessStatus && place.businessStatus !== 'OPERATIONAL';
+
+  const cardState = selected
+    ? 'border-emerald-400 bg-emerald-50/70 shadow-md ring-1 ring-emerald-400/20'
+    : active
+      ? 'border-emerald-400 bg-emerald-50/70 shadow-md'
+      : 'border-slate-100 bg-white hover:border-slate-200 hover:shadow-md';
+
   return (
-    <li className={`rounded-2xl border-l-8 p-3 shadow-sm ring-1 ring-ink/5 ${cat.card}`}>
+    <li
+      id={`stop-${place.id}`}
+      className="relative scroll-mt-24"
+      onDragOver={(e: DragEvent) => {
+        if (!drag) return;
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+        onDragOver(index);
+      }}
+      onDrop={(e: DragEvent) => {
+        if (!drag) return;
+        e.preventDefault();
+        onDrop();
+      }}
+    >
       {item.travelMinFromPrev > 0 && (
-        <p className="mb-1 text-xs font-medium text-ink/60">🛵 di chuyển ~{item.travelMinFromPrev} phút</p>
+        <div className="flex gap-3 sm:gap-4">
+          <Rail line={!isFirst} />
+          <div className="flex items-center gap-2 py-1.5 text-xs text-slate-400">
+            <span className="inline-flex items-center gap-1 rounded-full bg-sky-100 px-2 py-0.5 font-medium text-sky-700">🛵 Di chuyển</span>~
+            {item.travelMinFromPrev} phút{fromHotel ? ' từ khách sạn' : ''}
+          </div>
+        </div>
       )}
-      <div className="flex items-start gap-3">
-        <span
-          className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-extrabold text-white"
-          style={{ background: cat.dot }}
-          aria-hidden
-        >
-          {n}
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="text-sm font-bold text-ink/80">
-            {item.start} – {item.end}
-          </p>
-          <h3 className="font-display text-lg font-extrabold leading-snug">{place.name}</h3>
-          <div className="mt-1 flex flex-wrap gap-1.5 text-xs font-bold">
-            <span className={`rounded-full px-2 py-0.5 ${cat.chip}`}>
-              {cat.emoji} {cat.label}
-            </span>
-            {item.meal && <span className="rounded-full bg-rose-500 px-2 py-0.5 text-white">🍽️ {MEAL_LABEL[item.meal]}</span>}
-            <span className="rounded-full bg-white px-2 py-0.5 text-ink/80 ring-1 ring-ink/10">{PRICE_LABEL[place.priceLevel] ?? ''}</span>
-            {locked && <span className="rounded-full bg-ink px-2 py-0.5 text-white">🔒 Đã khóa</span>}
-            {place.needsVerification && (
-              <span
-                className="rounded-full bg-amber-300 px-2 py-0.5 text-ink"
-                title="Thông tin do biên tập viên nhập, chưa đối chiếu Google — kiểm tra giờ mở cửa trước khi đi."
+      <div className="flex gap-3 sm:gap-4">
+        <Rail time={item.start} line={!isLast} active={active} />
+        <div className="relative min-w-0 flex-1 pb-3">
+          {dropHere && (
+            <span
+              className={`absolute inset-x-0 z-10 h-0.5 rounded-full bg-emerald-500 ${drag!.from > index ? '-top-1.5' : 'bottom-1.5'}`}
+              aria-hidden
+            />
+          )}
+          <article
+            onMouseEnter={() => onHover(place.id)}
+            onMouseLeave={() => onHover(null)}
+            className={`rounded-2xl border shadow-sm transition-all duration-200 ${cardState} ${dragging ? 'scale-[0.98] opacity-50' : ''}`}
+          >
+            <div className="flex items-center gap-2 p-3">
+              <button
+                type="button"
+                onClick={onSelect}
+                aria-expanded={selected}
+                className="flex min-w-0 flex-1 items-center gap-3 rounded-xl text-left outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
               >
-                ⚠️ Cần kiểm chứng
+                <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl text-2xl ${tone.thumb}`} aria-hidden>
+                  {cat.emoji}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-center gap-2 text-xs text-slate-400">
+                    <span
+                      className={`flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold text-white transition-colors duration-200 ${
+                        active ? 'bg-orange-700' : 'bg-orange-500'
+                      }`}
+                    >
+                      {index + 1}
+                    </span>
+                    <span className="tabular-nums">
+                      {item.start} – {item.end}
+                    </span>
+                    {locked && <Icon name="lock" className="h-3.5 w-3.5 text-slate-500" />}
+                  </span>
+                  <h3 className="mt-0.5 truncate text-[15px] font-semibold text-slate-900">{place.name}</h3>
+                  <span className="mt-1.5 flex flex-wrap gap-1.5">
+                    <Badge className={tone.badge}>{cat.label}</Badge>
+                    {item.meal && <Badge className="bg-orange-50 text-orange-700 ring-1 ring-inset ring-orange-200">{MEAL_LABEL[item.meal]}</Badge>}
+                    {PRICE_LABEL[place.priceLevel] && <Badge className="bg-slate-100 text-slate-600">{PRICE_LABEL[place.priceLevel]}</Badge>}
+                    {place.needsVerification && (
+                      <Badge
+                        className="bg-amber-50 text-amber-700"
+                        title="Thông tin do biên tập viên nhập, chưa đối chiếu Google — kiểm tra giờ mở cửa trước khi đi."
+                      >
+                        Cần kiểm chứng
+                      </Badge>
+                    )}
+                    {closed && <Badge className="bg-red-50 text-red-700">Có thể đã đóng cửa</Badge>}
+                  </span>
+                </span>
+              </button>
+              <span
+                draggable={total > 1 && !busy}
+                onDragStart={(e) => {
+                  e.dataTransfer.effectAllowed = 'move';
+                  e.dataTransfer.setData('text/plain', place.id);
+                  const card = e.currentTarget.closest('article');
+                  if (card) e.dataTransfer.setDragImage(card, 24, 24);
+                  onDragStart(index);
+                }}
+                onDragEnd={onDragEnd}
+                title="Kéo để sắp xếp lại"
+                aria-hidden
+                className={`shrink-0 rounded-lg p-1.5 transition-all duration-200 ${
+                  total > 1 ? 'cursor-grab text-slate-300 hover:bg-slate-100 hover:text-slate-500 active:cursor-grabbing' : 'text-slate-200'
+                }`}
+              >
+                <Icon name="grip" className="h-5 w-5" />
               </span>
+            </div>
+
+            {selected && (
+              <div className="border-t border-emerald-100 px-4 pb-4 pt-3">
+                {item.note && (
+                  <p className="flex gap-1.5 text-xs font-medium text-emerald-700">
+                    <Icon name="sparkles" className="h-3.5 w-3.5 shrink-0" />
+                    {item.note}
+                  </p>
+                )}
+                {place.description && <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{place.description}</p>}
+                <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                  <a href={placeSearchUrl(place)} target="_blank" rel="noopener noreferrer" className={`${actionCls} text-sky-700`}>
+                    <Icon name="external" className="h-3.5 w-3.5" /> Mở Maps
+                  </a>
+                  <ActionBtn
+                    icon={locked ? 'unlock' : 'lock'}
+                    label={locked ? 'Mở khóa' : 'Khóa'}
+                    pending={mine === 'lock'}
+                    disabled={!!busy}
+                    onClick={() => onAction({ kind: 'lock', placeId: place.id })}
+                  />
+                  <ActionBtn icon="swap" label="Đổi" pending={mine === 'swap'} disabled={!!busy} onClick={() => onAction({ kind: 'swap', placeId: place.id })} />
+                  <ActionBtn icon="trash" label="Xóa" pending={mine === 'remove'} disabled={!!busy} onClick={() => onAction({ kind: 'remove', placeId: place.id })} />
+                  <button type="button" onClick={onReportClosed} disabled={reporting} className={`${actionCls} text-red-600 hover:border-red-200 hover:bg-red-50`}>
+                    <Icon name="ban" className="h-3.5 w-3.5" /> {reporting ? 'Đang gửi…' : 'Báo đóng cửa'}
+                  </button>
+                  <span className="mx-1 h-5 w-px bg-slate-200" aria-hidden />
+                  <button type="button" onClick={() => onMove(index - 1)} disabled={index === 0 || !!busy} className={actionCls} aria-label="Chuyển lên trước">
+                    <Icon name="up" className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onMove(index + 1)}
+                    disabled={index >= total - 1 || !!busy}
+                    className={actionCls}
+                    aria-label="Chuyển xuống sau"
+                  >
+                    <Icon name="down" className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+                {report && (
+                  <p
+                    role={report.tone === 'error' ? 'alert' : 'status'}
+                    className={`mt-3 rounded-xl px-3 py-2 text-xs ${
+                      report.tone === 'error'
+                        ? 'bg-red-50 text-red-800'
+                        : report.tone === 'warn'
+                          ? 'bg-amber-50 text-amber-900'
+                          : 'bg-emerald-50 text-emerald-900'
+                    }`}
+                  >
+                    {report.text}
+                  </p>
+                )}
+              </div>
             )}
-            {closed && <span className="rounded-full bg-red-600 px-2 py-0.5 text-white">⛔ Có thể đã đóng cửa</span>}
-          </div>
-          {item.note && <p className="mt-1 text-xs font-medium text-violet-800">✨ {item.note}</p>}
-          {place.description && <p className="mt-1 line-clamp-3 text-sm text-ink/75">{place.description}</p>}
-          <div className="mt-2 flex flex-wrap gap-2">
-            <a
-              href={placeSearchUrl(place)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-xl bg-white px-3 py-1.5 text-xs font-bold text-sky-700 ring-1 ring-sky-200"
-            >
-              🗺️ Mở Maps
-            </a>
-            <ActionBtn label={locked ? '🔓 Mở khóa' : '🔒 Khóa'} pending={mine === 'lock'} disabled={!!busy} onClick={() => onAction({ kind: 'lock', placeId: place.id })} />
-            <ActionBtn label="🔄 Đổi" pending={mine === 'swap'} disabled={!!busy} onClick={() => onAction({ kind: 'swap', placeId: place.id })} />
-            <ActionBtn label="🗑️ Xóa" pending={mine === 'remove'} disabled={!!busy} onClick={() => onAction({ kind: 'remove', placeId: place.id })} />
-            <button
-              type="button"
-              onClick={onReportClosed}
-              disabled={reporting}
-              className="rounded-xl bg-white px-3 py-1.5 text-xs font-bold text-red-700 ring-1 ring-red-200 hover:bg-red-50 disabled:opacity-50"
-            >
-              {reporting ? '⏳ Đang gửi…' : '🚫 Báo đóng cửa'}
-            </button>
-          </div>
-          {report && (
-            <p
-              role={report.tone === 'error' ? 'alert' : 'status'}
-              className={`mt-2 rounded-xl p-2 text-xs font-medium ring-1 ${
-                report.tone === 'error'
-                  ? 'bg-red-50 text-red-900 ring-red-200'
-                  : report.tone === 'warn'
-                    ? 'bg-amber-50 text-amber-950 ring-amber-200'
-                    : 'bg-lime-50 text-lime-950 ring-lime-200'
-              }`}
-            >
-              {report.text}
-            </p>
+          </article>
+        </div>
+      </div>
+    </li>
+  );
+}
+
+const actionCls =
+  'inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-all duration-200 hover:border-slate-300 hover:bg-slate-50 disabled:opacity-40';
+
+function ActionBtn({
+  icon,
+  label,
+  pending,
+  disabled,
+  onClick,
+}: {
+  icon: IconName;
+  label: string;
+  pending: boolean;
+  disabled: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button type="button" onClick={onClick} disabled={disabled} className={actionCls}>
+      <Icon name={icon} className={`h-3.5 w-3.5 ${pending ? 'animate-spin' : ''}`} />
+      {pending ? 'Đang xếp…' : label}
+    </button>
+  );
+}
+
+function Badge({ className, title, children }: { className: string; title?: string; children: ReactNode }) {
+  return (
+    <span title={title} className={`rounded-full px-2 py-0.5 text-[11px] font-medium leading-4 ${className}`}>
+      {children}
+    </span>
+  );
+}
+
+function FreeRow({ slot, known, isLast }: { slot: FreeSlot; known: Record<string, Place>; isLast: boolean }) {
+  const sug = (slot.suggestionIds ?? []).map((id) => known[id]).filter(Boolean);
+  return (
+    <li className="flex gap-3 sm:gap-4">
+      <Rail time={slot.start} line={!isLast} />
+      <div className="min-w-0 flex-1 pb-3">
+        <div className="rounded-2xl border border-dashed border-slate-200 bg-white/60 p-4">
+          <p className="text-sm font-medium text-slate-700">
+            😌 {slot.label || 'Nghỉ/tự do'} · {slot.minutes} phút{' '}
+            <span className="font-normal text-slate-400">
+              ({slot.start} – {slot.end})
+            </span>
+          </p>
+          <p className="mt-0.5 text-xs text-slate-500">Về khách sạn nghỉ, dạo quanh hoặc ghé quán gần đó.</p>
+          {sug.length > 0 && (
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {sug.map((p) => (
+                <a
+                  key={p.id}
+                  href={placeSearchUrl(p)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 transition-all duration-200 hover:border-emerald-300 hover:text-emerald-700"
+                >
+                  {CATEGORY[p.category]?.emoji} {p.name}
+                </a>
+              ))}
+            </div>
           )}
         </div>
       </div>
@@ -524,81 +1123,120 @@ Chỉ báo khi bạn chắc chắn (đã tới nơi hoặc thấy thông báo ch
   );
 }
 
-function ActionBtn({ label, pending, disabled, onClick }: { label: string; pending: boolean; disabled: boolean; onClick: () => void }) {
+function MapPeek({ item, n, place, onOpen, onClose }: { item: PlanItem; n: number; place: Place; onOpen: () => void; onClose: () => void }) {
+  const cat = CATEGORY[place.category] ?? CATEGORY.sight;
+  const tone = CATEGORY_TONE[place.category] ?? CATEGORY_TONE.sight;
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      className="rounded-xl bg-white px-3 py-1.5 text-xs font-bold text-ink ring-1 ring-ink/15 hover:bg-ink/5 disabled:opacity-50"
-    >
-      {pending ? '⏳ Đang xếp…' : label}
-    </button>
+    <div className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-xl ring-1 ring-slate-900/5">
+      <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-xl ${tone.thumb}`} aria-hidden>
+        {cat.emoji}
+      </span>
+      <button type="button" onClick={onOpen} className="min-w-0 flex-1 text-left">
+        <span className="flex items-center gap-2 text-xs text-slate-400">
+          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-orange-500 text-[11px] font-bold text-white">{n}</span>
+          {item.start} – {item.end}
+        </span>
+        <span className="mt-0.5 block truncate text-sm font-semibold text-slate-900">{place.name}</span>
+        <span className="text-xs font-medium text-emerald-600">Xem chi tiết →</span>
+      </button>
+      <button type="button" onClick={onClose} aria-label="Đóng" className="self-start text-slate-400 hover:text-slate-700">
+        <Icon name="x" className="h-4 w-4" />
+      </button>
+    </div>
   );
 }
 
-function FreeCard({ slot, known }: { slot: FreeSlot; known: Record<string, Place> }) {
-  const sug = (slot.suggestionIds ?? []).map((id) => known[id]).filter(Boolean);
+/* ───────────────────────── Nhỏ lẻ ───────────────────────── */
+
+function MetaChip({ icon, children }: { icon?: IconName; children: ReactNode }) {
   return (
-    <li className="rounded-2xl border-2 border-dashed border-teal-300 bg-teal-50/60 p-3">
-      <p className="text-sm font-bold text-teal-900">
-        😌 {slot.label || 'Nghỉ/tự do'} · {slot.minutes} phút{' '}
-        <span className="font-medium text-teal-800/80">
-          ({slot.start} – {slot.end})
-        </span>
-      </p>
-      <p className="text-xs text-teal-900/80">Về khách sạn nghỉ, dạo quanh hoặc ghé quán gần đó.</p>
-      {sug.length > 0 && (
-        <div className="mt-2 flex flex-wrap gap-2">
-          {sug.map((p) => (
-            <a
-              key={p.id}
-              href={placeSearchUrl(p)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full bg-white px-3 py-1 text-xs font-bold text-teal-800 ring-1 ring-teal-200"
-            >
-              {CATEGORY[p.category]?.emoji} {p.name}
-            </a>
-          ))}
-        </div>
-      )}
-    </li>
+    <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600">
+      {icon && <Icon name={icon} className="h-3.5 w-3.5 text-slate-400" />}
+      <span className="truncate">{children}</span>
+    </span>
+  );
+}
+
+function Callout({
+  tone,
+  icon,
+  title,
+  role,
+  children,
+}: {
+  tone: 'red' | 'amber';
+  icon: IconName;
+  title: string;
+  role?: string;
+  children: ReactNode;
+}) {
+  const cls = tone === 'red' ? 'border-red-200 bg-red-50 text-red-900' : 'border-amber-200 bg-amber-50 text-amber-950';
+  return (
+    <section role={role} className={`mt-5 rounded-2xl border p-4 text-sm ${cls}`}>
+      <h2 className="flex items-center gap-2 text-base font-semibold">
+        <Icon name={icon} className="h-5 w-5" /> {title}
+      </h2>
+      {children}
+    </section>
   );
 }
 
 function StatusBadge({ status }: { status: NonNullable<Plan['status']> }) {
-  if (status === 'ok') return <span className="rounded-full bg-lime-300 px-3 py-1 text-ink">✅ Đi được</span>;
-  if (status === 'partial') return <span className="rounded-full bg-amber-300 px-3 py-1 text-ink">⚠️ Gần đủ</span>;
-  return <span className="rounded-full bg-red-200 px-3 py-1 text-red-900">❌ Chưa xếp được</span>;
+  if (status === 'ok')
+    return (
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-700">
+        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Đi được
+      </span>
+    );
+  if (status === 'partial')
+    return (
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-medium text-amber-800">
+        <span className="h-1.5 w-1.5 rounded-full bg-amber-500" /> Gần đủ
+      </span>
+    );
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-red-100 px-3 py-1 text-xs font-medium text-red-700">
+      <span className="h-1.5 w-1.5 rounded-full bg-red-500" /> Chưa xếp được
+    </span>
+  );
 }
 
 export function LoadingCard({ text }: { text: string }) {
   return (
-    <div className="flex flex-col gap-4" role="status" aria-live="polite">
-      <div className="h-32 animate-pulse rounded-3xl bg-gradient-to-r from-pink-200 via-violet-200 to-sky-200" />
-      <p className="text-center font-bold text-violet-800">⏳ {text}</p>
-      {[0, 1, 2].map((i) => (
-        <div key={i} className="h-20 animate-pulse rounded-2xl bg-white shadow-sm" />
-      ))}
+    <div className="workspace flex h-dvh w-full overflow-hidden bg-[#F8FAFC]" role="status" aria-live="polite">
+      <div className="hidden w-16 shrink-0 border-r border-slate-200 bg-white md:block" />
+      <div className="flex min-w-0 flex-1 flex-col gap-4 px-5 py-6 sm:px-8 lg:w-[55%] lg:flex-none">
+        <div className="h-10 animate-pulse rounded-full bg-slate-200/70" />
+        <div className="mt-4 h-8 w-2/3 animate-pulse rounded-lg bg-slate-200/70" />
+        <div className="h-4 w-1/4 animate-pulse rounded bg-slate-200/60" />
+        <p className="mt-2 text-sm text-slate-500">{text}</p>
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className="h-20 animate-pulse rounded-2xl border border-slate-100 bg-white" />
+        ))}
+      </div>
+      <div className="hidden flex-1 p-3 pl-0 lg:block">
+        <div className="h-full animate-pulse rounded-2xl bg-slate-200/50" />
+      </div>
     </div>
   );
 }
 
 export function EmptyCard({ emoji, title, text }: { emoji: string; title: string; text: string }) {
   return (
-    <div className="rounded-3xl bg-white p-6 text-center shadow-md ring-2 ring-pink-200">
-      <p className="text-5xl" aria-hidden>
-        {emoji}
-      </p>
-      <h1 className="mt-2 font-display text-2xl font-extrabold">{title}</h1>
-      <p className="mt-2 text-ink/75">{text}</p>
-      <Link
-        href="/"
-        className="mt-4 inline-block rounded-2xl bg-gradient-to-r from-pink-500 to-violet-600 px-5 py-3 font-bold text-white"
-      >
-        Lên lịch trình mới 🚀
-      </Link>
+    <div className="workspace flex min-h-dvh w-full flex-1 items-center justify-center bg-[#F8FAFC] p-6">
+      <div className="w-full max-w-md rounded-3xl border border-slate-100 bg-white p-8 text-center shadow-sm">
+        <p className="text-5xl" aria-hidden>
+          {emoji}
+        </p>
+        <h1 className="mt-3 text-xl font-semibold text-slate-900">{title}</h1>
+        <p className="mt-2 text-sm leading-relaxed text-slate-500">{text}</p>
+        <Link
+          href="/"
+          className="mt-6 inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:bg-emerald-600"
+        >
+          <Icon name="plusCircle" className="h-4 w-4" /> Lên lịch trình mới
+        </Link>
+      </div>
     </div>
   );
 }

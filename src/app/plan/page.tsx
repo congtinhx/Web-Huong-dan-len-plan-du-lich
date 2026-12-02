@@ -19,7 +19,7 @@ export default async function PlanPage({
   const sp = await searchParams;
   const c = typeof sp.c === 'string' ? sp.c : undefined;
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 px-4 pb-12 pt-5">
+    <main className="flex w-full flex-1 flex-col">
       {c ? <CodePlan code={c} /> : <PlanView source="session" />}
     </main>
   );

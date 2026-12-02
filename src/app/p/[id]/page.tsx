@@ -23,7 +23,7 @@ export default async function SharedPlanPage({
 }) {
   const { id } = await params;
   const sp = await searchParams;
-  return <main className="mx-auto w-full max-w-2xl flex-1 px-4 pb-12 pt-5">{await content(id, sp.d)}</main>;
+  return <main className="flex w-full flex-1 flex-col">{await content(id, sp.d)}</main>;
 }
 
 async function content(id: string, d: string | string[] | undefined) {
