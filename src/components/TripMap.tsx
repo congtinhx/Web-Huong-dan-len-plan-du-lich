@@ -6,7 +6,7 @@ import { Icon } from './icons';
 /**
  * Bản đồ lộ trình một ngày cho workspace /plan.
  * - Có NEXT_PUBLIC_GOOGLE_MAPS_KEY → Google Maps JS (style sáng, tối giản).
- * - Không có key → Leaflet tải từ CDN + nền CARTO Light (không cần key, không thêm package).
+ * - Không có key → Leaflet tải từ CDN + nền OpenStreetMap làm dịu màu (không cần key, không thêm package).
  * Ghim cam đánh số theo thứ tự, đường nối cam nhạt, highlight đồng bộ với card bên trái.
  */
 
@@ -192,6 +192,15 @@ async function createGoogle(el: HTMLElement, key: string, center: LatLng, sig: S
 
 // ---------- Leaflet (dự phòng, không cần key) ----------
 const LEAFLET_VER = '1.9.4';
+/**
+ * Nền bản đồ khi không có key Google: OpenStreetMap chuẩn (miễn phí, không cần key), làm dịu màu bằng CSS
+ * (.tp-tiles-soft) để hợp tông sáng tối giản. Muốn dùng nguồn tile khác: đặt NEXT_PUBLIC_MAP_TILE_URL
+ * (vd https://tile.openstreetmap.org/{z}/{x}/{y}.png) và NEXT_PUBLIC_MAP_TILE_ATTRIBUTION.
+ */
+const CUSTOM_TILES = process.env.NEXT_PUBLIC_MAP_TILE_URL?.trim() || '';
+const TILE_URL = CUSTOM_TILES || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+const TILE_ATTRIBUTION =
+  process.env.NEXT_PUBLIC_MAP_TILE_ATTRIBUTION?.trim() || '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 let lLoader: Promise<any> | null = null;
 function loadLeaflet(): Promise<any> {
   const w = window as any;
@@ -225,10 +234,10 @@ async function createLeaflet(el: HTMLElement, center: LatLng, sig: Signal): Prom
   if (sig.cancelled) throw aborted();
   const map = L.map(el, { zoomControl: false, center: [center.lat, center.lng], zoom: 13 });
   map.attributionControl.setPrefix(false);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-    subdomains: 'abcd',
-    maxZoom: 20,
+  L.tileLayer(TILE_URL, {
+    attribution: TILE_ATTRIBUTION,
+    maxZoom: 19,
+    className: CUSTOM_TILES ? '' : 'tp-tiles-soft',
   }).addTo(map);
   const layer = L.layerGroup().addTo(map);
   const markers = new Map<string, any>();

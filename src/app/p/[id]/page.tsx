@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { PhotoProvider } from '@/components/PlacePhoto';
 import PlanView, { EmptyCard } from '@/components/PlanView';
 import { loadPlaces } from '@/lib/data';
+import { googlePhotosEnabled, loadPhotos } from '@/lib/photos';
 import { referencedPlaces } from '@/lib/planView';
 import { getStore, isValidPlanId } from '@/lib/store';
 import { decodePlan } from '@/lib/store/urlCodec';
@@ -23,7 +25,13 @@ export default async function SharedPlanPage({
 }) {
   const { id } = await params;
   const sp = await searchParams;
-  return <main className="flex w-full flex-1 flex-col">{await content(id, sp.d)}</main>;
+  return (
+    <main className="flex w-full flex-1 flex-col">
+      <PhotoProvider photos={loadPhotos()} googleEnabled={googlePhotosEnabled()}>
+        {await content(id, sp.d)}
+      </PhotoProvider>
+    </main>
+  );
 }
 
 async function content(id: string, d: string | string[] | undefined) {

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
+import { PhotoProvider } from '@/components/PlacePhoto';
 import PlanView from '@/components/PlanView';
 import { loadPlaces } from '@/lib/data';
+import { googlePhotosEnabled, loadPhotos } from '@/lib/photos';
 import { referencedPlaces } from '@/lib/planView';
 import { decodePlan } from '@/lib/store/urlCodec';
 
@@ -20,7 +22,10 @@ export default async function PlanPage({
   const c = typeof sp.c === 'string' ? sp.c : undefined;
   return (
     <main className="flex w-full flex-1 flex-col">
-      {c ? <CodePlan code={c} /> : <PlanView source="session" />}
+      {/* Ảnh địa điểm + cờ Google đọc ở server, client chỉ nhận dữ liệu đã lọc (không kéo JSON địa điểm vào bundle). */}
+      <PhotoProvider photos={loadPhotos()} googleEnabled={googlePhotosEnabled()}>
+        {c ? <CodePlan code={c} /> : <PlanView source="session" />}
+      </PhotoProvider>
     </main>
   );
 }

@@ -1,0 +1,629 @@
+{
+  "_comment": "Ánh xạ viết tay: địa điểm (food/cafe/market) → món minh họa. Thứ tự ưu tiên: byPlace → byTag (theo thứ tự tag của điểm) → byCategory. queries = từ khóa tìm trên Commons; match = cụm từ (không dấu) bắt buộc có trong tên file/mô tả ảnh. Điểm thuộc category khác KHÔNG bao giờ dùng ảnh món.",
+  "dishes": {
+    "banh-can": {
+      "caption": "Bánh căn",
+      "queries": [
+        "Bánh căn",
+        "banh can"
+      ],
+      "match": [
+        "banh can"
+      ]
+    },
+    "banh-xeo": {
+      "caption": "Bánh xèo",
+      "queries": [
+        "Bánh xèo",
+        "banh xeo"
+      ],
+      "match": [
+        "banh xeo"
+      ]
+    },
+    "xiu-mai": {
+      "caption": "Bánh mì xíu mại",
+      "queries": [
+        "Bánh mì xíu mại",
+        "xíu mại"
+      ],
+      "match": [
+        "xiu mai"
+      ]
+    },
+    "banh-mi": {
+      "caption": "Bánh mì",
+      "queries": [
+        "Bánh mì Việt Nam",
+        "banh mi sandwich"
+      ],
+      "match": [
+        "banh mi"
+      ]
+    },
+    "banh-ngot": {
+      "caption": "Bánh ngọt",
+      "queries": [
+        "Vietnamese bakery pastry",
+        "bánh ngọt"
+      ],
+      "match": [
+        "banh ngot",
+        "bakery",
+        "pastries",
+        "pastry"
+      ]
+    },
+    "banh-uot": {
+      "caption": "Bánh ướt",
+      "queries": [
+        "Bánh ướt",
+        "banh uot"
+      ],
+      "match": [
+        "banh uot"
+      ]
+    },
+    "nem-nuong": {
+      "caption": "Nem nướng",
+      "queries": [
+        "Nem nướng",
+        "nem nuong"
+      ],
+      "match": [
+        "nem nuong"
+      ]
+    },
+    "lau-ga": {
+      "caption": "Lẩu gà",
+      "queries": [
+        "Lẩu gà",
+        "lau ga"
+      ],
+      "match": [
+        "lau ga"
+      ]
+    },
+    "lau-bo": {
+      "caption": "Lẩu bò",
+      "queries": [
+        "Lẩu bò",
+        "lau bo"
+      ],
+      "match": [
+        "lau bo"
+      ]
+    },
+    "lau-de": {
+      "caption": "Lẩu dê",
+      "queries": [
+        "Lẩu dê",
+        "lau de"
+      ],
+      "match": [
+        "lau de"
+      ]
+    },
+    "lau": {
+      "caption": "Lẩu",
+      "queries": [
+        "hot pot Vietnam",
+        "Lẩu Việt Nam"
+      ],
+      "match": [
+        "hot pot",
+        "hotpot",
+        "lau thai",
+        "lau mam",
+        "lau ca",
+        "lau bo",
+        "lau ga"
+      ]
+    },
+    "oc": {
+      "caption": "Ốc",
+      "queries": [
+        "Ốc Việt Nam",
+        "Vietnamese snails dish"
+      ],
+      "match": [
+        "oc luoc",
+        "oc xao",
+        "oc nuong",
+        "oc buou",
+        "oc huong",
+        "oc len",
+        "snails",
+        "snail"
+      ]
+    },
+    "bun-bo": {
+      "caption": "Bún bò",
+      "queries": [
+        "Bún bò Huế",
+        "bun bo"
+      ],
+      "match": [
+        "bun bo"
+      ]
+    },
+    "pho": {
+      "caption": "Phở",
+      "queries": [
+        "Phở bò",
+        "pho noodle soup"
+      ],
+      "match": [
+        "pho"
+      ]
+    },
+    "hu-tieu": {
+      "caption": "Hủ tiếu",
+      "queries": [
+        "Hủ tiếu",
+        "hu tieu"
+      ],
+      "match": [
+        "hu tieu"
+      ]
+    },
+    "banh-beo": {
+      "caption": "Bánh bèo",
+      "queries": [
+        "Bánh bèo",
+        "banh beo"
+      ],
+      "match": [
+        "banh beo"
+      ]
+    },
+    "banh-nam": {
+      "caption": "Bánh nậm",
+      "queries": [
+        "Bánh nậm"
+      ],
+      "match": [
+        "banh nam"
+      ]
+    },
+    "com-nieu": {
+      "caption": "Cơm niêu",
+      "queries": [
+        "Cơm niêu",
+        "com nieu"
+      ],
+      "match": [
+        "com nieu"
+      ]
+    },
+    "com": {
+      "caption": "Cơm Việt",
+      "queries": [
+        "Cơm Việt Nam",
+        "Vietnamese rice meal"
+      ],
+      "match": [
+        "com tam",
+        "com ga",
+        "com chien",
+        "com nieu",
+        "vietnamese rice",
+        "com binh dan"
+      ]
+    },
+    "nuong": {
+      "caption": "Đồ nướng",
+      "queries": [
+        "Thịt nướng Việt Nam",
+        "Vietnamese barbecue"
+      ],
+      "match": [
+        "thit nuong",
+        "do nuong",
+        "vietnamese barbecue",
+        "vietnamese bbq",
+        "nuong ngoi",
+        "suon nuong",
+        "bo nuong",
+        "ga nuong"
+      ]
+    },
+    "ga-nuong": {
+      "caption": "Gà nướng",
+      "queries": [
+        "Gà nướng",
+        "ga nuong"
+      ],
+      "match": [
+        "ga nuong"
+      ]
+    },
+    "com-lam": {
+      "caption": "Cơm lam",
+      "queries": [
+        "Cơm lam",
+        "com lam"
+      ],
+      "match": [
+        "com lam"
+      ]
+    },
+    "chay": {
+      "caption": "Món chay",
+      "queries": [
+        "Vietnamese vegetarian food",
+        "đồ chay"
+      ],
+      "match": [
+        "vegetarian",
+        "vegan",
+        "do chay",
+        "mon chay",
+        "com chay",
+        "an chay"
+      ]
+    },
+    "pizza": {
+      "caption": "Pizza",
+      "queries": [
+        "pizza"
+      ],
+      "match": [
+        "pizza"
+      ]
+    },
+    "an-do": {
+      "caption": "Món Ấn Độ",
+      "queries": [
+        "Indian thali",
+        "Indian curry"
+      ],
+      "match": [
+        "thali",
+        "curry",
+        "indian food",
+        "indian cuisine"
+      ]
+    },
+    "mon-viet": {
+      "caption": "Món Việt",
+      "queries": [
+        "Vietnamese cuisine",
+        "Vietnamese food"
+      ],
+      "match": [
+        "vietnamese cuisine",
+        "vietnamese food",
+        "vietnamese dish",
+        "mon an viet"
+      ]
+    },
+    "banh-canh": {
+      "caption": "Bánh canh",
+      "queries": [
+        "Bánh canh",
+        "banh canh"
+      ],
+      "match": [
+        "banh canh"
+      ]
+    },
+    "bun": {
+      "caption": "Bún",
+      "queries": [
+        "Bún riêu",
+        "Bún thịt nướng"
+      ],
+      "match": [
+        "bun rieu",
+        "bun thit nuong",
+        "bun cha",
+        "bun bo"
+      ]
+    },
+    "banh-trang-nuong": {
+      "caption": "Bánh tráng nướng",
+      "queries": [
+        "Bánh tráng nướng",
+        "banh trang nuong"
+      ],
+      "match": [
+        "banh trang nuong",
+        "vietnamese pizza"
+      ]
+    },
+    "kem-bo": {
+      "caption": "Kem bơ",
+      "queries": [
+        "Kem bơ",
+        "avocado ice cream",
+        "sinh tố bơ"
+      ],
+      "match": [
+        "kem bo",
+        "avocado ice cream",
+        "sinh to bo",
+        "avocado smoothie",
+        "avocado shake"
+      ]
+    },
+    "sua-dau-nanh": {
+      "caption": "Sữa đậu nành",
+      "queries": [
+        "Sữa đậu nành",
+        "soy milk Vietnam"
+      ],
+      "match": [
+        "sua dau nanh",
+        "soy milk",
+        "soymilk"
+      ]
+    },
+    "che": {
+      "caption": "Chè",
+      "queries": [
+        "Chè Việt Nam",
+        "Vietnamese che dessert"
+      ],
+      "match": [
+        "che ba mau",
+        "che chuoi",
+        "che dau",
+        "che troi nuoc",
+        "che thai",
+        "che buoi",
+        "che khuc bach",
+        "vietnamese che",
+        "che dessert",
+        "tau hu",
+        "che"
+      ]
+    },
+    "tau-hu": {
+      "caption": "Tàu hũ nước đường",
+      "queries": [
+        "Tàu hũ nước đường",
+        "tofu pudding"
+      ],
+      "match": [
+        "tau hu",
+        "tofu pudding",
+        "douhua"
+      ]
+    },
+    "ca-phe": {
+      "caption": "Cà phê Việt",
+      "queries": [
+        "Vietnamese coffee",
+        "Cà phê sữa đá",
+        "cà phê phin"
+      ],
+      "match": [
+        "vietnamese coffee",
+        "ca phe",
+        "phin",
+        "iced coffee",
+        "cup of coffee",
+        "coffee cup",
+        "egg coffee",
+        "coffee"
+      ]
+    },
+    "cho": {
+      "caption": "Chợ rau quả",
+      "queries": [
+        "Chợ Việt Nam rau quả",
+        "Vietnamese market vegetables"
+      ],
+      "match": [
+        "cho",
+        "vietnamese market",
+        "market in vietnam",
+        "market vietnam"
+      ]
+    },
+    "rau-dalat": {
+      "caption": "Rau củ, nông sản Đà Lạt",
+      "queries": [
+        "Dalat market vegetables",
+        "Đà Lạt vegetables"
+      ],
+      "match": [
+        "dalat market",
+        "dalat vegetables",
+        "vegetables dalat",
+        "market dalat"
+      ]
+    }
+  },
+  "byPlace": {
+    "dl-lau-ga-la-e-tao-ngo": [
+      "lau-ga"
+    ],
+    "dl-lau-bo-ba-toa": [
+      "lau-bo"
+    ],
+    "dl-lau-de-hai-ba-trung": [
+      "lau-de",
+      "lau-bo"
+    ],
+    "dl-le-rabelais": [
+      "mon-viet"
+    ],
+    "dl-am-thuc-cho-dem": [
+      "banh-trang-nuong"
+    ],
+    "dl-pho-hu-tieu-phan-dinh-phung": [
+      "pho",
+      "hu-tieu"
+    ],
+    "dl-banh-beo-banh-nam-cho": [
+      "banh-beo",
+      "banh-nam"
+    ],
+    "dl-quan-an-cho-trai-mat": [
+      "banh-canh",
+      "bun"
+    ],
+    "dl-quan-an-cho-lac-duong": [
+      "bun",
+      "pho"
+    ],
+    "dl-quan-an-cau-dat": [
+      "pho",
+      "bun"
+    ],
+    "dl-quan-an-toi-lac-duong": [
+      "com-lam",
+      "lau"
+    ],
+    "dl-che-tau-hu-cho": [
+      "che",
+      "tau-hu"
+    ],
+    "dl-sua-dau-nanh-hoa-sua": [
+      "sua-dau-nanh"
+    ],
+    "dl-kem-bo-thanh-thao": [
+      "kem-bo"
+    ],
+    "dl-cho-lac-duong": [
+      "rau-dalat",
+      "cho"
+    ],
+    "dl-cho-trai-mat": [
+      "rau-dalat",
+      "cho"
+    ],
+    "dl-cho-da-lat": [
+      "rau-dalat",
+      "cho"
+    ],
+    "dl-cho-dem-da-lat": [
+      "banh-trang-nuong"
+    ],
+    "dl-quan-an-datanla": [
+      "nem-nuong",
+      "com"
+    ]
+  },
+  "byTag": {
+    "banh-can": [
+      "banh-can"
+    ],
+    "banh-xeo": [
+      "banh-xeo"
+    ],
+    "xiu-mai": [
+      "xiu-mai"
+    ],
+    "banh-mi": [
+      "banh-mi"
+    ],
+    "banh-ngot": [
+      "banh-ngot"
+    ],
+    "banh-uot": [
+      "banh-uot"
+    ],
+    "nem-nuong": [
+      "nem-nuong"
+    ],
+    "lau-bo": [
+      "lau-bo"
+    ],
+    "lau": [
+      "lau"
+    ],
+    "oc": [
+      "oc"
+    ],
+    "bun-bo": [
+      "bun-bo"
+    ],
+    "pho": [
+      "pho"
+    ],
+    "hu-tieu": [
+      "hu-tieu"
+    ],
+    "banh-dan-gian": [
+      "banh-beo"
+    ],
+    "com-nieu": [
+      "com-nieu"
+    ],
+    "com": [
+      "com"
+    ],
+    "nuong": [
+      "nuong"
+    ],
+    "ga-nuong": [
+      "ga-nuong"
+    ],
+    "com-lam": [
+      "com-lam"
+    ],
+    "chay": [
+      "chay"
+    ],
+    "pizza": [
+      "pizza"
+    ],
+    "am-thuc-au": [
+      "pizza"
+    ],
+    "am-thuc-an-do": [
+      "an-do"
+    ],
+    "mon-viet": [
+      "mon-viet"
+    ],
+    "banh-canh": [
+      "banh-canh"
+    ],
+    "bun": [
+      "bun"
+    ],
+    "banh-trang-nuong": [
+      "banh-trang-nuong"
+    ],
+    "kem-bo": [
+      "kem-bo"
+    ],
+    "do-uong-nong": [
+      "sua-dau-nanh"
+    ],
+    "che": [
+      "che"
+    ],
+    "trang-mieng": [
+      "che"
+    ],
+    "mon-nuoc": [
+      "pho",
+      "bun"
+    ],
+    "an-vat": [
+      "banh-trang-nuong"
+    ],
+    "fine-dining": [
+      "mon-viet"
+    ],
+    "am-thuc-phap": [
+      "mon-viet"
+    ]
+  },
+  "byCategory": {
+    "food": [
+      "mon-viet"
+    ],
+    "cafe": [
+      "ca-phe"
+    ],
+    "market": [
+      "cho"
+    ]
+  }
+}

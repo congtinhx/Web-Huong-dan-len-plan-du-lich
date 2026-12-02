@@ -1,3 +1,4 @@
+import type { DayStory } from '@/lib/story';
 import type { Place, Plan, TripRequest } from '@/lib/types';
 
 /** Gói dữ liệu một lịch trình phía client. */
@@ -5,6 +6,8 @@ export interface PlanBundle {
   plan: Plan;
   places: Place[];
   descriptions?: string[];
+  /** Câu chuyện theo nhịp Sáng – Trưa/Chiều – Tối cho từng ngày (API mới). */
+  stories?: DayStory[];
   seed: number;
 }
 
@@ -42,9 +45,9 @@ async function postJson<T>(url: string, body: unknown): Promise<T> {
 
 /** POST /api/plan → { plan, descriptions, places }. */
 export async function requestPlan(body: PlanApiBody): Promise<PlanBundle> {
-  const data = await postJson<{ plan: Plan; descriptions?: string[]; places?: Place[] }>('/api/plan', body);
+  const data = await postJson<{ plan: Plan; descriptions?: string[]; stories?: DayStory[]; places?: Place[] }>('/api/plan', body);
   if (!data?.plan || !Array.isArray(data.plan.days)) throw new Error('Máy chủ trả dữ liệu lạ, thử lại nhé.');
-  return { plan: data.plan, places: data.places ?? [], descriptions: data.descriptions, seed: body.seed ?? 1 };
+  return { plan: data.plan, places: data.places ?? [], descriptions: data.descriptions, stories: data.stories, seed: body.seed ?? 1 };
 }
 
 export interface SaveResult {

@@ -1,7 +1,8 @@
 import { loadPlaces, placesById } from '@/lib/data';
 import { clientKey, createRateLimiter, errorResponse, HttpError, jsonError, readJson } from '@/lib/api/http';
 import { API_MAX_DAYS, buildTripRequest, checkPartialRequest } from '@/lib/api/tripRequest';
-import { describeDay, templateDescription } from '@/lib/llm/describe';
+import { storyDay } from '@/lib/llm/describe';
+import { storyToText, templateStory, type DayStory } from '@/lib/story';
 import { parseTripText } from '@/lib/llm/parseRequest';
 import { generatePlan } from '@/lib/planner';
 import { applyCommunity, dropHiddenLocks, loadCommunitySignals } from '@/lib/trend/applyCommunity';
@@ -18,7 +19,7 @@ const limiter = createRateLimiter(30, 60_000);
  * Content-Type: application/json, body ≤16 KB:
  *   { text?: string (≤1000 ký tự); request?: Partial<TripRequest>; seed?: number }
  *   cần ít nhất `text` hoặc `request`. Thứ tự ưu tiên: mặc định ← text đã parse ← request.
- * 200 → { plan, descriptions: string[] (mỗi ngày 1 đoạn), places: Place[] (chỉ các điểm có trong plan) }
+ * 200 → { plan, descriptions: string[] (mỗi ngày 1 đoạn), stories: DayStory[] (câu chuyện theo nhịp ngày), places: Place[] (chỉ các điểm có trong plan) }
  * Lỗi → { error } với 400 (đầu vào sai) / 413 (quá lớn) / 415 (không phải JSON) / 429 (rate limit) / 500.
  */
 export async function POST(req: Request): Promise<Response> {
@@ -64,21 +65,23 @@ export async function POST(req: Request): Promise<Response> {
     const usedIds = new Set(plan.days.flatMap((d) => d.items.map((it) => it.placeId)));
     const places: Place[] = all.filter((p) => usedIds.has(p.id));
 
-    const descriptions = await Promise.all(
+    const stories: DayStory[] = await Promise.all(
       plan.days.map(async (day) => {
         try {
-          return await describeDay(day, byId);
+          return await storyDay(day, byId);
         } catch {
           try {
-            return templateDescription(day, byId);
+            return templateStory(day, byId);
           } catch {
-            return '';
+            return { title: `Ngày ${day.day}`, intro: '', beats: [] };
           }
         }
       }),
     );
+    // `descriptions` (văn bản thuần) giữ cho client cũ; client mới dùng `stories`.
+    const descriptions = stories.map(storyToText);
 
-    return Response.json({ plan, descriptions, places }, { headers: { 'Cache-Control': 'no-store' } });
+    return Response.json({ plan, descriptions, stories, places }, { headers: { 'Cache-Control': 'no-store' } });
   } catch (e) {
     return errorResponse(e);
   }

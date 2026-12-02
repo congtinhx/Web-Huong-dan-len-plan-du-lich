@@ -1,0 +1,15 @@
+{
+  "_comment": "Biên tập ghim ảnh. \"<placeId>\": \"File:Tên.jpg\" (dùng đúng file Commons này) | {\"file\": \"File:..\", \"kind\": \"place|dish\", \"real\": true|false, \"caption\": \"..\"} | {\"exclude\": [\"File:..\"]} (vẫn tự tìm nhưng bỏ các file này) | null (cấm ảnh, dùng khung dự phòng). \"_exclude\": file bị loại cho mọi điểm. Sau khi sửa: npm run photos:fetch (chỉ điểm bị ảnh hưởng được tải lại).",
+  "_exclude": [
+    "File:Golden Wok Authentic Chinese and Vietnamese Food, Lincoln, Nebraska, 2026.jpg",
+    "File:Bình Minh Lẩu Dê 2, San Jose, California.jpg",
+    "File:Manwah Taiwanese Hotpot in Vincom Center, Ho Chi Minh City.jpg",
+    "File:Morning Break (Unsplash).jpg",
+    "File:Hotpot 1212-0701.jpg",
+    "File:Banh mi PaMi 1.jpg",
+    "File:Vietnamese Food at Little Saigon Oriental Market, Lincoln, Nebraska, 2026.jpg",
+    "File:HK 香港 西環 Sai Ying Pun 正街 Centre Street food shop Knight Bachelor Hot Pot 越南 food Vietnam July 2018 IX2.jpg",
+    "File:Lẩu Dê Ba Tráng - panoramio.jpg",
+    "File:3 mushroom curry noodle soup with phở - Pho 2025-11-12.jpg"
+  ]
+}

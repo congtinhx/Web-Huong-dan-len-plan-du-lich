@@ -17,10 +17,12 @@ import {
   timeline,
 } from '@/lib/planView';
 import { decodePlan } from '@/lib/store/urlCodec';
+import { BEAT_EMOJI, BEAT_LABEL, dayTakeaways, richParts, templateStory, type DayStory } from '@/lib/story';
 import type { DayPlan, FreeSlot, Place, Plan, PlanItem } from '@/lib/types';
 import { parseLastPlan, readLastPlanRaw, requestPlan, savePlan, storeLastPlan, type PlanBundle } from './clientApi';
 import { Icon, type IconName } from './icons';
 import { AREA_LABEL, BUDGETS, CATEGORY, CATEGORY_TONE, CITY_LABEL, MEAL_LABEL, PACES, PRICE_LABEL } from './meta';
+import { PhotoHero, PhotoThumb } from './PlacePhoto';
 import TripMap, { type MapStop } from './TripMap';
 
 const MAPS_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY?.trim() || '';
@@ -93,6 +95,7 @@ export default function PlanView(props: Props) {
   const [mobileTab, setMobileTab] = useState<'list' | 'map'>('list');
   const [bellOpen, setBellOpen] = useState(false);
   const [drag, setDrag] = useState<Drag | null>(null);
+  const [storyOpen, setStoryOpen] = useState(true);
 
   const known = useMemo(() => indexPlaces(bundle?.places ?? []), [bundle]);
   const view = useMemo(() => (bundle ? sanitizePlan(bundle.plan, known) : null), [bundle, known]);
@@ -492,9 +495,6 @@ export default function PlanView(props: Props) {
                     <Icon name="pin" className="h-4 w-4 text-slate-400" />
                     Khu {AREA_LABEL[day.area] ?? day.area}
                   </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Icon name="clock" className="h-4 w-4 text-slate-400" />~{day.totalTravelMin} phút di chuyển
-                  </span>
                   <span>{day.items.length} điểm</span>
                 </div>
 
@@ -517,12 +517,13 @@ export default function PlanView(props: Props) {
                 )}
                 {legs.length > 1 && <p className="mt-2 text-xs leading-relaxed text-slate-400">{SPLIT_NOTE}</p>}
 
-                {bundle.descriptions?.[di] && (
-                  <div className="mt-5 flex gap-3 rounded-2xl border border-slate-100 bg-white p-4 text-sm leading-relaxed text-slate-600 shadow-sm">
-                    <Icon name="sparkles" className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
-                    <p>{bundle.descriptions[di]}</p>
-                  </div>
-                )}
+                <StoryCard
+                  story={pickStory(bundle.stories?.[di], bundle.descriptions?.[di], day, known)}
+                  takeaways={dayTakeaways(day, known)}
+                  names={day.items.map((it) => known[it.placeId]?.name ?? '')}
+                  open={storyOpen}
+                  onToggle={() => setStoryOpen((o) => !o)}
+                />
 
                 {/* Timeline */}
                 <ol className="mt-6">
@@ -748,6 +749,118 @@ export default function PlanView(props: Props) {
   );
 }
 
+/* ───────────────────────── AI Travel Story ───────────────────────── */
+
+function isStory(v: unknown): v is DayStory {
+  const s = v as DayStory | undefined;
+  return !!s && typeof s.title === 'string' && typeof s.intro === 'string' && Array.isArray(s.beats);
+}
+
+/** Câu chuyện từ API → đoạn mô tả cũ (sessionStorage/link cũ) → câu chuyện mẫu dựng ở client. */
+function pickStory(story: unknown, legacy: string | undefined, day: DayPlan, known: Record<string, Place>): DayStory {
+  if (isStory(story) && (story.intro || story.beats.length)) return story;
+  const tpl = templateStory(day, known);
+  if (legacy && legacy.trim()) return { title: tpl.title, intro: legacy.trim(), beats: [] };
+  return tpl;
+}
+
+function Rich({ text, names }: { text: string; names: string[] }) {
+  return (
+    <>
+      {richParts(text, names).map((p, i) =>
+        p.bold ? (
+          <strong key={i} className="font-semibold text-slate-900">
+            {p.text}
+          </strong>
+        ) : (
+          <span key={i}>{p.text}</span>
+        ),
+      )}
+    </>
+  );
+}
+
+function StoryCard({
+  story,
+  takeaways,
+  names,
+  open,
+  onToggle,
+}: {
+  story: DayStory;
+  takeaways: { emoji: string; text: string }[];
+  names: string[];
+  open: boolean;
+  onToggle: () => void;
+}) {
+  const hasBody = !!story.intro || story.beats.length > 0;
+  return (
+    <section
+      aria-label="Câu chuyện hành trình trong ngày"
+      className="mt-5 rounded-2xl border border-emerald-200/70 bg-gradient-to-br from-emerald-50/80 via-white to-teal-50/40 p-4 shadow-sm sm:p-5"
+    >
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100/80 px-2.5 py-0.5 text-xs font-medium text-emerald-800">
+            ✨ AI Travel Story
+          </span>
+          <h2 className="mt-2 text-[17px] font-semibold leading-snug tracking-tight text-slate-900 sm:text-lg">{story.title}</h2>
+        </div>
+        {hasBody && (
+          <button
+            type="button"
+            onClick={onToggle}
+            aria-expanded={open}
+            className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium text-emerald-700 transition-all duration-200 hover:bg-emerald-100/70"
+          >
+            {open ? 'Thu gọn' : 'Đọc câu chuyện'}
+            <Icon name="down" className={`h-3.5 w-3.5 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
+          </button>
+        )}
+      </div>
+
+      {hasBody && (
+        <div className={`grid transition-all duration-300 ease-out ${open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+          <div className="overflow-hidden" inert={!open}>
+            <div className="space-y-2.5 pt-3 text-[14.5px] leading-relaxed text-slate-700">
+              {story.intro && (
+                <p className="font-serif text-[15.5px] italic leading-relaxed text-slate-600">
+                  <Rich text={story.intro} names={names} />
+                </p>
+              )}
+              {story.beats.map((b) => (
+                <div key={b.key} className="flex gap-3">
+                  <span className="mt-[3px] inline-flex h-fit w-[5.5rem] shrink-0 items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
+                    <span aria-hidden>{BEAT_EMOJI[b.key]}</span>
+                    {BEAT_LABEL[b.key]}
+                  </span>
+                  <p className="min-w-0 flex-1">
+                    <Rich text={b.text} names={names} />
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {takeaways.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-1.5 border-t border-emerald-100 pt-2.5">
+          {takeaways.map((t) => (
+            <span
+              key={t.text}
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-1 text-xs font-medium text-slate-600 ring-1 ring-emerald-100"
+            >
+              <span aria-hidden>{t.emoji}</span>
+              {t.text}
+            </span>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
 /* ───────────────────────── Sidebar ───────────────────────── */
 
 function Logo() {
@@ -940,9 +1053,16 @@ Chỉ báo khi bạn chắc chắn (đã tới nơi hoặc thấy thông báo ch
                 aria-expanded={selected}
                 className="flex min-w-0 flex-1 items-center gap-3 rounded-xl text-left outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
               >
-                <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl text-2xl ${tone.thumb}`} aria-hidden>
-                  {cat.emoji}
-                </span>
+                <PhotoThumb
+                  place={place}
+                  size={56}
+                  className="h-14 w-14 rounded-xl"
+                  fallback={
+                    <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl text-2xl ${tone.thumb}`} aria-hidden>
+                      {cat.emoji}
+                    </span>
+                  }
+                />
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-2 text-xs text-slate-400">
                     <span
@@ -996,6 +1116,7 @@ Chỉ báo khi bạn chắc chắn (đã tới nơi hoặc thấy thông báo ch
 
             {selected && (
               <div className="border-t border-emerald-100 px-4 pb-4 pt-3">
+                <PhotoHero place={place} className="mb-3" />
                 {item.note && (
                   <p className="flex gap-1.5 text-xs font-medium text-emerald-700">
                     <Icon name="sparkles" className="h-3.5 w-3.5 shrink-0" />
@@ -1128,9 +1249,16 @@ function MapPeek({ item, n, place, onOpen, onClose }: { item: PlanItem; n: numbe
   const tone = CATEGORY_TONE[place.category] ?? CATEGORY_TONE.sight;
   return (
     <div className="flex items-center gap-3 rounded-2xl bg-white p-3 shadow-xl ring-1 ring-slate-900/5">
-      <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-xl ${tone.thumb}`} aria-hidden>
-        {cat.emoji}
-      </span>
+      <PhotoThumb
+        place={place}
+        size={48}
+        className="h-12 w-12 rounded-xl"
+        fallback={
+          <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-xl ${tone.thumb}`} aria-hidden>
+            {cat.emoji}
+          </span>
+        }
+      />
       <button type="button" onClick={onOpen} className="min-w-0 flex-1 text-left">
         <span className="flex items-center gap-2 text-xs text-slate-400">
           <span className="flex h-5 w-5 items-center justify-center rounded-full bg-orange-500 text-[11px] font-bold text-white">{n}</span>

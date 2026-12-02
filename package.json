@@ -12,7 +12,8 @@
     "refresh:status": "node scripts/refresh-places.mjs --mode status",
     "refresh:hours": "node scripts/refresh-places.mjs --mode hours",
     "refresh:match": "node scripts/refresh-places.mjs --mode match",
-    "validate:data": "node scripts/validate-data.mjs data/places/da-lat.json"
+    "validate:data": "node scripts/validate-data.mjs data/places/da-lat.json",
+    "photos:fetch": "node scripts/fetch-photos.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
@@ -27,6 +28,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "sharp": "^0.35.6",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^5.1.2"

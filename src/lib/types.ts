@@ -20,3 +20,21 @@ export interface PlanItem { placeId: string; start: string /*"HH:MM"*/; end: str
 export interface FreeSlot { start: string /*"HH:MM"*/; end: string; minutes: number; label: string /*"Nghỉ/tự do"*/; suggestionIds?: string[] /*quán cafe/ăn vặt gần đó (không bắt buộc đi)*/; }
 export interface DayPlan { day: number; date?: string; area: string; items: PlanItem[]; totalTravelMin: number; freeSlots?: FreeSlot[] /*tùy chọn: khoảng Nghỉ/tự do*/; }
 export interface Plan { id?: string; request: TripRequest; days: DayPlan[]; createdAt: string; warnings: string[]; status?: 'ok'|'partial'|'failed'; errors?: { code: string; message: string }[]; }
+
+/** Nguồn ảnh địa điểm lưu trong data/place-photos.json (Google Places KHÔNG nằm ở đây — không được lưu). */
+export type PhotoSource = 'commons' | 'pexels' | 'unsplash' | 'override';
+export interface PlacePhoto {
+  placeId: string;
+  kind: 'place' | 'dish';      // ảnh địa điểm hay ảnh món
+  real: boolean;               // true = đúng địa điểm/quán này; false = ảnh minh họa
+  src: string;                 // "/places/<id>.webp" (tự host) hoặc URL https (chỉ Unsplash)
+  width: number; height: number;
+  source: PhotoSource;
+  author: string; authorUrl?: string;
+  license: string; licenseUrl?: string;   // vd "CC BY-SA 4.0", "Pexels License", "Unsplash License"
+  sourceUrl: string;           // trang gốc của ảnh
+  caption?: string;            // vd "Bánh căn"
+  modified?: boolean;          // đã resize/chuyển định dạng
+  fetchedAt: string;           // ISO
+  downloadLocation?: string;   // Unsplash: phải gọi khi ảnh được hiển thị
+}

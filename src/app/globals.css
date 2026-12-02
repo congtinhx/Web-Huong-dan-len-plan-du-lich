@@ -81,3 +81,7 @@ h3 {
   font-size: 10px;
   border-radius: 6px 0 0 0;
 }
+/* Nền OSM dịu màu cho hợp tông sáng tối giản */
+.tp-tiles-soft {
+  filter: saturate(0.45) brightness(1.06) contrast(0.92);
+}
